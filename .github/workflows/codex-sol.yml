@@ -1,4 +1,4 @@
-name: Run GPT-6.2 Sol
+name: Run Codex (Luna or Sol)
 
 on:
   workflow_dispatch:
@@ -16,18 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-
       - name: Select Luna or Sol
         id: route
         env:
           TASK: ${{ inputs.task }}
-          OPENAI_API_KEY: ${{ secrets.CODEX_SOL_OPENAI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.CODEX_SOL_OPENAI_API_KEY || (github.repository == 'fricachai/thesis-template-apply-demo-pack' && secrets.OPENAI_API_KEY) || '' }}
         shell: bash
         run: |
-          python3 - <<'PY'
+          python3 -I - <<'PY'
           import json
           import os
           import urllib.error
@@ -82,6 +78,10 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               print(f"model={model}", file=output)
           PY
+
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - name: Run Codex with selected model
         id: codex
