@@ -910,3 +910,11 @@ OpenCode 必須依結果回報：
 2. 排程失敗先讀 `scheduled-update-*.log` 與 state：`no_run_started` 多為預檢（GitHub token 或工作區）；`GENERATOR_ERROR` 才是資料或程式。
 3. GitHub CLI token 失效時需在該使用者環境重新 `gh auth login`；排程使用互動登入權杖，不會保存密碼。
 4. 18:00 排程若電腦關機／休眠且未喚醒，不會自動補跑；`StartWhenAvailable` 只在工作排程器實際取得執行機會時生效。<!-- OFFICIAL_OPENAPI_JSON_RETRY_V1 -->
+
+## 2026-12-19 日 K 型態分析（PRICE_PATTERNS_V1）
+
+- 使用者指定從公開版獨立驗證及發布。基準為 main 的 9c26b96，沿用 ETF 資料日 2026-10-28 的公開報告，以 `node full-professional-stock-screen.js --render-existing` 重產兩份 HTML。未納入其他未提交資料，勿以過期報告取代後續更新。
+- 定向檢索 pro_ranking、價格型態、中文路徑、PowerShell 編碼。採用同名專案 SOP 的資料分層、手機表格與拖曳規則，股票即時報價 Dashboard SOP 的日 K／即時價區分，以及中文路徑 SOP 的 UTF-8 原則。舊排名、歷史發布證據排除。型態依使用者提供的 8 類 16 圖，數值門檻為專案自訂。
+- 產生器內嵌 price-patterns.js、price-pattern-ui.js、price-pattern*.html 和 CSS。首頁可直接查台股或 ETF 代號，個股與 ETF 按鈕開啟同一個對話框。只在查詢時取 FinMind TaiwanStockPrice，保留原 Yahoo 連結。未還原收盤資料與報告快照分列，價格型態不進評分、交易決策或追蹤檔。
+- 驗收以 `node scripts/Test-PricePatterns.js` 驗證 16 種合成型態、雙向穿越、影線、回穿與資料條件。實測 1050×900 與 390×844 的查詢、清單、追蹤、圖解、天數、空資料和切換，無頁面橫向溢出。既有驗證器會重跑測試並檢查線上標記。發布後確認 deploy-pages.yml 對應 SHA 及兩份 HTML 實際內容。
+- 限制為未驗證型態獲利能力、資料供應可用性及除權息等跳空。後續維護需保留這些揭露，禁止將圖形事件直接寫成買賣指令。

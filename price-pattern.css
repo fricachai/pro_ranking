@@ -1,0 +1,60 @@
+.pp-bar,.pp-head,.pp-tools,.pp-row,.pp-actions,#pp-period,.pp-bar form{display:flex;align-items:center;gap:10px}
+.pp-bar,.pp-head,.pp-tools{justify-content:space-between}
+.pp-bar{border:1px solid #b6cec0;border-left:4px solid #14603f;background:#fff;margin:14px 0;padding:13px 18px;border-radius:9px;color:#113f30;flex-wrap:wrap}
+.pp-bar strong{font-size:18px;margin-right:14px}
+.pp-bar span,.pp-source,#pp-date,.pp-caption{font-size:13px;color:#53685f}
+.pp-bar form{flex:1;max-width:455px;min-width:min(100%,310px)}
+.pp-bar input{flex:1;width:0;min-width:0;padding:9px 10px;font:inherit;border:1px solid #b6cabe;border-radius:6px;background:white;color:#152e24}
+button[data-pattern],.pp-bar button,#pp-dialog button{cursor:pointer;color:#13543b;background:#f2f8f4;border:1px solid #bdd4c6;border-radius:6px;padding:7px 12px;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;line-height:1.45}
+button[data-pattern]{display:inline-flex;align-items:center;gap:4px;font-size:13px;padding:4px 7px;vertical-align:middle;margin:2px 4px}
+button[data-pattern]::before{content:'';width:14px;height:13px;background:linear-gradient(currentColor,currentColor) 0 100%/3px 55%,linear-gradient(currentColor,currentColor) 50% 50%/3px 75%,linear-gradient(currentColor,currentColor) 100% 0/3px 60%;background-repeat:no-repeat}
+td button[data-pattern]{display:flex;margin:4px 0 0}
+.pp-bar button,#pp-dialog [aria-pressed=true],button[data-pattern]:hover,#pp-dialog button:hover{background:#105639;color:white;border-color:#105639}
+.pp-bar button:hover{background:#0a412d}
+.pp-bar :focus-visible,#pp-dialog :focus-visible,button[data-pattern]:focus-visible{outline:3px solid #b58a29;outline-offset:2px}
+#pp-dialog{box-sizing:border-box;width:min(948px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;overscroll-behavior:contain;background:white;border:0;border-radius:15px;color:#19332a;padding:0;margin:auto;font:15px/1.55 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 22px 90px #041f1a50}
+#pp-dialog [hidden]{display:none}
+#pp-dialog::backdrop{background:rgb(8 31 23/.58)}
+.pp-head{position:sticky;top:0;z-index:2;background:#103e30;color:white;padding:10px 22px;font-size:19px}
+#pp-dialog #pp-close{font-size:25px;line-height:1;padding:4px 9px;background:transparent;color:white;border:1px solid #ffffff70}
+.pp-inner{padding:14px 24px 18px}
+.pp-tools,.pp-row{flex-wrap:wrap}
+#pp-period{gap:0}
+#pp-period button{border-radius:0}
+#pp-period button:first-child{border-radius:6px 0 0 6px}
+#pp-period button:last-child{border-radius:0 6px 6px 0}
+#pp-price{font-size:28px;line-height:1.25}
+#pp-delta{margin-left:6px}
+.pp-rise,#pp-upper{color:#b42c26}
+.pp-fall{color:#007151}
+#pp-lower{color:#2159a2}
+#pp-notice{color:#99460c;font-weight:700}
+.pp-result{margin-top:12px;padding:10px 14px;background:#f3f7f5;border-left:3px solid #749886}
+#pp-shape{font-size:18px}
+#pp-levels{display:flex;gap:14px;margin-left:auto;font-weight:700}
+#pp-detail{margin-top:3px;font-size:14px}
+#pp-inspect{font-size:13px;margin:12px 0 0;color:#3a5248}
+#pp-chart{touch-action:pan-y;cursor:crosshair;min-width:0}
+#pp-chart svg{display:block;font:12px system-ui,sans-serif;max-width:100%}
+#pp-chart text{stroke:white;stroke-width:3px;paint-order:stroke}
+.pp-caption{margin:9px 0 13px;justify-content:space-between;gap:4px}
+.pp-caption label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.pp-caption input{accent-color:#12583a;width:16px;height:16px;margin:0}
+#pp-dialog details{border-top:1px solid #dbe6e0;padding:9px 0}
+#pp-dialog summary{cursor:pointer;font-weight:700;color:#1d5d43}
+#pp-dialog p{font-size:14px;margin:6px 0}
+#pp-examples{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#pp-examples div{padding:9px;border:1px solid #d6e1db;border-radius:6px;font-size:14px}
+#pp-examples .pp-selected{border-color:#176044;background:#ecf7ef}
+#pp-examples svg{height:78px;width:100%;display:block;margin:4px 0}
+#pp-examples small{font-size:13px;color:#495b54}
+.pp-source{border-top:1px solid #dbe6e0;padding-top:9px}
+.pp-source a{text-decoration:underline;color:#145e48}
+@media(max-width:700px){
+.pp-bar{padding:12px}.pp-bar span{display:block}.pp-bar input{font-size:14px}
+.pp-head{font-size:16px;padding:10px 13px}.pp-inner{padding:12px}
+.pp-tools{gap:8px}#pp-levels{width:100%;margin:0}#pp-shape{font-size:16px}
+.pp-result{padding:8px}.pp-row{gap:4px 9px}.pp-caption{font-size:12px}
+#pp-examples{grid-template-columns:repeat(2,1fr)}
+#pp-dialog button{padding:6px 10px}#pp-inspect{min-height:40px}
+}

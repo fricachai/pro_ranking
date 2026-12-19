@@ -1,0 +1,21 @@
+<dialog id="pp-dialog" aria-labelledby="pp-title" data-contract="PRICE_PATTERNS_V1">
+  <div class="pp-head"><strong id="pp-title"></strong><button id="pp-close" type="button" aria-label="關閉日 K 型態" autofocus>×</button></div>
+  <div class="pp-inner">
+    <div id="pp-status" role="status"><span id="pp-message"></span> <button id="pp-retry">重新查詢</button></div>
+    <div id="pp-content" hidden>
+      <div class="pp-tools">
+        <div><b id="pp-price"></b> <strong id="pp-delta"></strong><div id="pp-date"></div></div>
+        <div class="pp-actions"><div id="pp-period" role="group" aria-label="顯示交易日數"><button data-days="40" aria-pressed="false">40 日</button><button data-days="80" aria-pressed="true">80 日</button><button data-days="120" aria-pressed="false">120 日</button></div><button id="pp-reload">更新</button></div>
+      </div>
+      <div id="pp-notice"></div>
+      <div class="pp-result"><div class="pp-row"><strong id="pp-shape"></strong><b id="pp-state"></b><div id="pp-levels"><span id="pp-upper"></span><span id="pp-lower"></span></div></div><div id="pp-detail"></div></div>
+      <div id="pp-inspect"></div>
+      <div id="pp-chart" tabindex="0" aria-label="移動游標、觸碰或按左右鍵查看各日價格"></div>
+      <div class="pp-row pp-caption"><label><input id="pp-lines" type="checkbox" checked> 型態線與箭頭</label><span id="pp-range"></span><span><b class="pp-rise">紅漲</b>／<b class="pp-fall">綠跌</b></span></div>
+    </div>
+    <details id="pp-guide"><summary>型態圖解　8 大類・16 種</summary><p>以下是示意圖。箭頭代表觀察方向，實際線圖只標示已發生的收盤穿越。</p><div id="pp-examples"></div></details>
+    <details><summary>如何判讀與查核訊號</summary><p>系統取左右各 2 根日 K 確認轉折，以前 20 日平均真實波幅衡量高低點差距。檢查 16、24、36、50 日的通道與收斂、近期反轉和三點趨勢線。旗形及三角旗需有前 8 日急漲或急跌。圖形相似時，優先呈現符合條件的通道或反轉，最後才採用趨勢線。</p>
+    <p>以訊號日前的資料畫線。前一收盤尚未越線，當日收盤穿越才標箭頭。近 5 個交易日優先顯示最近的命名型態事件，其餘顯示當日結構或前 20 日區間。切換天數只改變顯示範圍。突破後宜觀察量能與回測，跌破時檢查風險及原持股條件。</p></details>
+    <div class="pp-source">日 K 取自 <a href="https://finmind.github.io/tutor/TaiwanMarket/Technical/" target="_blank" rel="noreferrer">FinMind</a> 未還原日成交資料，除權息與分割可能造成跳空。價格型態僅供研究，未經績效回測，不改變排名或持股動作。</div>
+  </div>
+</dialog>

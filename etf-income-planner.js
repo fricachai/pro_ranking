@@ -693,7 +693,7 @@ function etfRowHtml(x) {
   return `<div class="etfi-row" data-code="${e(x.code)}" data-frequency="${e(x.frequencyLabel)}" data-verified="${x.frequencyVerified}" draggable="true" title="拖曳到上方「本組配置」即可加入">
     <div class="etfi-row-head">
       <label class="etfi-check"><input type="checkbox" data-etfi-check="${e(x.code)}" aria-label="選擇 ${e(x.code)} ${e(x.name)}"><span></span></label>
-      <div class="etfi-title"><b>${e(x.code)} ${e(x.name)}</b>${freqMark}<span class="etfi-cat">${e(x.category)}${x.market === 'TWO' ? '·上櫃' : ''}</span></div>
+      <div class="etfi-title"><b>${e(x.code)} ${e(x.name)}</b><button type="button" data-pattern="${e(x.code)}" aria-label="查看 ${e(x.code)} 日 K 型態">日 K</button>${freqMark}<span class="etfi-cat">${e(x.category)}${x.market === 'TWO' ? '·上櫃' : ''}</span></div>
       <div class="etfi-price">現價 <b>${n(x.price, 2)}</b><small>${e(x.lastExDate ? '最近除息 ' + x.lastExDate : '')}${e(x.upcomingExDate ? '｜即將除息 ' + x.upcomingExDate : '')}</small></div>
     </div>
     <div class="etfi-metrics">
