@@ -236,7 +236,7 @@ function installQuickGuide(rows, reportMeta, positionDecisionMeta, e, n, showSco
     document.getElementById('quickDataNote').textContent = '證交所報價與發布報告參考價分開顯示；若本次沒有新報價，保留報告快照並標出其日期時間。報告分數、排名與持股動作不隨即時價重算。';
     host.innerHTML = selected.slice(0, limit).map(r => {
       const v = view(r), unavailable = stale(r) || !validPrice(r), canEnter = r.entryAction === '可開始承接';
-      const label = unavailable ? '資料待更新' : holding ? v.label : r.entryAction;
+      const label = unavailable ? '資料待更新' : holding ? v.label : canEnter ? 'A 級｜'+guide.entry(r,reportMeta).text : r.entryAction;
       const current = baselinePrice(r);
       const displayedCurrent = priceFor(r);
       const zoneText = zone(r.addZone);
@@ -310,7 +310,7 @@ function installQuickGuide(rows, reportMeta, positionDecisionMeta, e, n, showSco
     const rawDate = String(row.d || '');
     const date = /^\d{8}$/.test(rawDate) ? `${rawDate.slice(0, 4)}-${rawDate.slice(4, 6)}-${rawDate.slice(6, 8)}` : '交易日期未提供';
     const time = /^\d{2}:\d{2}:\d{2}$/.test(String(row.t || '')) ? String(row.t) : '';
-    return { code, price, kind, date, time, receivedAt: Date.now() };
+    return { code, price, kind, date, time, reference:parseQuoteNumber(row.y), receivedAt: Date.now() };
   };
   const updateQuoteDom = (row, quote) => {
     const code = String(row.code), priceText = n(quote.price, 2), stampText = `證交所 ${quote.kind}｜${quote.date}${quote.time ? ' ' + quote.time : ''}`;
@@ -339,10 +339,14 @@ function installQuickGuide(rows, reportMeta, positionDecisionMeta, e, n, showSco
       const costDifference = Number.isFinite(cost) && cost > 0 ? (trigger - cost) / cost * 100 : null;
       node.textContent = gap + (Number.isFinite(costDifference) ? `；門檻較成本 ${costDifference >= 0 ? '+' : ''}${n(costDifference, 1)}%` : '');
     });
-    document.querySelectorAll('[data-position-zone-chart]').forEach(node => { if (node.dataset.positionZoneChart === code) updatePositionZoneChart(node, quote.price, '即時價'); });
+    const card=document.querySelector('.position-card[data-position-code="'+code+'"]');
+    if(card) cardQuoteGuide(card,quote);
+    document.querySelectorAll('[data-position-zone-chart]').forEach(node => { if (node.dataset.positionZoneChart === code) updatePositionZoneChart(node, quote.price, quote.kind); });
     document.querySelectorAll('[data-live-observation]').forEach(node => { if (node.dataset.liveObservation === code) updatePositionObservation(node, quote); });
   };
   const markObservationUnavailable = code => {
+    const indicator=document.querySelector('.position-card[data-position-code="'+code+'"] [data-pg-move]');
+    if(indicator){indicator.dataset.tone='wait';indicator.querySelector('b').textContent='報價待更新';indicator.querySelector('small').textContent='本次查詢未取得成交價';}
     document.querySelectorAll('[data-live-observation]').forEach(node => {
       if (node.dataset.liveObservation !== String(code)) return;
       node.dataset.liveState = 'inactive';
@@ -401,6 +405,17 @@ function installQuickGuide(rows, reportMeta, positionDecisionMeta, e, n, showSco
   more.addEventListener('click', () => { limit += 12; drawQuick(); refreshLiveQuotes(); });
   quoteButton.addEventListener('click', refreshLiveQuotes);
   host.addEventListener('click', event => { const button = event.target.closest('[data-quick-detail]'); if (button) showScoreDetail(button.dataset.quickDetail); });
+  const trackedHost=document.getElementById('positionRows');
+  let refreshTracked;
+  new MutationObserver(()=>{
+    let missing=false;
+    for(const card of trackedHost.querySelectorAll('.position-card[data-position-code]')){
+      const code=card.dataset.positionCode, quote=liveQuotes.get(code);
+      if(quote && Date.now()-quote.receivedAt<20000) updateQuoteDom({code},quote);
+      else missing=true;
+    }
+    if(missing){clearTimeout(refreshTracked);refreshTracked=setTimeout(refreshLiveQuotes,300)}
+  }).observe(trackedHost,{childList:true});
   refreshOptions(); drawQuick();
   function checkAge() {
     let expiredCore = false;

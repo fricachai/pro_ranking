@@ -918,3 +918,10 @@ OpenCode 必須依結果回報：
 - 產生器內嵌 price-patterns.js、price-pattern-ui.js、price-pattern*.html 和 CSS。首頁可直接查台股或 ETF 代號，個股與 ETF 按鈕開啟同一個對話框。只在查詢時取 FinMind TaiwanStockPrice，保留原 Yahoo 連結。未還原收盤資料與報告快照分列，價格型態不進評分、交易決策或追蹤檔。
 - 驗收以 `node scripts/Test-PricePatterns.js` 驗證 16 種合成型態、雙向穿越、影線、回穿與資料條件。實測 1050×900 與 390×844 的查詢、清單、追蹤、圖解、天數、空資料和切換，無頁面橫向溢出。既有驗證器會重跑測試並檢查線上標記。發布後確認 deploy-pages.yml 對應 SHA 及兩份 HTML 實際內容。
 - 限制為未驗證型態獲利能力、資料供應可用性及除權息等跳空。後續維護需保留這些揭露，禁止將圖形事件直接寫成買賣指令。
+
+## 2026-12-19 持股卡快速判讀與日 K 區間（PRICE_GUIDE_V2）
+
+- 明確指示為同步更新全份報告，僅驗證通過後發布，保留原有未提交報告。既有受控入口完成 359c1fb，交易與 ETF 基準 2026-12-18，590 檔，122 檔 ETF 中 30 檔持股為 12-17，僅為本次紀錄。介面基於此版本 --render-existing 重繪，不更動統計、權重、快照與 JSON。
+- 定向檢索 PRICE_PATTERNS_V1、持股決策卡、中文路徑，讀取專案 SOP 的日 K 與 POSITION_LIVE_OBSERVATION_V1、編碼規則。採用日期及訊號分層，不沿用先前資料與舊的持股狀態。
+- price-guide.js 與 price-pattern-ui.js 負責入口、日期、趨勢、報酬和圖說。報告新買條件與快速操作 addZone 交叉確認，持股卡判斷採 positionDecisionMeta。低於 60 日 EMA 時原始 holdingAction 與持股卡可能不同，日 K 提示須標示持股卡來源。原報告及資料閘門不變。即時方向只取成交價對參考價，不把非成交價或損益當成漲跌。短線強弱用 5／20 日報酬方向，區間兩端各 20% 為接近界線，屬介面提示，沒有回測勝率結論。
+- 本機驗收執行 scripts/Test-PriceGuide.js、scripts/Test-PricePatterns.js，逐列核對 590 檔，瀏覽器測試 390、1050、1440 像素，含舊報告、股價、區間、切換天數、ETF 與持股卡。後續仍須用發布當時的 Actions 與線上位元組驗證。

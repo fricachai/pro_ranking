@@ -58,3 +58,65 @@ td button[data-pattern]{display:flex;margin:4px 0 0}
 #pp-examples{grid-template-columns:repeat(2,1fr)}
 #pp-dialog button{padding:6px 10px}#pp-inspect{min-height:40px}
 }
+
+/* PRICE_GUIDE_V2: a report decision and a price direction have different meanings. */
+.pg-strip,.pg-summary{display:grid;grid-template-columns:1fr 1fr 1.14fr;min-width:0;background:#f3f7f5;border:1px solid #d6e2db;border-radius:8px;overflow:hidden;line-height:1.45;font-variant-numeric:tabular-nums}
+.pg-strip>div,.pg-summary>div{min-width:0;padding:9px 14px;overflow-wrap:anywhere}
+.pg-strip>div+div,.pg-summary>div+div{border-left:1px solid #d6e2db}
+.pg-strip b,.pg-summary b{display:block;font-size:17px;letter-spacing:.01em;font-weight:800}
+.pg-strip span,.pg-strip small,.pg-summary small{display:block;font-size:12px;color:#485f55}
+.pg-strip [data-tone=wait],.pg-summary [data-tone=wait]{color:#885200}
+.pg-strip [data-tone=avoid],.pg-summary [data-tone=avoid]{color:#983623}
+.pg-strip [data-tone=ready],.pg-summary [data-tone=ready]{color:#006341}
+.pg-strip [data-tone=hold]{color:#1a5378}
+.pg-strip [data-tone=rise],.pg-summary [data-tone=rise]{color:#b02b29}
+.pg-strip [data-tone=fall],.pg-summary [data-tone=fall]{color:#007151}
+.pg-strip [data-tone=avoid]{background:#fff2ed}
+.pg-strip [data-tone=wait]{background:#fff8e8}
+.pg-strip [data-tone=ready]{background:#e4f5ea}
+.position-action-pane [hidden]{display:none}
+.pg-strip{grid-row:1;grid-column:1/-1}
+.pg-history{min-width:0}
+.pg-history summary{cursor:pointer;font-weight:700;color:#5c573b}
+.position-zone-chart[data-relative=below] .position-zone-chart-head span{color:#973900}
+.position-zone-chart[data-relative=above] .position-zone-chart-head span{color:#1c5579}
+@media(min-width:1181px){
+.position-card>.pg-strip{grid-column:2/-1}
+.position-card>section:first-child{grid-row:1/3}
+}
+@media(min-width:761px) and (max-width:1180px){
+.position-card{grid-template-areas:"guide guide" "stock action" "decision decision"}
+.pg-history{grid-area:decision}
+}
+.pg-summary{margin-top:9px;grid-template-columns:1fr 1fr 1.2fr}
+.pg-summary b{font-size:16px}
+.pg-summary small{margin-top:2px}
+.pg-axis{height:6px;border-radius:4px;background:linear-gradient(90deg,#8fb9e2 20%,#d9e3df 20% 80%,#eeb6aa 80%);position:relative;margin:7px 5px 5px}
+#pp-indicator{position:absolute;width:10px;height:10px;top:50%;transform:translate(-50%,-50%);background:#152f26;border:2px solid white;box-shadow:0 0 0 1px #1c4230;border-radius:50%;box-sizing:content-box}
+.pg-gaps{display:flex;justify-content:space-between;font-size:12px;gap:4px;flex-wrap:wrap;color:#2159a2}
+#pp-highDiff{color:#b42c26}
+#pp-purpose{font-size:13px;text-align:right;color:#476357;margin-top:3px}
+#pp-period button span{display:block;font-size:12px}
+#pp-dialog .pp-result{margin-top:8px;padding:7px 12px}
+#pp-dialog .pp-inner{padding-top:10px}
+#pp-dialog #pp-inspect{margin-top:6px}
+@media(max-width:760px){
+.pg-strip,.pg-summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pg-strip>div,.pg-summary>div{padding:7px 9px}
+.pg-strip b,.pg-summary b{font-size:15px}
+.pg-strip>div:last-child,.pg-summary>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid #d6e2db}
+.pg-strip>div:last-child{display:flex;flex-wrap:wrap;gap:3px 9px;align-items:center}
+#pp-dialog .pp-actions{width:100%;gap:5px}
+#pp-period{flex:1}
+#pp-dialog #pp-period button{flex:1;padding:4px 3px}
+#pp-purpose{text-align:left;font-size:12px}
+#pp-dialog .pp-tools{gap:5px}
+#pp-dialog .pp-result{padding:7px 9px}
+#pp-dialog #pp-detail{font-size:13px}
+}
+
+#pp-returns,#pp-why{white-space:pre-line}
+#pp-dialog #pp-chart .pg-close text{stroke:none;fill:white;font-size:11px;font-weight:700}
+#pp-dialog #pp-price{font-size:26px}
+.pg-summary>div:first-child{overflow-wrap:anywhere}
+@media(max-width:760px){#pp-chart svg{font-size:11px}}

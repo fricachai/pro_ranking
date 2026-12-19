@@ -279,3 +279,7 @@ Pages workflow 使用 Jekyll 建置時，可能將 Windows CRLF HTML 正規化�
 ## 個股與 ETF 日 K 型態（PRICE_PATTERNS_V1）
 
 日 K 圖只按需讀取選定代號的未還原日行情。保留資料日期、來源、資料不足與回穿狀態，禁用盤中價格替代收盤確認。畫線使用事件日前資料，依實際收盤穿越方向畫箭頭。型態不修改排名、門檻、持股動作及即時報價。變更後執行 `node scripts/Test-PricePatterns.js`，驗證產生器重繪、股票與 ETF 入口、手機及桌機操作和原 Yahoo 連結。
+
+## 快速判讀（PRICE_GUIDE_V2）
+
+新買沿用 entryAction、資料健康與快速操作的 addZone，A 級超出區間不可直接顯示可買。持股卡與日 K 中的部位提示同用 positionDecisionMeta，保留原始 holdingAction 與既有分數。成交價相對交易所參考價、成本損益、收盤相對區間、5／20 日方向及 40／80／120 日報酬分開呈現。切換視窗不重算型態。需跑 scripts/Test-PriceGuide.js 及桌機與手機互動回歸。

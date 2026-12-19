@@ -11,16 +11,18 @@ function plotCandles(host, readout, series, hit, show, fmt) {
   const red='#c63c35', green='#008465', blue='#2461b4', ink='#425d54';
   const line=(a,b,c,d,color,dash='',width=1)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
   const label=(a,b,s,color=ink,anchor='middle')=>`<text x="${a}" y="${b}" fill="${color}" text-anchor="${anchor}">${s}</text>`;
+  const close=series.at(-1).c, closeY=y(close);
   let svg='';
   for(let j=0;j<=4;j++){
     const v=lo+(hi-lo)*j/4;
     if(j && hi===lo) break;
-    svg+=line(0,y(v),right,y(v),'#e0e9e5')+label(w-2,y(v)+4,fmt(v),ink,'end');
+    svg+=line(0,y(v),right,y(v),'#e0e9e5');
+    if(Math.abs(y(v)-closeY)>19) svg+=label(w-2,y(v)+4,fmt(v),ink,'end');
   }
   svg+=line(0,base,right,base,'#c8d6d1')+label(w-2,base+22,'成交量',ink,'end');
-  const ticks=mobile?3:6;
+  const ticks=Math.min(series.length-1,mobile?3:6);
   for(let j=0;j<=ticks;j++){
-    const i=Math.round((series.length-1)*j/ticks);
+    const i=Math.round((series.length-1)*j/(ticks||1));
     svg+=label(Math.max(21,x(i)),h-4,series[i].date.slice(5).replace('-','/'));
   }
   const body=Math.max(1,dx*.66);
@@ -44,6 +46,9 @@ function plotCandles(host, readout, series, hit, show, fmt) {
       label(point-6,direction>0?base-6:15,direction>0?'突破':'跌破',tone,'end')+'</g>';
     }
   }
+  svg+=line(0,closeY,right,closeY,'#456d64','2 4')+
+    `<g class="pg-close"><circle cx="${x(series.length-1)}" cy="${closeY}" r="3.5" stroke="white" fill="#163d35"/><rect x="${right}" y="${closeY-10}" width="${w-right}" height="20" rx="3" fill="#163d35"/>`+
+    label(w-3,closeY+4,fmt(close),'white','end')+'</g>';
   host.innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-label="日 K 線與成交量" role="img">${svg}<g class="pp-cross" pointer-events="none"></g></svg>`;
   const cross=host.querySelector('.pp-cross');
   let i=series.length-1;
@@ -107,7 +112,7 @@ function installPatterns(stocks, funds, reportDate){
   for(const [code,name] of funds) byCode.set(code,name);
   for(const [code,name] of byCode) $('list').append(new Option(name,code));
   $('examples').innerHTML=patternGuide(engine.names);
-  let selection, bars, signal, limit=80, request;
+  let selection, bars, signal, limit=80, request, jump;
   function plot(){
     if(!bars?.length || !dialog.open) return;
     const offset=Math.max(0,bars.length-limit);
@@ -117,16 +122,17 @@ function installPatterns(stocks, funds, reportDate){
       pole:signal.pole==null ? null : signal.pole-skip,up:i=>signal.up(i+skip),down:i=>signal.down(i+skip),
       labels:signal.labels?.map(p=>({...p,i:p.i-skip}))};
     $('range').textContent=`${bars.length-skip} 根日 K${skip<offset?'（含完整型態）':''}`;
+    drawPriceGuide(bars,signal,stocks.find(row=>row.code===selection),reportMeta,limit,jump);
     plotCandles(host,$('inspect'),bars.slice(skip),local,$('lines').checked,fmt);
   }
   function display(){
     const last=bars.at(-1), prev=bars.at(-2), change=prev?(last.c/prev.c-1)*100:null;
-    const stale=Date.now()-Date.parse(last.date+'T14:00:00+08:00')>4*86400000;
+    const stale=!guide.fresh(last.date);
     $('date').textContent=`日 K 截至 ${last.date}　原報告 ETF 資料日 ${reportDate}`;
     $('price').textContent=fmt(last.c);
-    $('delta').textContent=change===null?'':`${change>0?'+':''}${change.toFixed(2)}%`;
+
     $('delta').className=change>0?'pp-rise':change<0?'pp-fall':'';
-    const jump=bars.slice(-60).some((b,i,a)=>i && Math.abs(b.o/a[i-1].c-1)>.2);
+    jump=bars.slice(-60).some((b,i,a)=>i && Math.abs(b.o/a[i-1].c-1)>.2);
     $('notice').textContent=[stale?'行情距今超過 4 日，僅供歷史對照。':'',jump?'近期有大幅跳空，請先查核分割或除權息。':''].join('');
     signal=engine.analyze(bars);
     const s=signal;
@@ -216,4 +222,98 @@ function installPatterns(stocks, funds, reportDate){
   new ResizeObserver(plot).observe(host);
 }
 
-module.exports = {plotCandles,patternGuide,installPatterns};
+
+
+function drawPriceGuide(bars,signal,row,meta,limit,jump){
+  const $=key=>document.getElementById('pp-'+key);
+  const {ret,zone,trend,hint}=guide.summary(bars,signal);
+  const last=bars.at(-1), old=!guide.fresh(last.date);
+  const entry=guide.entry(row,meta);
+  const dayMove=guide.move(last.c,bars.at(-2)?.c);
+  $('delta').textContent=dayMove.text;
+  const info={
+    40:'看近期轉折與突破',
+    80:'預設主圖，兼看波段與近期走勢',
+    120:'回看較長趨勢與前波高低點'
+  };
+  $('purpose').textContent=info[limit]+'。切換不改變型態判定。';
+  for(const button of $('period').children){
+    const days=Number(button.dataset.days), pct=ret(days);
+    button.querySelector('span').textContent=guide.signed(pct);
+    button.title=info[days]+(pct==null?'，資料不足':`，相較 ${bars.at(-1-days).date} 收盤`);
+  }
+  const caution=old||jump;
+  $('trend').textContent=caution?(old?'歷史行情':'跳空待核對'):trend;
+  $('trend').dataset.tone=caution?'wait':ret(5)>0?'rise':ret(5)<0?'fall':'flat';
+  $('returns').textContent=`近 5 日 ${guide.signed(ret(5))}\n近 20 日 ${guide.signed(ret(20))}`;
+  $('hint').textContent=caution?'暫緩判讀':hint;
+  $('location').hidden=!zone;
+  if(zone){
+    const x=zone.pct;
+    $('indicator').style.left=Math.min(100,Math.max(0,x))+'%';
+    $('where').textContent=x<0?'收在支撐下方':x>100?'收在壓力上方':`收盤位置 ${x.toFixed(1)}%`;
+    $('lowDiff').textContent=`至支撐 ${guide.signed(zone.fromLow)}`;
+    $('highDiff').textContent=`至壓力 ${guide.signed(zone.toHigh)}`;
+  }
+  const different=row && last.date!==(row.liveDate||row.closeDate);
+  const paused=entry.tone==='ready'&&(caution||different||!zone||zone.pct<0||zone.pct>=80||signal?.failed||last.c<row.addZone.low||last.c>row.addZone.high);
+  $('decision').dataset.tone=paused?'wait':entry.tone;
+  $('decision').textContent=row?(paused?'新買｜先核對條件':`新買｜${entry.text}`):'僅供技術觀察';
+  const plan=row&&positionDecisionMeta({},row);
+  const holding=plan?.key==='trim'?'未收復時分批減碼':plan?.key==='add'?'等回測再評估加碼':plan?.label;
+  $('why').textContent=row?`持股卡｜${holding}\n${entry.stale?'歷史':'報告'} ${row.liveDate||row.closeDate} · ${entry.stale||paused?row.entryAction:entry.why}`:'未納入個股評分，無新買判斷';
+  $('decision').title=entry.why;
+}
+
+function renderCardGuide(card,row,view,meta,escape){
+  const entry=guide.entry(row,meta), date=row.liveDate||row.closeDate||'日期未提供';
+  const pane=card.querySelector('.position-action-pane');
+  const tag=entry.tone==='avoid'?'⊘':entry.tone==='ready'?'✓':'◷';
+  const strip=document.createElement('div');
+  strip.className='pg-strip';
+  strip.dataset.contract='PRICE_GUIDE_V2';
+  strip.innerHTML=`<div data-tone="${entry.tone}"><span>${escape(row.code)} ${escape(row.name)} · 新買</span><b>${tag} ${escape(entry.text)}</b><small>${escape(entry.why)}</small></div>
+    <div data-tone="${entry.stale?'wait':view.key==='trim'||view.key==='exit'?'avoid':view.label==='保護持有'?'wait':'hold'}"><span>${entry.stale?'歷史持有判斷':'已持有'}</span><b>${escape(view.label)}</b><small>${entry.stale?'等待報告更新':escape(view.todayAction)}</small></div>
+    <div data-pg-move><span>單日漲跌</span><b>等待成交價</b><small>與損益分開計算</small></div>`;
+  card.append(strip);
+  // Keep the original report wording available without duplicating the action.
+  const badge=pane.querySelector('.position-action-badge');
+  const original=badge.nextElementSibling;
+  if(entry.stale){
+    card.classList.add('pg-old');
+    pane.querySelector('small').textContent='歷史報告 · '+date;
+    original.textContent='當時動作';
+    const history=card.querySelector('.position-decision-pane');
+    const details=document.createElement('details');
+    details.className='pg-history';
+    const summary=document.createElement('summary');
+    summary.textContent='查看歷史報告的區間與條件（'+date+'）';
+    details.append(summary);
+    history.replaceWith(details);
+    details.append(history);
+  }else{
+    pane.querySelector('small').textContent='報告 '+date+' · '+view.when;
+    badge.hidden=true;
+    original.textContent='報告新買條件';
+    pane.querySelector('strong').textContent=entry.tone==='ready'?
+      `快速操作區 ${row.addZone.low.toFixed(2)}–${row.addZone.high.toFixed(2)}`:entry.text==='不追高'?'等回測快速操作區':row.entryAction;
+  }
+}
+
+function cardQuoteGuide(card,quote){
+  const target=card.querySelector('[data-pg-move]');
+  if(!target) return;
+  const real=quote.kind==='成交價', valid=real && guide.fresh(quote.date);
+  const move=guide.move(quote.price,quote.reference);
+  target.dataset.tone=valid?move.tone:'wait';
+  target.querySelector('span').textContent=quote.date+' · '+(real?'較參考價':quote.kind);
+  target.querySelector('b').textContent=!real?'等待成交':!valid?'報價待更新':move.text;
+  const box=card.querySelector('[data-position-zone-chart]');
+  const low=Number(box?.dataset.zoneLow),high=Number(box?.dataset.zoneHigh);
+  const zone=valid?guide.position(quote.price,low,high):null;
+  const relation=zone?`${zone.pct<0?'低於':zone.pct>100?'高於':'位於'}${box.dataset.zoneLabel}`:'';
+  target.querySelector('small').textContent=!valid?'暫不判斷漲跌':card.classList.contains('pg-old')?'舊區間僅供回顧':
+    relation||(quote.reference?'參考價 '+quote.reference.toFixed(2):'缺少比較價');
+  if(box) box.dataset.relative=!zone?'unknown':zone.pct<0?'below':zone.pct>100?'above':'inside';
+}
+module.exports = {plotCandles,patternGuide,installPatterns,drawPriceGuide,renderCardGuide,cardQuoteGuide};
