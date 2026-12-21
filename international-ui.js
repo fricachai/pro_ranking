@@ -263,6 +263,10 @@ function installQuickGuide(rows, reportMeta, positionDecisionMeta, e, n, showSco
   const visibleQuoteRecords = () => {
     const codes = new Set([
       ...[...host.querySelectorAll('.quick-card[data-quick-code]')].map(card => card.dataset.quickCode),
+      ...[...document.querySelectorAll('#earlyBoard .es-item')].filter(card=>{
+        const rect=card.getBoundingClientRect();
+        return rect.bottom>0 && rect.top<window.innerHeight;
+      }).map(card=>card.dataset.esCode),
       ...[...document.querySelectorAll('#positionRows .position-card[data-position-code]')].map(card => card.dataset.positionCode)
     ]);
     return [...codes].map(code => rows.find(row => String(row.code) === String(code))).filter(row => row && ['TWSE', 'TPEX'].includes(row.market));
@@ -340,11 +344,14 @@ function installQuickGuide(rows, reportMeta, positionDecisionMeta, e, n, showSco
       node.textContent = gap + (Number.isFinite(costDifference) ? `；門檻較成本 ${costDifference >= 0 ? '+' : ''}${n(costDifference, 1)}%` : '');
     });
     const card=document.querySelector('.position-card[data-position-code="'+code+'"]');
-    if(card) cardQuoteGuide(card,quote);
+    if(card) { cardQuoteGuide(card,quote); early.live(card,quote); }
+    const pick=document.querySelector('#earlyBoard [data-es-code="'+code+'"]');
+    if(pick) early.live(pick,quote);
     document.querySelectorAll('[data-position-zone-chart]').forEach(node => { if (node.dataset.positionZoneChart === code) updatePositionZoneChart(node, quote.price, quote.kind); });
     document.querySelectorAll('[data-live-observation]').forEach(node => { if (node.dataset.liveObservation === code) updatePositionObservation(node, quote); });
   };
   const markObservationUnavailable = code => {
+    document.querySelectorAll('.position-card[data-position-code="'+code+'"], #earlyBoard [data-es-code="'+code+'"]').forEach(el=>early.live(el,null));
     const indicator=document.querySelector('.position-card[data-position-code="'+code+'"] [data-pg-move]');
     if(indicator){indicator.dataset.tone='wait';indicator.querySelector('b').textContent='報價待更新';indicator.querySelector('small').textContent='本次查詢未取得成交價';}
     document.querySelectorAll('[data-live-observation]').forEach(node => {

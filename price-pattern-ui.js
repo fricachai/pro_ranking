@@ -206,8 +206,8 @@ function installPatterns(stocks, funds, reportDate){
   };
   query.oninput=()=>query.setCustomValidity('');
   document.addEventListener('click',ev=>{
-    const button=ev.target.closest('[data-pattern]');
-    if(button) open(button.dataset.pattern);
+    const button=ev.target.closest('[data-pattern],[data-es-code]');
+    if(button) open(button.dataset.pattern||button.dataset.esCode);
   });
   $('close').onclick=()=>dialog.close();
   dialog.onclose=()=>{request?.abort();request=null;bars=null};

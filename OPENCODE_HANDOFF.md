@@ -925,3 +925,9 @@ OpenCode 必須依結果回報：
 - 定向檢索 PRICE_PATTERNS_V1、持股決策卡、中文路徑，讀取專案 SOP 的日 K 與 POSITION_LIVE_OBSERVATION_V1、編碼規則。採用日期及訊號分層，不沿用先前資料與舊的持股狀態。
 - price-guide.js 與 price-pattern-ui.js 負責入口、日期、趨勢、報酬和圖說。報告新買條件與快速操作 addZone 交叉確認，持股卡判斷採 positionDecisionMeta。低於 60 日 EMA 時原始 holdingAction 與持股卡可能不同，日 K 提示須標示持股卡來源。原報告及資料閘門不變。即時方向只取成交價對參考價，不把非成交價或損益當成漲跌。短線強弱用 5／20 日報酬方向，區間兩端各 20% 為接近界線，屬介面提示，沒有回測勝率結論。
 - 本機驗收執行 scripts/Test-PriceGuide.js、scripts/Test-PricePatterns.js，逐列核對 590 檔，瀏覽器測試 390、1050、1440 像素，含舊報告、股價、區間、切換天數、ETF 與持股卡。後續仍須用發布當時的 Actions 與線上位元組驗證。
+
+## 2026-12-21 支撐轉強觀察（EARLY_SIGNALS_V1）
+
+- 以公開 b3747bf 與 12/18 報告為基準，原本另處 6 檔 staged 不動。定向搜尋 PRICE_GUIDE_V2、PRICE_PATTERNS_V1、中文路徑 編碼。實讀專案 SOP 的日 K 與快速判讀、編碼防錯段。採用同一型態引擎、分開成交和收盤、相對路徑，排除歷史分數／先前上線狀態。
+- early-signals.js 在正常報告以既有 Yahoo 日 K 掃描，介面重繪從日期版 HTML 讀回同一 generatedAt 及 marketDate 的快照，變更規則須 --render-existing --refresh-patterns 重抓，低於 95% 有效覆蓋時該重抓不覆蓋網站。本次 590/590 日期與收盤吻合，7 檔有技術圖形，原新買條件皆未過，未改 JSON、CSV、排名或報告計算。初始數值為介面篩選設定，未回測。
+- early-ui.js、early-signals.css 與 international-ui.js 分別呈現 06 持股、07 最多 10 檔、08 型態篩選，優先近壓力、反彈、當日帶量突破，各組依量比再原名次排序。07 僅將可見觀察卡加到原 20 秒行情輪詢，不查全部排名。驗證 390／1050／1440 寬的排序、篩選、追蹤與日 K，合成報價確認盤中提示，實際報價缺成交價不更新箭頭。保留 16 型、日 K 觀察與新買門檻分流。發布須另驗 Actions 和兩個頁面內容。
