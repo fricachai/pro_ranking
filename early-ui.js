@@ -14,8 +14,76 @@ function intradaySignal(s,quote,date,now=Date.now()) {
   return {label,ttl:Math.min(90000-delay,Date.parse(quote.date+'T13:30:01+08:00')-now)};
 }
 
+// ENTRY_OPPORTUNITIES_V2. This view never modifies scores, actions or the daily pattern snapshot.
+function entryOpportunities(snapshot,rows,meta,guide,today) {
+  const ready=[], waiting=[];
+  let qualified=0, above=0, stale=false;
+  for(const row of rows) {
+    const a=row.bucket==='A' && row.entryAction==='可開始承接';
+    if(!a && !(row.bucket==='B' && row.entryAction==='等待確認')) continue;
+    const entry=guide.entry(row,meta,today);
+    if(entry.stale){stale=true;continue}
+    if(!meta.activeEtfDataComplete || !row.dataHealth?.eligible || !(row.dataHealth.score>=65) ||
+       row.officialMaterialRisk || row.isLimitUp || ['降低部位','優先降低風險'].includes(row.holdingAction)) continue;
+    const s=snapshot.signals[row.code],z=row.addZone;
+    if(!s || row.closeDate!==snapshot.date || !z || !(z.low>0 && z.high>=z.low) ||
+       ![z.high,z.low,s.price].every(Number.isFinite)) continue;
+    if(a){qualified++;if(s.price>z.high)above++}
+    if(s.price<=s.support || z.high<=s.support || !['rise','flat','test','turn','near','break'].includes(s.state))continue;
+    if([2,5,7,8,11,13,15].includes(s.id) && s.state!=='break')continue;
+    const diff=Math.max(z.low,Math.min(s.price,z.high))-s.price;
+    const distance=Math.abs(diff)/s.price;
+    const ok=a && entry.tone==='ready' && !diff && s.setup && s.id>0 && s.asOf===snapshot.date &&
+      ['turn','near','break'].includes(s.state);
+    if(!ok && distance>.04)continue;
+    const reason=row.rejectionReasons?.[0]||'';
+    let hint;
+    if(ok)hint='✓ 可評估分批';
+    else if(a)hint=diff?'等進入承接區':entry.tone!=='ready'?'等報告價確認':'等型態轉強';
+    else if(/外資持股尚未|不可比/.test(reason))hint='等外資資料確認';
+    else if(/外資/.test(reason))hint='等外資回穩';
+    else if(/主動ETF/.test(reason))hint='等主動 ETF 停止減碼';
+    else if(/ETF/.test(reason))hint='等 ETF 回穩';
+    else if(/投信/.test(reason))hint='等投信回穩';
+    else if(/營收/.test(reason))hint='等營收改善';
+    else if(row.technical?.ema60Slope<0)hint='等 60 日線走平';
+    else if(row.score<67)hint='等評分達 67';
+    else hint='等新買資格';
+    (ok?ready:waiting).push({row,s,a,hint,distance,ok});
+  }
+  const order=(x,y)=>Number(y.a)-Number(x.a)||x.distance-y.distance||
+    Number(y.s.setup)-Number(x.s.setup)||x.row.rank-y.row.rank;
+  ready.sort(order); waiting.sort(order);
+  return {ready:ready.slice(0,10),waiting:waiting.slice(0,Math.max(0,10-ready.length)),qualified,above,
+    stale,readyTotal:ready.length};
+}
+
+function volumeText(ratio) {
+  // Keep the thresholds distinguishable even when a ratio rounds up to the boundary.
+  const rounded=+ratio.toFixed(2);
+  return [.8,1.2,3].some(t=>ratio<t && rounded>=t)?String(ratio):rounded.toFixed(2);
+}
+
+function volumeCue(s) {
+  const v=s.ratio, prev=s.trail.at(-2);
+  if(!Number.isFinite(v)||v<=0||!Number.isFinite(prev))return '量能不足以判讀';
+  const band=v>=3?'大量':v>=1.2?'放量':v<.8?'量縮':'量平';
+  const direction=s.state==='break'?'突破':s.state==='lost'?'跌破':
+    s.price>prev?'上漲':s.price<prev?'下跌':'平盤';
+  return band+direction;
+}
+
+function zoneGap(p,z) {
+  const diff=Math.max(z.low,Math.min(p,z.high))-p;
+  if(!diff)return '已在承接區';
+  const pct=Math.abs(diff)*100/p;
+  return `${diff>0?'待回升':'待回落'} ${+Math.abs(diff).toFixed(2)} 元（${pct<.01?'<0.01':+pct.toFixed(2)}%）`;
+}
+
 function earlyView(snapshot,rows,meta,guide,esc) {
   const {signals,picks,date}=snapshot;
+  const selection=entryOpportunities(snapshot,rows,meta,guide);
+  const selected=new Map([...selection.ready,...selection.waiting].map(v=>[v.row.code,v]));
   const labels={lost:'↓ 跌破支撐',below:'↓ 支撐下方',failed:'⚠ 突破回落',reclaim:'◆ 跌破後收回',late:'⇈ 漲幅已大',
     break:'↑ 初破壓力',above:'↑ 壓力上方',test:'◆ 測支撐',fall:'↘ 回落守撐',
     near:'↗ 逼近壓力',turn:'↗ 支撐反彈',rise:'↗ 支撐上行',flat:'→ 支撐上方'};
@@ -26,7 +94,9 @@ function earlyView(snapshot,rows,meta,guide,esc) {
   function match(code) {
     const choice=filter.value;
     if(!choice)return true;
-    if(choice==='list')return picks.includes(code);
+    if(choice==='list')return selected.has(code);
+    if(choice==='ready')return selected.get(code)?.ok===true;
+    if(choice==='pattern')return picks.includes(code);
     return !!signals[code] && groups[choice].includes(signals[code].state);
   }
   function spark(s) {
@@ -39,7 +109,7 @@ function earlyView(snapshot,rows,meta,guide,esc) {
       <circle cx="83" cy="${y(s.price)}" r="3" fill="#164c42"/></svg>`;
   }
   function detail(s) {
-    return `${date} 收盤 ${fmt(s.price)}｜${s.name}｜${s.asOf} 支撐 ${fmt(s.support)}、壓力 ${fmt(s.resistance)}｜量比 ${s.ratio.toFixed(2)}`;
+    return `${date} 收盤 ${fmt(s.price)}｜${s.name}｜${s.asOf} 支撐 ${fmt(s.support)}、壓力 ${fmt(s.resistance)}｜${volumeCue(s)} ${volumeText(s.ratio)} 倍（前 20 日均量）`;
   }
   function chip(code,card=false) {
     const s=signals[code];
@@ -47,29 +117,40 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     const label=labels[s.state];
     const title=esc(detail(s));
     return `<button type="button" data-es-code="${esc(code)}" class="es-chip" data-stage="${esc(s.state)}" title="${title}" aria-label="${esc(code)} ${label} ${title}，開啟日 K">
-      <strong>${label}</strong>${card?spark(s):''}<small>撐 ${fmt(s.support)} · 壓 ${fmt(s.resistance)}</small>${card?`<small>${date.slice(5)} 收盤 · ${esc(s.name)}</small><b data-es-live hidden></b>`:''}</button>`;
+      <strong>${label}</strong>${card?spark(s):''}<small>撐 ${fmt(s.support)} · 壓 ${fmt(s.resistance)}</small><small>${volumeCue(s)} · ${esc(volumeText(s.ratio))} 倍</small>${card?`<small>${date.slice(5)} 收盤 · ${esc(s.name)}</small><b data-es-live hidden></b>`:''}</button>`;
   }
   function drawBoard() {
     const board=document.getElementById('earlyBoard'), total=Object.keys(signals).length;
-    const items=picks.slice(0,10).map((code,i)=>{
-      const row=rows.find(r=>r.code===code),s=signals[code],entry=guide.entry(row,meta);
-      const name=s.id===16?'趨勢線':s.name.split('・')[0];
-      const gap=(s.resistance/s.price-1)*100;
-      return `<button type="button" class="es-item" data-es-code="${esc(code)}" title="${esc(detail(s))}，開啟日 K">
-        <span class="es-index">${String(i+1).padStart(2,'0')}</span>
-        <span><strong>${esc(code)} ${esc(row.name)}</strong><small>${esc(name)}</small></span>
+    const {ready,readyTotal,waiting,qualified,above,stale}=selection;
+    const cards=(list,offset)=>list.map(({row,s,hint,ok},i)=>{
+      const code=row.code,z=row.addZone;
+      const why=ok?'新買、價格及型態均符合':row.rejectionReasons?.[0]||hint;
+      return `<button type="button" class="es-item" data-es-code="${esc(code)}" data-ready="${ok}" title="${esc(detail(s))}｜${esc(why)}，開啟日 K">
+        <span class="es-index">${String(offset+i+1).padStart(2,'0')}</span>
+        <span class="es-stock"><strong>${esc(code)} ${esc(row.name)}</strong><small>${labels[s.state]}</small><small>${esc(s.id===16?'趨勢線':s.id?s.name.split('・')[0]:'20 日區間')}</small></span>
         ${spark(s)}
-        <span><strong class="es-stage">${labels[s.state]}</strong><small>${gap<0?'高於壓力 '+((s.price/s.resistance-1)*100).toFixed(1):'距壓力 '+gap.toFixed(1)}%</small></span>
-        <span class="es-last"><strong>${fmt(s.price)}</strong><small>量 ${s.ratio.toFixed(2)} 倍</small></span>
-        <span class="es-action" data-tone="${entry.tone}">${esc(entry.text)}</span><b data-es-live hidden></b></button>`;
+        <span class="es-last"><strong>${fmt(s.price)}</strong><small>${volumeCue(s)} ${esc(volumeText(s.ratio))} 倍</small></span>
+        <span class="es-zone"><strong>${esc(zoneGap(s.price,z))}</strong><small>承接 ${fmt(z.low)}–${fmt(z.high)}</small></span>
+        <span class="es-action">${esc(hint)}</span><b data-es-live hidden></b></button>`;
     }).join('');
-    board.innerHTML=`<div class="es-head"><h3>支撐轉強觀察 <b>${Math.min(picks.length,10)} 檔</b></h3>
+    const explain=!total?'日 K 資料不足':!meta.activeEtfDataComplete?'ETF 資料待更新':
+      !qualified && stale?'報告已過期，請先更新':!qualified?'沒有通過新買與風險條件的股票':
+      qualified===above?`${qualified} 檔通過新買資格，收盤都高於承接區`:'新買、承接區與支撐轉強尚未同時符合';
+    board.innerHTML=`<div class="es-head"><h3>支撐轉強 · 買點掃描</h3>
       <span>${guide.fresh(date)?'':'歷史資料 · '}${esc(date)} 收盤　已掃描 ${total} / ${rows.length}</span>
-      <details><summary>篩選條件</summary><p>Yahoo 日 K 與報告收盤核對，沿用 8 類 16 型。近 5 日低點曾落在型態支撐 −3%～+1.5%，當根收回支撐，最新收紅且高於前收。排除未突破的偏空型態、回穿、漲停及資料健康未通過者。單日漲幅上限 4%、5 日 7%、距近 5 日低點 8%、超過壓力 2.5% 以內。</p>
-      <p>依序列出距壓力 3% 內且位於區間上方 35% 的反彈、其餘支撐反彈、當日首次上穿且量達前 20 日均量 1.2 倍的突破。同組按量比、中期排名排序，最多 10 檔。圖為近 10 日收盤，紅虛線為壓力、藍虛線為支撐。點選查看最新日 K，來源與時間可能不同，留意除權息。</p></details></div>
-      <div class="es-grid">${items||`<p>${total?'這次沒有符合條件的股票':'日 K 資料不足，暫停篩選'}</p>`}</div>
-      <div class="es-foot">末欄為新買判斷 · 盤中僅標示 90 秒內成交價，未標示時看收盤　${picks.length>10?'共 '+picks.length+' 檔符合，08 可篩選全部。':''}點選看日 K</div>`;
+      <details><summary>怎麼選？量怎麼看？</summary>
+      <p><b>先看價格，再看量。</b> 量比是收盤日成交量除以前 20 個交易日均量。2.21 倍就是比平均多 121%。放量突破表示有成交量配合，放量下跌要留意賣壓。量縮上漲則等後續確認。量比不作為排名加分。</p>
+      <p>本站用低於 0.8 倍表示量縮，0.8 至未滿 1.2 倍為量平，1.2 倍起為放量，3 倍起為大量。以上是顯示門檻，未經勝率回測。</p>
+      <p><b>符合買點</b> 須通過原系統 A 級與資料健康門檻，報告參考價、收盤價均在承接區內，且 16 型出現支撐反彈、逼近壓力或當日帶量突破。近 5 日曾測試支撐並守住、當天收紅上漲，突破量至少 1.2 倍，排除漲幅過大。</p>
+      <p><b>接近買點</b> 限 A 或 B 級、守住支撐且距承接區不超過 4%。排除已跌破、回穿、漲幅過大、重大風險及減碼訊號。也可用 20 日區間觀察，尚未確認型態。A 級優先，再依距離、型態及原排名排序。提示只列其中一項待確認條件。</p>
+      <p>差額是收盤到承接區最近邊界的距離，百分比以收盤為分母。盤中另以最新成交價計算，不變更收盤資格。迷你圖為 Yahoo 近 10 日收盤，紅線為壓力、藍線為支撐。</p></details></div>
+      <div class="es-group es-qualified"><strong>✓ 符合買點　${ready.length} 檔</strong><span>${ready.length?(readyTotal>10?'共 '+readyTotal+' 檔，列前 10 檔':'可評估分批 · 下單前再核對現價'):explain}</span></div>
+      ${ready.length?`<div class="es-grid" id="es-ready">${cards(ready,0)}</div>`:''}
+      ${waiting.length?`<div class="es-group es-watch"><strong>◷ 接近買點　${waiting.length} 檔</strong><span>尚未符合 · 價格入區後仍須確認新買資格與型態</span></div>
+      <div class="es-grid" id="es-waiting">${cards(waiting,ready.length)}</div>`:''}
+      <div class="es-foot">點選看日 K　·　量比對照前 20 日均量，越大不代表越適合買　·　盤中僅標示 90 秒內成交價</div>`;
   }
+
   function live(card,quote){
     const el=card.querySelector('[data-es-live]');
     if(!el)return;
@@ -77,11 +158,13 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     const v=quote && intradaySignal(signals[card.dataset.positionCode||card.dataset.esCode],quote,date);
     el.hidden=!v;
     if(v){
-      el.textContent='盤中 '+fmt(quote.price)+' '+v.label+' · 待收盤';
+      const item=selected.get(card.dataset.esCode);
+      const gap=item?zoneGap(quote.price,item.row.addZone):'';
+      el.textContent='盤中 '+fmt(quote.price)+' '+v.label+(gap?' · '+gap:'')+' · 待收盤';
       el.title=quote.date+' '+quote.time+' 證交所成交價';
       el.timeout=setTimeout(()=>{el.hidden=true},v.ttl);
     }
   }
   return {chip,match,drawBoard,live};
 }
-module.exports={earlyView,intradaySignal};
+module.exports={earlyView,intradaySignal,entryOpportunities,volumeCue,volumeText,zoneGap};

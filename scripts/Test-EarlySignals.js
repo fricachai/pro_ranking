@@ -62,3 +62,41 @@ if(page.includes('id="early-snapshot"')){
   }
 }
 console.log('EARLY_SIGNALS_V1 PASS');
+
+// ENTRY_OPPORTUNITIES_V2. The original seven technical matches did not pass the buy gate.
+const {entryOpportunities,volumeCue,volumeText,zoneGap}=require('../early-ui');
+const guide=require('../price-guide')();
+const meta={marketDate:date,etfDate:date,foreignHoldingDate:date,institutionalDate:date,activeEtfDataComplete:true};
+const entryRow={code:'1001',rank:9,closeDate:date,close:102,analysisPrice:102,addZone:{low:101,high:103},
+  bucket:'A',entryAction:'可開始承接',dataHealth:{eligible:true,score:100}};
+const signal={...trial(),asOf:date};
+const pool=Array.from({length:15},(_,i)=>({...entryRow,code:String(2000+i),rank:i+1,bucket:'B',entryAction:'等待確認'}));
+const sample=[...pool,entryRow];
+const sampleData={date,signals:Object.fromEntries(sample.map(r=>[r.code,signal]))};
+const board=entryOpportunities(sampleData,sample,meta,guide,date);
+assert.equal(board.ready.length,1);
+assert.equal(board.ready[0].row.code,'1001');
+assert.equal(board.waiting.length,9);
+assert.equal(board.waiting[0].row.code,'2000');
+assert.ok(board.waiting.every(item=>!item.ok));
+assert.equal(entryOpportunities(sampleData,pool,meta,guide,date).waiting.length,10);
+assert.equal(entryOpportunities(sampleData,sample,meta,guide,'2026-12-24').waiting.length,0);
+assert.equal(entryOpportunities(sampleData,sample,{...meta,activeEtfDataComplete:false},guide,date).ready.length,0);
+for(const extra of [{bucket:'C'},{bucket:'D'},{officialMaterialRisk:true},{isLimitUp:true},{dataHealth:{score:64,eligible:true}},{holdingAction:'降低部位'},{addZone:null}]){
+  const x=entryOpportunities(sampleData,[{...entryRow,...extra}],meta,guide,date);
+  assert.equal(x.ready.length+x.waiting.length,0);
+}
+for(const extra of [{id:0},{setup:false},{state:'late'},{state:'failed'},{price:103.1},{support:102}]){
+  const x=entryOpportunities({date,signals:{1001:{...signal,...extra}}},[entryRow],meta,guide,date);
+  assert.equal(x.ready.length,0);
+}
+assert.equal(zoneGap(102,entryRow.addZone),'已在承接區');
+assert.equal(zoneGap(100,entryRow.addZone),'待回升 1 元（1%）');
+assert.equal(zoneGap(377,{low:372,high:376.5}),'待回落 0.5 元（0.13%）');
+assert.equal(volumeCue({...signal,state:'break',ratio:2.21}),'放量突破');
+assert.equal(volumeCue({...signal,price:99,ratio:2.21}),'放量下跌');
+assert.equal(volumeCue({...signal,ratio:.7}),'量縮上漲');
+assert.equal(volumeCue({...signal,ratio:1.1989}),'量平上漲');
+assert.equal(volumeText(1.1989),'1.1989');
+assert.equal(volumeCue({...signal,ratio:3}),'大量上漲');
+console.log('ENTRY_OPPORTUNITIES_V2 PASS');

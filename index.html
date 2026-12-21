@@ -595,14 +595,11 @@ td button[data-pattern]{display:flex;margin:4px 0 0}
 .es-head details p{font-size:14px;margin:6px 0;line-height:1.55}
 .es-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;padding:0 12px}
 .es-item,.es-chip{font:inherit;cursor:pointer;text-align:left;border:0;color:#163a31;background:none;line-height:1.35}
-.es-grid .es-item{min-width:0;display:grid;grid-template-columns:24px minmax(94px,1.15fr) 85px minmax(98px,1fr) 78px 86px;gap:6px;align-items:center;padding:10px 2px;border-bottom:1px solid #dbe6de;font-size:15px;border-radius:0}
 .es-item:hover,.es-chip:hover{background:#eff7f3;box-shadow:inset 3px 0 #147254}
 .es-item small,.es-chip small{display:block;color:#496458;font-size:12px;font-weight:500;margin-top:3px}
 .es-item [data-es-live]:not([hidden]){grid-column:1/-1;text-align:right;font-size:13px;background:#f3f8f5;margin:0;padding:3px 6px;border:none}
 .es-index{color:#648075;font-size:13px}
 .es-spark{width:100%;height:35px}
-.es-last{text-align:right}.es-action{text-align:center;color:#825006;font-size:14px;font-weight:700}
-.es-action[data-tone=avoid]{color:#884335}.es-action[data-tone=ready]{color:#12523c}
 .es-stage,.es-chip[data-stage=near],.es-chip[data-stage=turn],.es-chip[data-stage=break],.es-chip[data-stage=rise],.es-chip[data-stage=above]{color:#a83427}
 .es-chip[data-stage=lost],.es-chip[data-stage=below],.es-chip[data-stage=fall]{color:#006944}
 .es-chip[data-stage=reclaim],.es-chip[data-stage=late],.es-chip[data-stage=failed],.es-chip[data-stage=test]{color:#8a5107}
@@ -611,9 +608,26 @@ td button[data-pattern]{display:flex;margin:4px 0 0}
 .position-card .es-spark{float:right;width:36%;height:22px}
 .position-card .es-chip small{clear:both}
 [data-es-live]:not([hidden]){display:block;padding-top:5px;border-top:1px solid #b9d7c5;font-size:14px;margin-top:6px;color:#144c41}
-@container(max-width:1080px){.es-grid{grid-template-columns:1fr}.es-grid .es-item{grid-template-columns:30px 1.25fr 1fr 1fr .8fr 1fr}}
-@container(max-width:590px){.es-grid{padding:0 5px}.es-grid .es-item{grid-template-columns:1.3fr .85fr 1.15fr;gap:3px 5px;font-size:14px}.es-index{display:none}.es-last{display:flex;grid-column:1/3;align-items:center;gap:8px;text-align:left}.es-last small{margin:0}.es-action{text-align:left;font-size:13px}.es-head,.es-foot{padding:8px}.es-head details{margin-left:0}.es-head span{font-size:12px}}
 #fullRankingSection .filters #positionOnly{flex:none;width:18px;min-width:18px;margin:0}#fullRankingSection .filters .position-toggle{justify-content:flex-start;gap:8px;min-width:0} .es-chip:focus-visible,.es-item:focus-visible{outline:3px solid #b58a29;outline-offset:-3px}
+.es-group{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px 14px;font-size:14px;color:#446257;border-block:1px solid #d6e4dd}
+.es-group strong{font-size:16px;color:#0d6041}.es-qualified{background:#f7fbf9}.es-watch{background:#fcf8ef;color:#785015}.es-watch strong{color:#764609}
+.es-grid .es-item{min-width:0;display:grid;grid-template-columns:23px minmax(100px,1fr) 70px minmax(110px,1fr) minmax(156px,1.5fr);gap:2px 9px;align-items:center;padding:10px 3px;border-bottom:1px solid #dbe6de;font-size:15px;border-radius:0}
+.es-stock,.es-last,.es-zone,.es-index,.es-spark{min-width:0}
+.es-item .es-stock,.es-item .es-index,.es-item .es-spark,.es-item .es-last{grid-row:1/3}
+.es-grid .es-item .es-action{grid-column:5;font-size:13px;font-weight:700;color:#885209;text-align:left}
+.es-item[data-ready=true] .es-action{color:#116143}
+.es-grid .es-zone strong{font-size:14px;color:#174c68}.es-grid .es-zone small{margin:0}
+.es-grid .es-item small{font-size:13px}.es-grid .es-last{text-align:left}
+.es-grid .es-item [data-es-live]:not([hidden]){grid-row:3}
+@container(max-width:1100px){.es-grid{grid-template-columns:1fr}.es-grid .es-item{grid-template-columns:25px 1fr 85px 1.15fr 1.5fr 1.15fr}.es-grid .es-item .es-action{grid-column:6;grid-row:1/3}.es-grid .es-zone{grid-row:1/3}}
+@container(max-width:700px){
+ .es-head,.es-group,.es-foot{padding:8px;gap:4px 10px}.es-head details{margin-left:0}.es-head span,.es-group span{font-size:12px}
+ .es-grid{padding:0 6px}.es-grid .es-item{grid-template-columns:minmax(0,1fr) 20% minmax(0,1.08fr);gap:6px 4px;font-size:14px}
+ .es-grid .es-item .es-index{display:none}.es-grid .es-item .es-stock,.es-grid .es-item .es-spark,.es-grid .es-item .es-last{grid-row:1}
+ .es-grid .es-item .es-last{text-align:right}.es-grid .es-item small{font-size:12px}
+ .es-grid .es-item .es-zone{grid-row:2;grid-column:1/3}.es-grid .es-item .es-action{grid-row:2;grid-column:3;text-align:right}
+ .es-grid .es-item [data-es-live]:not([hidden]){text-align:left}
+}
 
 </style>
 </head>
@@ -645,7 +659,7 @@ td button[data-pattern]{display:flex;margin:4px 0 0}
       <li><a href="#quickGuide" data-jump-target="quickGuide"><span class="page-jump-step">04</span><span><strong>個股快速操作</strong><small>現在買、維持或減碼</small></span></a></li>
       <li><a href="#sourceAudit" data-jump-target="sourceAudit"><span class="page-jump-step">05</span><span><strong>資料完整性與限制</strong><small>來源日期與缺漏說明</small></span></a></li>
       <li><a href="#positionSection" data-jump-target="positionSection"><span class="page-jump-step">06</span><span><strong>持股決策總覽</strong><small>已持有部位的今天動作</small></span></a></li>
-      <li><a href="#top30Section" data-jump-target="top30Section"><span class="page-jump-step">07</span><span><strong>轉強觀察與前30名</strong><small>快速掃描研究優先順序</small></span></a></li>
+      <li><a href="#top30Section" data-jump-target="top30Section"><span class="page-jump-step">07</span><span><strong>買點掃描與前30名</strong><small>快速掃描研究優先順序</small></span></a></li>
       <li><a href="#fullRankingSection" data-jump-target="fullRankingSection"><span class="page-jump-step">08</span><span><strong>完整股票排名</strong><small>搜尋、篩選與排序</small></span></a></li>
       <li><a href="#horizonFramework" data-jump-target="horizonFramework"><span class="page-jump-step">09</span><span><strong>三時間尺度評分架構</strong><small>短／中／長期怎麼算</small></span></a></li>
     </ol>
@@ -4071,7 +4085,7 @@ function renderAll(){
 
 <section class="section"><h2>篩選覆蓋</h2><div class="summary-grid"><div><b>590／590</b><span>本次納入普通股／ETF持股可辨識母體</span></div><div><b>453</b><span>具官方外資持股趨勢</span></div><div><b>3</b><span>A級：通過初步布局門檻</span></div><div><b>198</b><span>D級：硬性條件排除</span></div></div></section>
 
-  <section class="section" id="top30Section"><h2>支撐轉強與前30名</h2><div id="earlyBoard"></div><h3>前30名與主要風險</h3><p class="section-lead">排名只使用「中期研究分數」；短期分數回答時機，長期分數是方法覆蓋85%的初篩，資料健康度則獨立顯示。點擊分數可查看明細；點選 #、短期、中期或長期表頭可切換由小到大／由大到小排序。</p><div class="table-scroll-tools"><button class="scroll-button" id="top30ScrollLeft" type="button" title="向左捲動" aria-label="前30名表格向左捲動">&#8592;</button><div class="top-scroll" id="top30TopScroll" aria-label="前30名表格水平捲軸"><div class="top-scroll-sizer" id="top30TopScrollSizer"></div></div><button class="scroll-button" id="top30ScrollRight" type="button" title="向右捲動" aria-label="前30名表格向右捲動">&#8594;</button></div><div class="table-wrap top30-table-wrap" id="top30TableWrap"><table class="top30-table" id="top30Table"><thead><tr><th><button class="table-sort-button" type="button" data-table-sort="rank" aria-label="#排序"># <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>股票</th><th>型態 · 12-18 收盤</th><th>追蹤</th><th>建立新部位</th><th>已經持有</th><th><button class="table-sort-button" type="button" data-table-sort="short" aria-label="短期時機排序">短期時機 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="medium" aria-label="中期研究／排名排序">中期研究／排名 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="long" aria-label="長期初篩排序">長期初篩 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>資料健康</th><th>營收YoY</th><th>PE</th><th>ETF 5日</th><th>主動ETF 5日</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信買賣超5日</th><th>RSI</th><th>K／D</th><th>最先注意風險</th></tr></thead><tbody>
+  <section class="section" id="top30Section"><h2>買點掃描與前30名</h2><div id="earlyBoard"></div><h3>前30名與主要風險</h3><p class="section-lead">排名只使用「中期研究分數」；短期分數回答時機，長期分數是方法覆蓋85%的初篩，資料健康度則獨立顯示。點擊分數可查看明細；點選 #、短期、中期或長期表頭可切換由小到大／由大到小排序。</p><div class="table-scroll-tools"><button class="scroll-button" id="top30ScrollLeft" type="button" title="向左捲動" aria-label="前30名表格向左捲動">&#8592;</button><div class="top-scroll" id="top30TopScroll" aria-label="前30名表格水平捲軸"><div class="top-scroll-sizer" id="top30TopScrollSizer"></div></div><button class="scroll-button" id="top30ScrollRight" type="button" title="向右捲動" aria-label="前30名表格向右捲動">&#8594;</button></div><div class="table-wrap top30-table-wrap" id="top30TableWrap"><table class="top30-table" id="top30Table"><thead><tr><th><button class="table-sort-button" type="button" data-table-sort="rank" aria-label="#排序"># <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>股票</th><th>型態 · 12-18 收盤</th><th>追蹤</th><th>建立新部位</th><th>已經持有</th><th><button class="table-sort-button" type="button" data-table-sort="short" aria-label="短期時機排序">短期時機 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="medium" aria-label="中期研究／排名排序">中期研究／排名 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="long" aria-label="長期初篩排序">長期初篩 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>資料健康</th><th>營收YoY</th><th>PE</th><th>ETF 5日</th><th>主動ETF 5日</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信買賣超5日</th><th>RSI</th><th>K／D</th><th>最先注意風險</th></tr></thead><tbody>
     <tr><td>1</td><td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3044.TW/technical-analysis" target="_blank" rel="noreferrer" title="開啟 健鼎 Yahoo技術分析"><b>3044</b> 健鼎</a><button type="button" data-pattern="3044" aria-label="查看 3044 日 K 型態">日 K</button></td><td data-es-top="3044"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="3044" aria-label="追蹤 3044 健鼎"></td><td data-pg-entry="3044">可開始承接</td><td class="state-add">符合加碼條件</td><td><a class="score-link" href="#score-3044" data-score-code="3044" data-score-tab="short" title="開啟短期評分明細">80</a></td><td><a class="score-link" href="#score-3044" data-score-code="3044" title="查看 健鼎 的三時間尺度評分、判斷資料與來源">78</a></td><td><a class="score-link" href="#score-3044" data-score-code="3044" data-score-tab="long" title="開啟長期評分明細">62</a></td><td>100% 可用</td><td>+117.9%</td><td>17.7</td><td>+611</td><td>+528</td><td>+438</td><td>+1,109</td><td>+347</td><td>+762</td><td>53.8</td><td>63.0／52.6</td><td>—</td></tr>
     <tr><td>2</td><td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/9939.TW/technical-analysis" target="_blank" rel="noreferrer" title="開啟 宏全 Yahoo技術分析"><b>9939</b> 宏全</a><button type="button" data-pattern="9939" aria-label="查看 9939 日 K 型態">日 K</button></td><td data-es-top="9939"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="9939" aria-label="追蹤 9939 宏全"></td><td data-pg-entry="9939">可開始承接</td><td class="state-add">符合加碼條件</td><td><a class="score-link" href="#score-9939" data-score-code="9939" data-score-tab="short" title="開啟短期評分明細">74</a></td><td><a class="score-link" href="#score-9939" data-score-code="9939" title="查看 宏全 的三時間尺度評分、判斷資料與來源">69</a></td><td><a class="score-link" href="#score-9939" data-score-code="9939" data-score-tab="long" title="開啟長期評分明細">49</a></td><td>100% 完整</td><td>+24.0%</td><td>11.6</td><td>+936</td><td>0</td><td>+932</td><td>+1,378</td><td>+919</td><td>+935</td><td>70.2</td><td>69.8／66.6</td><td>ETF加碼金額或跨基金共識尚未同時成立</td></tr>
     <tr><td>3</td><td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6579.TW/technical-analysis" target="_blank" rel="noreferrer" title="開啟 研揚 Yahoo技術分析"><b>6579</b> 研揚</a><button type="button" data-pattern="6579" aria-label="查看 6579 日 K 型態">日 K</button></td><td data-es-top="6579"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="6579" aria-label="追蹤 6579 研揚"></td><td data-pg-entry="6579">可開始承接</td><td class="state-hold">正常持有</td><td><a class="score-link" href="#score-6579" data-score-code="6579" data-score-tab="short" title="開啟短期評分明細">68</a></td><td><a class="score-link" href="#score-6579" data-score-code="6579" title="查看 研揚 的三時間尺度評分、判斷資料與來源">69</a></td><td><a class="score-link" href="#score-6579" data-score-code="6579" data-score-tab="long" title="開啟長期評分明細">68</a></td><td>100% 完整</td><td>+49.6%</td><td>18.7</td><td>+1</td><td>0</td><td>+734</td><td>+1,004</td><td>+730</td><td>+1</td><td>66.8</td><td>75.5／70.9</td><td>ETF加碼金額或跨基金共識尚未同時成立</td></tr>
@@ -4103,7 +4117,7 @@ function renderAll(){
     <tr><td>29</td><td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/7734.TWO/technical-analysis" target="_blank" rel="noreferrer" title="開啟 印能科技 Yahoo技術分析"><b>7734</b> 印能科技</a><button type="button" data-pattern="7734" aria-label="查看 7734 日 K 型態">日 K</button></td><td data-es-top="7734"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="7734" aria-label="追蹤 7734 印能科技"></td><td data-pg-entry="7734">等待確認</td><td class="state-hold">正常持有</td><td><a class="score-link" href="#score-7734" data-score-code="7734" data-score-tab="short" title="開啟短期評分明細">58</a></td><td><a class="score-link" href="#score-7734" data-score-code="7734" title="查看 印能科技 的三時間尺度評分、判斷資料與來源">68</a></td><td><a class="score-link" href="#score-7734" data-score-code="7734" data-score-tab="long" title="開啟長期評分明細">71</a></td><td>100% 可用／部分可比</td><td>+257.8%</td><td>30.6</td><td>0</td><td>0</td><td>—</td><td>—</td><td>+42</td><td>-100</td><td>49.1</td><td>56.7／47.5</td><td>外資持股尚未完成5／10日可比核對或期間有非市場異動；此項不給分，不解讀為轉弱</td></tr>
     <tr><td>30</td><td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2395.TW/technical-analysis" target="_blank" rel="noreferrer" title="開啟 研華 Yahoo技術分析"><b>2395</b> 研華</a><button type="button" data-pattern="2395" aria-label="查看 2395 日 K 型態">日 K</button></td><td data-es-top="2395"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="2395" aria-label="追蹤 2395 研華"></td><td data-pg-entry="2395">等待確認</td><td class="state-hold">正常持有</td><td><a class="score-link" href="#score-2395" data-score-code="2395" data-score-tab="short" title="開啟短期評分明細">69</a></td><td><a class="score-link" href="#score-2395" data-score-code="2395" title="查看 研華 的三時間尺度評分、判斷資料與來源">68</a></td><td><a class="score-link" href="#score-2395" data-score-code="2395" data-score-tab="long" title="開啟長期評分明細">59</a></td><td>100% 可用</td><td>+97.5%</td><td>39.3</td><td>+16</td><td>+733</td><td>-1,183</td><td>-3,568</td><td>-1,399</td><td>+3,308</td><td>70.3</td><td>83.9／76.5</td><td>ETF 1/3日已轉為減碼</td></tr></tbody></table></div></section>
 
- <section class="section" id="fullRankingSection"><h2>完整 590 檔 ETF持有普通股排名</h2><div class="filters"><input id="search" type="search" placeholder="搜尋代號或名稱"><select id="earlyFilter" aria-label="篩選日 K 型態"><option value="">全部型態</option><option value="list">支撐轉強清單</option><option value="up">支撐上行／反彈</option><option value="above">突破／壓力上方</option><option value="pull">回落／測支撐</option><option value="weak">跌破／支撐下方</option><option value="risk">漲幅已大／回穿</option></select><select id="bucket"><option value="">全部新部位動作</option><option value="A">可開始承接</option><option value="B">等待確認</option><option value="C">暫不承接</option><option value="D">不建立部位</option></select><select id="sector"><option value="">全部產業</option><option>其他</option><option>半導體</option><option>原物料</option><option>工業</option><option>建材營造</option><option>數位雲端</option><option>文化創意業</option><option>民生消費</option><option>紡織纖維</option><option>綠能環保</option><option>金融</option><option>電子科技</option></select><label class="position-toggle"><input id="positionOnly" type="checkbox"> <span>只看我的布局追蹤</span></label></div><div class="table-scroll-tools"><button class="scroll-button" id="scrollLeft" type="button" title="向左捲動" aria-label="向左捲動">&#8592;</button><div class="top-scroll" id="fullTopScroll" aria-label="表格水平捲軸"><div class="top-scroll-sizer" id="fullTopScrollSizer"></div></div><button class="scroll-button" id="scrollRight" type="button" title="向右捲動" aria-label="向右捲動">&#8594;</button></div><div class="table-wrap full-table-wrap" id="fullTableWrap"><table class="full-table" id="fullTable"><thead><tr><th><button class="table-sort-button" type="button" data-table-sort="rank" aria-label="#排序"># <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>股票</th><th>型態 · 12-18 收盤</th><th>追蹤</th><th>產業</th><th>建立新部位</th><th>已經持有</th><th><button class="table-sort-button" type="button" data-table-sort="short" aria-label="短期時機排序">短期時機 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="medium" aria-label="中期研究／排名排序">中期研究／排名 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="long" aria-label="長期初篩排序">長期初篩 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>資料健康</th><th>即時/收盤</th><th>營收YoY</th><th>累計YoY</th><th>PE</th><th>ETF 5日</th><th>ETF 10日</th><th>主動5日</th><th>外資持股比</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信5日</th><th>投信10日</th><th>RSI</th><th>K／D</th><th>距20EMA</th><th>主要風險</th></tr></thead><tbody id="fullRows"></tbody></table></div><p class="small">中期研究分數決定排名；短期與長期分數提供不同時間尺度，不可互相替代。點選 # 或三個時間尺度表頭可排序顯示，但不改變研究排名、分數或投資動作。外資持股比率高低本身不是買賣訊號，重點是持股存量、法人買賣流量與ETF方向是否一致。</p></section>
+ <section class="section" id="fullRankingSection"><h2>完整 590 檔 ETF持有普通股排名</h2><div class="filters"><input id="search" type="search" placeholder="搜尋代號或名稱"><select id="earlyFilter" aria-label="篩選日 K 型態"><option value="">全部型態</option><option value="list">07 買點與候選</option><option value="ready">只看符合買點</option><option value="pattern">純型態轉強</option><option value="up">支撐上行／反彈</option><option value="above">突破／壓力上方</option><option value="pull">回落／測支撐</option><option value="weak">跌破／支撐下方</option><option value="risk">漲幅已大／回穿</option></select><select id="bucket"><option value="">全部新部位動作</option><option value="A">可開始承接</option><option value="B">等待確認</option><option value="C">暫不承接</option><option value="D">不建立部位</option></select><select id="sector"><option value="">全部產業</option><option>其他</option><option>半導體</option><option>原物料</option><option>工業</option><option>建材營造</option><option>數位雲端</option><option>文化創意業</option><option>民生消費</option><option>紡織纖維</option><option>綠能環保</option><option>金融</option><option>電子科技</option></select><label class="position-toggle"><input id="positionOnly" type="checkbox"> <span>只看我的布局追蹤</span></label></div><div class="table-scroll-tools"><button class="scroll-button" id="scrollLeft" type="button" title="向左捲動" aria-label="向左捲動">&#8592;</button><div class="top-scroll" id="fullTopScroll" aria-label="表格水平捲軸"><div class="top-scroll-sizer" id="fullTopScrollSizer"></div></div><button class="scroll-button" id="scrollRight" type="button" title="向右捲動" aria-label="向右捲動">&#8594;</button></div><div class="table-wrap full-table-wrap" id="fullTableWrap"><table class="full-table" id="fullTable"><thead><tr><th><button class="table-sort-button" type="button" data-table-sort="rank" aria-label="#排序"># <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>股票</th><th>型態 · 12-18 收盤</th><th>追蹤</th><th>產業</th><th>建立新部位</th><th>已經持有</th><th><button class="table-sort-button" type="button" data-table-sort="short" aria-label="短期時機排序">短期時機 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="medium" aria-label="中期研究／排名排序">中期研究／排名 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="long" aria-label="長期初篩排序">長期初篩 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>資料健康</th><th>即時/收盤</th><th>營收YoY</th><th>累計YoY</th><th>PE</th><th>ETF 5日</th><th>ETF 10日</th><th>主動5日</th><th>外資持股比</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信5日</th><th>投信10日</th><th>RSI</th><th>K／D</th><th>距20EMA</th><th>主要風險</th></tr></thead><tbody id="fullRows"></tbody></table></div><p class="small">中期研究分數決定排名；短期與長期分數提供不同時間尺度，不可互相替代。點選 # 或三個時間尺度表頭可排序顯示，但不改變研究排名、分數或投資動作。外資持股比率高低本身不是買賣訊號，重點是持股存量、法人買賣流量與ETF方向是否一致。</p></section>
 
 <section class="section" id="horizonFramework"><h2>三時間尺度評分架構</h2><p class="section-lead">三個分數回答不同問題，不能互相替代；畫面以整數顯示，底層保留一位小數供稽核。只有中期研究分數用於排名，資料健康度不加分、不扣分，只作獨立品質門檻。</p><div class="framework-wrap"><table class="framework-table"><thead><tr><th>用途</th><th>實際權重</th><th>回答的問題</th><th>限制與使用方式</th></tr></thead><tbody>
 <tr><td><b>短期時機（100分）</b></td><td><ul><li>技術與時機 30%</li><li>ETF／法人短期流向 25%</li><li>事件催化 15%</li><li>風險與流動性 15%</li><li>基本面護欄 15%</li></ul></td><td>現在是不是相對合理的觀察、等待或分批時機？</td><td>不預測單日漲跌；盤中訊號一律等收盤確認。事件項不再重複放入營收成長。</td></tr>
@@ -4892,8 +4906,71 @@ function intradaySignal(s,quote,date,now=Date.now()) {
     p===s.support?'◆ 測支撐':p<s.price?'↘ 回落守撐':p>s.price?'↗ 支撐上行':'→ 守支撐';
   return {label,ttl:Math.min(90000-delay,Date.parse(quote.date+'T13:30:01+08:00')-now)};
 }
+function entryOpportunities(snapshot,rows,meta,guide,today) {
+  const ready=[], waiting=[];
+  let qualified=0, above=0, stale=false;
+  for(const row of rows) {
+    const a=row.bucket==='A' && row.entryAction==='可開始承接';
+    if(!a && !(row.bucket==='B' && row.entryAction==='等待確認')) continue;
+    const entry=guide.entry(row,meta,today);
+    if(entry.stale){stale=true;continue}
+    if(!meta.activeEtfDataComplete || !row.dataHealth?.eligible || !(row.dataHealth.score>=65) ||
+       row.officialMaterialRisk || row.isLimitUp || ['降低部位','優先降低風險'].includes(row.holdingAction)) continue;
+    const s=snapshot.signals[row.code],z=row.addZone;
+    if(!s || row.closeDate!==snapshot.date || !z || !(z.low>0 && z.high>=z.low) ||
+       ![z.high,z.low,s.price].every(Number.isFinite)) continue;
+    if(a){qualified++;if(s.price>z.high)above++}
+    if(s.price<=s.support || z.high<=s.support || !['rise','flat','test','turn','near','break'].includes(s.state))continue;
+    if([2,5,7,8,11,13,15].includes(s.id) && s.state!=='break')continue;
+    const diff=Math.max(z.low,Math.min(s.price,z.high))-s.price;
+    const distance=Math.abs(diff)/s.price;
+    const ok=a && entry.tone==='ready' && !diff && s.setup && s.id>0 && s.asOf===snapshot.date &&
+      ['turn','near','break'].includes(s.state);
+    if(!ok && distance>.04)continue;
+    const reason=row.rejectionReasons?.[0]||'';
+    let hint;
+    if(ok)hint='✓ 可評估分批';
+    else if(a)hint=diff?'等進入承接區':entry.tone!=='ready'?'等報告價確認':'等型態轉強';
+    else if(/外資持股尚未|不可比/.test(reason))hint='等外資資料確認';
+    else if(/外資/.test(reason))hint='等外資回穩';
+    else if(/主動ETF/.test(reason))hint='等主動 ETF 停止減碼';
+    else if(/ETF/.test(reason))hint='等 ETF 回穩';
+    else if(/投信/.test(reason))hint='等投信回穩';
+    else if(/營收/.test(reason))hint='等營收改善';
+    else if(row.technical?.ema60Slope<0)hint='等 60 日線走平';
+    else if(row.score<67)hint='等評分達 67';
+    else hint='等新買資格';
+    (ok?ready:waiting).push({row,s,a,hint,distance,ok});
+  }
+  const order=(x,y)=>Number(y.a)-Number(x.a)||x.distance-y.distance||
+    Number(y.s.setup)-Number(x.s.setup)||x.row.rank-y.row.rank;
+  ready.sort(order); waiting.sort(order);
+  return {ready:ready.slice(0,10),waiting:waiting.slice(0,Math.max(0,10-ready.length)),qualified,above,
+    stale,readyTotal:ready.length};
+}
+function zoneGap(p,z) {
+  const diff=Math.max(z.low,Math.min(p,z.high))-p;
+  if(!diff)return '已在承接區';
+  const pct=Math.abs(diff)*100/p;
+  return `${diff>0?'待回升':'待回落'} ${+Math.abs(diff).toFixed(2)} 元（${pct<.01?'<0.01':+pct.toFixed(2)}%）`;
+}
+function volumeText(ratio) {
+  // Keep the thresholds distinguishable even when a ratio rounds up to the boundary.
+  const rounded=+ratio.toFixed(2);
+  return [.8,1.2,3].some(t=>ratio<t && rounded>=t)?String(ratio):rounded.toFixed(2);
+}
+function volumeCue(s) {
+  const v=s.ratio, prev=s.trail.at(-2);
+  if(!Number.isFinite(v)||v<=0||!Number.isFinite(prev))return '量能不足以判讀';
+  const band=v>=3?'大量':v>=1.2?'放量':v<.8?'量縮':'量平';
+  const direction=s.state==='break'?'突破':s.state==='lost'?'跌破':
+    s.price>prev?'上漲':s.price<prev?'下跌':'平盤';
+  return band+direction;
+}
 function earlyView(snapshot,rows,meta,guide,esc) {
   const {signals,picks,date}=snapshot;
+  const selection=entryOpportunities(snapshot,rows,meta,guide);
+  const selected=new Map([...selection.ready,...selection.waiting].map(v=>[v.row.code,v]));
   const labels={lost:'↓ 跌破支撐',below:'↓ 支撐下方',failed:'⚠ 突破回落',reclaim:'◆ 跌破後收回',late:'⇈ 漲幅已大',
     break:'↑ 初破壓力',above:'↑ 壓力上方',test:'◆ 測支撐',fall:'↘ 回落守撐',
     near:'↗ 逼近壓力',turn:'↗ 支撐反彈',rise:'↗ 支撐上行',flat:'→ 支撐上方'};
@@ -4904,7 +4981,9 @@ function earlyView(snapshot,rows,meta,guide,esc) {
   function match(code) {
     const choice=filter.value;
     if(!choice)return true;
-    if(choice==='list')return picks.includes(code);
+    if(choice==='list')return selected.has(code);
+    if(choice==='ready')return selected.get(code)?.ok===true;
+    if(choice==='pattern')return picks.includes(code);
     return !!signals[code] && groups[choice].includes(signals[code].state);
   }
   function spark(s) {
@@ -4917,7 +4996,7 @@ function earlyView(snapshot,rows,meta,guide,esc) {
       <circle cx="83" cy="${y(s.price)}" r="3" fill="#164c42"/></svg>`;
   }
   function detail(s) {
-    return `${date} 收盤 ${fmt(s.price)}｜${s.name}｜${s.asOf} 支撐 ${fmt(s.support)}、壓力 ${fmt(s.resistance)}｜量比 ${s.ratio.toFixed(2)}`;
+    return `${date} 收盤 ${fmt(s.price)}｜${s.name}｜${s.asOf} 支撐 ${fmt(s.support)}、壓力 ${fmt(s.resistance)}｜${volumeCue(s)} ${volumeText(s.ratio)} 倍（前 20 日均量）`;
   }
   function chip(code,card=false) {
     const s=signals[code];
@@ -4925,29 +5004,40 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     const label=labels[s.state];
     const title=esc(detail(s));
     return `<button type="button" data-es-code="${esc(code)}" class="es-chip" data-stage="${esc(s.state)}" title="${title}" aria-label="${esc(code)} ${label} ${title}，開啟日 K">
-      <strong>${label}</strong>${card?spark(s):''}<small>撐 ${fmt(s.support)} · 壓 ${fmt(s.resistance)}</small>${card?`<small>${date.slice(5)} 收盤 · ${esc(s.name)}</small><b data-es-live hidden></b>`:''}</button>`;
+      <strong>${label}</strong>${card?spark(s):''}<small>撐 ${fmt(s.support)} · 壓 ${fmt(s.resistance)}</small><small>${volumeCue(s)} · ${esc(volumeText(s.ratio))} 倍</small>${card?`<small>${date.slice(5)} 收盤 · ${esc(s.name)}</small><b data-es-live hidden></b>`:''}</button>`;
   }
   function drawBoard() {
     const board=document.getElementById('earlyBoard'), total=Object.keys(signals).length;
-    const items=picks.slice(0,10).map((code,i)=>{
-      const row=rows.find(r=>r.code===code),s=signals[code],entry=guide.entry(row,meta);
-      const name=s.id===16?'趨勢線':s.name.split('・')[0];
-      const gap=(s.resistance/s.price-1)*100;
-      return `<button type="button" class="es-item" data-es-code="${esc(code)}" title="${esc(detail(s))}，開啟日 K">
-        <span class="es-index">${String(i+1).padStart(2,'0')}</span>
-        <span><strong>${esc(code)} ${esc(row.name)}</strong><small>${esc(name)}</small></span>
+    const {ready,readyTotal,waiting,qualified,above,stale}=selection;
+    const cards=(list,offset)=>list.map(({row,s,hint,ok},i)=>{
+      const code=row.code,z=row.addZone;
+      const why=ok?'新買、價格及型態均符合':row.rejectionReasons?.[0]||hint;
+      return `<button type="button" class="es-item" data-es-code="${esc(code)}" data-ready="${ok}" title="${esc(detail(s))}｜${esc(why)}，開啟日 K">
+        <span class="es-index">${String(offset+i+1).padStart(2,'0')}</span>
+        <span class="es-stock"><strong>${esc(code)} ${esc(row.name)}</strong><small>${labels[s.state]}</small><small>${esc(s.id===16?'趨勢線':s.id?s.name.split('・')[0]:'20 日區間')}</small></span>
         ${spark(s)}
-        <span><strong class="es-stage">${labels[s.state]}</strong><small>${gap<0?'高於壓力 '+((s.price/s.resistance-1)*100).toFixed(1):'距壓力 '+gap.toFixed(1)}%</small></span>
-        <span class="es-last"><strong>${fmt(s.price)}</strong><small>量 ${s.ratio.toFixed(2)} 倍</small></span>
-        <span class="es-action" data-tone="${entry.tone}">${esc(entry.text)}</span><b data-es-live hidden></b></button>`;
+        <span class="es-last"><strong>${fmt(s.price)}</strong><small>${volumeCue(s)} ${esc(volumeText(s.ratio))} 倍</small></span>
+        <span class="es-zone"><strong>${esc(zoneGap(s.price,z))}</strong><small>承接 ${fmt(z.low)}–${fmt(z.high)}</small></span>
+        <span class="es-action">${esc(hint)}</span><b data-es-live hidden></b></button>`;
     }).join('');
-    board.innerHTML=`<div class="es-head"><h3>支撐轉強觀察 <b>${Math.min(picks.length,10)} 檔</b></h3>
+    const explain=!total?'日 K 資料不足':!meta.activeEtfDataComplete?'ETF 資料待更新':
+      !qualified && stale?'報告已過期，請先更新':!qualified?'沒有通過新買與風險條件的股票':
+      qualified===above?`${qualified} 檔通過新買資格，收盤都高於承接區`:'新買、承接區與支撐轉強尚未同時符合';
+    board.innerHTML=`<div class="es-head"><h3>支撐轉強 · 買點掃描</h3>
       <span>${guide.fresh(date)?'':'歷史資料 · '}${esc(date)} 收盤　已掃描 ${total} / ${rows.length}</span>
-      <details><summary>篩選條件</summary><p>Yahoo 日 K 與報告收盤核對，沿用 8 類 16 型。近 5 日低點曾落在型態支撐 −3%～+1.5%，當根收回支撐，最新收紅且高於前收。排除未突破的偏空型態、回穿、漲停及資料健康未通過者。單日漲幅上限 4%、5 日 7%、距近 5 日低點 8%、超過壓力 2.5% 以內。</p>
-      <p>依序列出距壓力 3% 內且位於區間上方 35% 的反彈、其餘支撐反彈、當日首次上穿且量達前 20 日均量 1.2 倍的突破。同組按量比、中期排名排序，最多 10 檔。圖為近 10 日收盤，紅虛線為壓力、藍虛線為支撐。點選查看最新日 K，來源與時間可能不同，留意除權息。</p></details></div>
-      <div class="es-grid">${items||`<p>${total?'這次沒有符合條件的股票':'日 K 資料不足，暫停篩選'}</p>`}</div>
-      <div class="es-foot">末欄為新買判斷 · 盤中僅標示 90 秒內成交價，未標示時看收盤　${picks.length>10?'共 '+picks.length+' 檔符合，08 可篩選全部。':''}點選看日 K</div>`;
+      <details><summary>怎麼選？量怎麼看？</summary>
+      <p><b>先看價格，再看量。</b> 量比是收盤日成交量除以前 20 個交易日均量。2.21 倍就是比平均多 121%。放量突破表示有成交量配合，放量下跌要留意賣壓。量縮上漲則等後續確認。量比不作為排名加分。</p>
+      <p>本站用低於 0.8 倍表示量縮，0.8 至未滿 1.2 倍為量平，1.2 倍起為放量，3 倍起為大量。以上是顯示門檻，未經勝率回測。</p>
+      <p><b>符合買點</b> 須通過原系統 A 級與資料健康門檻，報告參考價、收盤價均在承接區內，且 16 型出現支撐反彈、逼近壓力或當日帶量突破。近 5 日曾測試支撐並守住、當天收紅上漲，突破量至少 1.2 倍，排除漲幅過大。</p>
+      <p><b>接近買點</b> 限 A 或 B 級、守住支撐且距承接區不超過 4%。排除已跌破、回穿、漲幅過大、重大風險及減碼訊號。也可用 20 日區間觀察，尚未確認型態。A 級優先，再依距離、型態及原排名排序。提示只列其中一項待確認條件。</p>
+      <p>差額是收盤到承接區最近邊界的距離，百分比以收盤為分母。盤中另以最新成交價計算，不變更收盤資格。迷你圖為 Yahoo 近 10 日收盤，紅線為壓力、藍線為支撐。</p></details></div>
+      <div class="es-group es-qualified"><strong>✓ 符合買點　${ready.length} 檔</strong><span>${ready.length?(readyTotal>10?'共 '+readyTotal+' 檔，列前 10 檔':'可評估分批 · 下單前再核對現價'):explain}</span></div>
+      ${ready.length?`<div class="es-grid" id="es-ready">${cards(ready,0)}</div>`:''}
+      ${waiting.length?`<div class="es-group es-watch"><strong>◷ 接近買點　${waiting.length} 檔</strong><span>尚未符合 · 價格入區後仍須確認新買資格與型態</span></div>
+      <div class="es-grid" id="es-waiting">${cards(waiting,ready.length)}</div>`:''}
+      <div class="es-foot">點選看日 K　·　量比對照前 20 日均量，越大不代表越適合買　·　盤中僅標示 90 秒內成交價</div>`;
   }
+
   function live(card,quote){
     const el=card.querySelector('[data-es-live]');
     if(!el)return;
@@ -4955,7 +5045,9 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     const v=quote && intradaySignal(signals[card.dataset.positionCode||card.dataset.esCode],quote,date);
     el.hidden=!v;
     if(v){
-      el.textContent='盤中 '+fmt(quote.price)+' '+v.label+' · 待收盤';
+      const item=selected.get(card.dataset.esCode);
+      const gap=item?zoneGap(quote.price,item.row.addZone):'';
+      el.textContent='盤中 '+fmt(quote.price)+' '+v.label+(gap?' · '+gap:'')+' · 待收盤';
       el.title=quote.date+' '+quote.time+' 證交所成交價';
       el.timeout=setTimeout(()=>{el.hidden=true},v.ttl);
     }

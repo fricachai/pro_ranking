@@ -679,7 +679,7 @@ try {
         }
         Write-Output "PAGES_AUDIT_STATUS=$pagesAuditStatus"
         Write-Output "PAGES_CONTENT_BYTE_MATCH=$liveByteMatch"
-        foreach ($marker in @('EARLY_SIGNALS_V1','early-snapshot','earlyBoard','earlyFilter','PRICE_GUIDE_V2','pg-strip','pp-decision','pp-location','PRICE_PATTERNS_V1','pp-dialog','pp-chart','data-pattern')) {
+        foreach ($marker in @('ENTRY_OPPORTUNITIES_V2','volumeCue','zoneGap','EARLY_SIGNALS_V1','early-snapshot','earlyBoard','earlyFilter','PRICE_GUIDE_V2','pg-strip','pp-decision','pp-location','PRICE_PATTERNS_V1','pp-dialog','pp-chart','data-pattern')) {
             if (-not $response.Content.Contains($marker)) { throw "Missing live chart marker: $marker" }
         }
         foreach ($marker in @('top30TableWrap', 'fullTableWrap', 'positionDecisionSummary', 'quotePhaseBanner', 'LIVE_QUOTE_REFRESH_V1', 'refreshLiveQuotes', 'liveQuoteStatus', 'data-live-quote-price', 'data-live-pnl', 'data-live-trigger-gap', 'POSITION_LIVE_OBSERVATION_V1', 'data-live-observation', 'POSITION_ZONE_CHART_V1', 'data-position-zone-chart', 'position-zone-chart', 'etfIncomePlanner', 'etfi-data', 'etfi-capital', 'NEWS_PRICING_RADAR_V1', 'NEWS_BREAKOUT_RADAR_V1', 'newsPricingRadar', 'data-news-breakout-radar', $decisionTimingToken, 'financialCoverageBanner', 'horizon-score-strip', 'score-tabs', 'scoreTabPanel', 'cross-horizon-reading', 'long-coverage-note', 'table-sort-button', 'data-table-sort', 'dataCoverage', 'financialSourceMode', 'freshnessPenalty', 'todayAction', 'nextCheck', [string]$report.meta.etfDate)) {
