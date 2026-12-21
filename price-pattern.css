@@ -120,3 +120,15 @@ td button[data-pattern]{display:flex;margin:4px 0 0}
 #pp-dialog #pp-price{font-size:26px}
 .pg-summary>div:first-child{overflow-wrap:anywhere}
 @media(max-width:760px){#pp-chart svg{font-size:11px}}
+
+#pp-plan:not([hidden]){display:flex;align-items:center;gap:14px;padding:8px 12px;border-bottom:1px solid #d6e1db;font-size:14px;line-height:1.6}
+#pp-plan small,#pp-sample{font-size:12px;color:#486358}
+#pp-sample{flex:none;text-align:center;max-width:160px}
+#pp-sample:empty{display:none}
+#pp-sample svg{display:block;width:124px;height:56px;margin:auto}
+#pp-examples .pp-selected{box-shadow:inset 0 0 0 2px #176044;background:#dcf2e5}
+@media(max-width:650px){
+ #pp-plan:not([hidden]){display:block;padding:7px 5px;font-size:13px}
+ #pp-sample:not(:empty){max-width:none;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+ #pp-sample svg{width:83px;height:44px;margin:0}
+}

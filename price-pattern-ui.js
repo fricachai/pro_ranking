@@ -100,6 +100,32 @@ function patternGuide(names){
   }).join('');
 }
 
+function patternLabel(s) {
+  if (!s) return '型態資料不足';
+  if (!s.id) return '00｜尚未形成明確型態';
+  if (s.id===4 && s.name==='箱型整理') return '04／05｜箱型待確認';
+  return String(s.id).padStart(2,'0')+'｜'+s.name;
+}
+
+function patternPlan(s,fmt) {
+  const high=fmt(s.up(s.end)), low=fmt(s.down(s.end));
+  const upper=[10,12].includes(s.id)?'頸線':'壓力';
+  const lower=[11,13].includes(s.id)?'頸線':'支撐';
+  let buy=s.id ? `守住 ${low}，觀察收盤能否放量突破${upper} ${high}。`
+    : `先等明確型態。收盤站上 ${high} 僅代表突破近 20 日區間。`;
+  let sell=`收盤跌破${lower} ${low} 且反彈未收復，評估減碼。`;
+  if (s.direction>0) {
+    buy=s.failed ? `突破後曾回落，重新站穩 ${high} 再評估。` : `觀察回測 ${high} 能否守穩，避免追高。`;
+    sell=`收盤回落至 ${high} 以下留意假突破，跌破 ${low} 評估減碼。`;
+  } else if (s.direction<0) {
+    buy=`先確認能否收復並守穩 ${low}，再觀察上方 ${high}。`;
+    sell=s.failed ? `跌破後曾收復，若再失守 ${low}，重新評估部位。` : `已跌破${lower} ${low}，反彈未收復時評估減碼。`;
+  } else if ([2,7,8,11,13,15].includes(s.id)) {
+    buy=`先等弱勢解除，觀察收盤能否站穩 ${high}。`;
+  }
+  return {buy,sell};
+}
+
 function installPatterns(stocks, funds, reportDate){
   const engine=pricePatterns(), byCode=new Map(), cache=new Map();
   const $=id=>document.getElementById('pp-'+id);
@@ -137,7 +163,9 @@ function installPatterns(stocks, funds, reportDate){
     signal=engine.analyze(bars);
     const s=signal;
     $('levels').hidden=!s;
-    $('shape').textContent=(s?.id===16?(s.direction>0?'下降趨勢線':'上升趨勢線'):s?.name) || (bars.length<21?'日 K 少於 21 根':'區間不明顯');
+    $('shape').textContent=patternLabel(s);
+    $('plan').hidden=!s;
+    $('sample').replaceChildren();
     $('state').textContent='';
     $('detail').textContent='可查看現有日 K，暫無足夠依據繪製型態線。';
     if(s){
@@ -153,7 +181,31 @@ function installPatterns(stocks, funds, reportDate){
         `收盤高於 ${fmt(r)} 留意向上突破，低於 ${fmt(l)} 留意跌破風險。${id?'斜線價位會隨交易日移動。':'以先前 20 根日 K 的最高與最低價為界。'}`;
       $('detail').textContent=note+(end<bars.length-1?' 虛點線延伸的是事件日價位。':'');
     }
-    for(const item of $('examples').children) item.classList.toggle('pp-selected',Number(item.dataset.example)===s?.id);
+    const pendingBox=s?.id===4 && !s.direction;
+    for(const item of $('examples').children) {
+      const id=Number(item.dataset.example);
+      const selected=pendingBox ? id===4 || id===5 : id===s?.id;
+      item.classList.toggle('pp-selected',selected);
+      if(selected) {
+        const sketch=item.querySelector('svg').cloneNode(true);
+        const caption=document.createElement('span');
+        caption.textContent='示意 '+id+' · '+engine.names[id];
+        $('sample').append(sketch,caption);
+      }
+    }
+    if(s){
+      const plan=patternPlan(s,fmt);
+      const row=stocks.find(r=>r.code===selection);
+      const mismatch=row && (row.closeDate!==last.date || row.close!==last.c);
+      const zone=!mismatch && !jump && !stale && row?.addZone;
+      const zoneText=zone?.low>0 && zone.high>=zone.low ? `報告承接區 ${fmt(zone.low)}–${fmt(zone.high)}。` : '';
+      const wait=zone && row.technical?.ema60Slope<0 ? '等 60 日線走平。' : '';
+      $('buy').textContent=zoneText+wait+plan.buy;
+      $('sell').textContent=plan.sell;
+      $('basis').textContent=(mismatch ? '日期或收盤價與報告不同，暫緩套用承接區。' : stale || jump ? '暫緩操作，先核對行情。' : '')+
+        (!s.id?'近 20 日區間｜未對應 01–16。':pendingBox?'箱型尚未選方向。':'')+
+        '日 K 採 FinMind，07 採報告日 Yahoo 快照。新買仍須通過 07 條件，突破量須達前 20 日均量 1.2 倍。';
+    }
     $('status').hidden=true;
     $('content').hidden=false;
     plot();
@@ -255,7 +307,7 @@ function drawPriceGuide(bars,signal,row,meta,limit,jump){
     $('lowDiff').textContent=`至支撐 ${guide.signed(zone.fromLow)}`;
     $('highDiff').textContent=`至壓力 ${guide.signed(zone.toHigh)}`;
   }
-  const different=row && last.date!==(row.liveDate||row.closeDate);
+  const different=row && (last.date!==(row.liveDate||row.closeDate) || last.c!==row.close);
   const paused=entry.tone==='ready'&&(caution||different||!zone||zone.pct<0||zone.pct>=80||signal?.failed||last.c<row.addZone.low||last.c>row.addZone.high);
   $('decision').dataset.tone=paused?'wait':entry.tone;
   $('decision').textContent=row?(paused?'新買｜先核對條件':`新買｜${entry.text}`):'僅供技術觀察';
@@ -316,4 +368,4 @@ function cardQuoteGuide(card,quote){
     relation||(quote.reference?'參考價 '+quote.reference.toFixed(2):'缺少比較價');
   if(box) box.dataset.relative=!zone?'unknown':zone.pct<0?'below':zone.pct>100?'above':'inside';
 }
-module.exports = {plotCandles,patternGuide,installPatterns,drawPriceGuide,renderCardGuide,cardQuoteGuide};
+module.exports = {patternLabel,patternPlan,plotCandles,patternGuide,installPatterns,drawPriceGuide,renderCardGuide,cardQuoteGuide};

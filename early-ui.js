@@ -127,11 +127,14 @@ function earlyView(snapshot,rows,meta,guide,esc) {
       const why=ok?'新買、價格及型態均符合':row.rejectionReasons?.[0]||hint;
       return `<button type="button" class="es-item" data-es-code="${esc(code)}" data-ready="${ok}" title="${esc(detail(s))}｜${esc(why)}，開啟日 K">
         <span class="es-index">${String(offset+i+1).padStart(2,'0')}</span>
-        <span class="es-stock"><strong>${esc(code)} ${esc(row.name)}</strong><small>${labels[s.state]}</small><small>${esc(s.id===16?'趨勢線':s.id?s.name.split('・')[0]:'20 日區間')}</small></span>
+        <span class="es-stock"><strong>${esc(code)} ${esc(row.name)}</strong><small>${labels[s.state]}</small><small>${esc(patternLabel(s))}</small></span>
         ${spark(s)}
         <span class="es-last"><strong>${fmt(s.price)}</strong><small>${volumeCue(s)} ${esc(volumeText(s.ratio))} 倍</small></span>
         <span class="es-zone"><strong>${esc(zoneGap(s.price,z))}</strong><small>承接 ${fmt(z.low)}–${fmt(z.high)}</small></span>
-        <span class="es-action">${esc(hint)}</span><b data-es-live hidden></b></button>`;
+        <span class="es-action">${esc(hint)}</span>
+        <span class="es-plan"><span><b>買進觀察</b> ${!s.id?'守住 '+fmt(s.support)+' 等轉強，上緣 '+fmt(s.resistance):s.state==='break'||s.state==='above'?'回測 '+fmt(s.resistance)+' 守穩':'守住支撐，放量突破 '+fmt(s.resistance)}</span>
+          <span><b>賣出觀察</b> 收盤跌破 ${fmt(s.support)} 未收復，評估減碼</span></span>
+        <b data-es-live hidden></b></button>`;
     }).join('');
     const explain=!total?'日 K 資料不足':!meta.activeEtfDataComplete?'ETF 資料待更新':
       !qualified && stale?'報告已過期，請先更新':!qualified?'沒有通過新買與風險條件的股票':
