@@ -45,6 +45,7 @@ assert.equal(restore(html,report),null);
 const fs=require('node:fs'),path=require('node:path');
 const page=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 if(page.includes('id="early-snapshot"')){
+  assert.ok(page.includes('data-contract="ENTRY_OPPORTUNITIES_V2"'));
   const current=require('../professional-screen-report/latest.json');
   const data=restore(page,current);
   assert.ok(data);
