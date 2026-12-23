@@ -955,3 +955,7 @@ OpenCode 必須依結果回報：
 
 ## 2026-12-23 07 同源日 K 縮圖、距離排序
 查 pro_ranking 型態 排序，讀開發與部署 SOP 的事件日凍結、ENTRY_OPPORTUNITIES_V2。依使用者修正，07 符合優先，候選依收盤距區間百分比、A、setup、具名、原名次，取代舊 A 優先。盤中報價另列。07 共用 Yahoo 快照的完整候選日 K 與同一 detector，縮圖取型態起點至末日，事件後延伸固定價位。手動更新及其他入口 FinMind。舊快照需 --render-existing --refresh-patterns。841026e 資料重新取日 K，588/588 訊號相同。422 C/D、5 風險或資料、151 支撐型態、3 距離排除，0+7。Edge 390/1050/1440、7 圖與期間、1785 雙線方向與價位、模擬 FinMind 及 ETF、過期、四組 Node 測試通過。排程專用 main 需同步。
+9057d9e 已同步排程目錄且乾淨，Actions 51235383128 成功，線上首頁及 20261222 日期版皆 200，與 Git 相同，SHA256 0b732fca06909db7f7db8f272a0e0730570d0859f07f2201ff8751635c8b0cb7。行情沿用 10:53 報告，未重跑盤中報價。
+
+## 2026-12-23 前 30 名與完整排名股票欄縮圖
+搜尋 pro_ranking 股票欄 縮圖，讀專案 SOP 表格與手機介面防踩坑及事件日固定線說明。保留固定欄、水平捲動與原 Yahoo 連結。依使用者截圖，股票欄右側共用 07 的縮圖，點圖或同欄日 K 先讀同一行情。早期僅 07 候選資料不適用，重繪舊版須 --render-existing --refresh-patterns。以 9057d9e 的 12/22 報告重抓行情，588/588 日 K，signals 與 picks 逐一比對一致。Edge 390、1050、1440 實測 30 與 588 張、搜尋、排序、07 篩選、固定欄、兩表日 K 與光洋科 03、81.58、74.35。Node EarlySignals、PricePatterns、PriceGuide、PositionDecisionRules 通過。發布後同步 pro_ranking-update。

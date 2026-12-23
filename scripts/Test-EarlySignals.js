@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {classify,scan,restore}=require('../early-signals');
-const {intradaySignal}=require('../early-ui');
+const {intradaySignal,chartBars}=require('../early-ui');
 const {barsThroughClose}=require('../full-professional-stock-screen');
 const dailyBars=['2026-12-21','2026-12-22','2026-12-23'].map(day=>({
   timestamp:Date.parse(day+'T09:00:00+08:00')/1000
@@ -64,7 +64,9 @@ if(page.includes('id="early-snapshot"')){
     assert.equal(s.trail.length,10);
     assert.equal(s.trail.at(-1),s.price);
   }
-  for(const [code,bars] of Object.entries(data.charts||{})){
+  assert.deepEqual(Object.keys(data.charts).sort(),Object.keys(data.signals).sort());
+  for(const code of Object.keys(data.charts)){
+    const bars=chartBars(data,code);
     const hit=require('../price-patterns')().analyze(bars);
     const s=data.signals[code];
     assert.equal(hit.id,s.id);

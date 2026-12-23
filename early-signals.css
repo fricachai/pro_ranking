@@ -54,3 +54,15 @@
 #earlyBoard .es-update:hover{background:#0d4934}
 .es-help,.es-expired{padding:6px 14px;font-size:13px;color:#496458;line-height:1.55}
 .es-expired{font-weight:700;color:#804709;background:#fff3d9}
+
+.es-stock-cell{display:grid;grid-template-columns:100px 110px;gap:6px;align-items:center}
+.es-stock-cell .stock-link{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.es-stock-cell .stock-link::after{content:'\2060↗'}
+.es-stock-cell .es-preview{display:block;width:100%;border:0;padding:0;background:transparent;cursor:pointer;border-radius:4px}
+.es-stock-cell .es-preview:is(:hover,:focus-visible){background:#eff7f3;outline:1px solid #669784}
+.es-stock-cell .es-spark{display:block;width:100%;height:auto}
+.es-stock-cell .es-no-chart{color:#60726b;text-align:center}
+@media(max-width:760px){
+ .es-stock-cell{grid-template-columns:85px 80px;gap:4px}
+ .es-stock-cell .stock-link{font-size:12px}
+}

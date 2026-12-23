@@ -204,7 +204,7 @@ function installPatterns(stocks, funds, reportDate){
       $('sell').textContent=plan.sell;
       $('basis').textContent=(mismatch ? '日期或收盤價與報告不同，暫緩套用承接區。' : stale || jump ? '暫緩操作，先核對行情。' : '')+
         (!s.id?'近 20 日區間｜未對應 01–16。':pendingBox?'箱型尚未選方向。':'')+
-        (fromScan?'與 07 縮圖同源。':'日 K 採 FinMind，07 採報告日 Yahoo 快照。')+
+        (fromScan?'與報告縮圖同源。':'日 K 採 FinMind，07 採報告日 Yahoo 快照。')+
         '新買仍須通過 07 條件，突破量須達前 20 日均量 1.2 倍。';
     }
     $('status').hidden=true;
@@ -229,9 +229,10 @@ function installPatterns(stocks, funds, reportDate){
     const timer=setTimeout(()=>controller.abort(),14000);
     try{
       const cached=cache.get(code);
-      fromScan=!!(scan && early.charts?.[code]);
+      const reportBars=scan && early.barsFor(code);
+      fromScan=!!reportBars?.length;
       $('reload').textContent=fromScan?'更新至 FinMind':'更新';
-      if(fromScan) bars=early.charts[code];
+      if(fromScan) bars=reportBars;
       else if(!force && cached && Date.now()-cached.time<600000) bars=cached.bars;
       else{
         const start=new Date(Date.now()-265*86400000).toISOString().slice(0,10);
@@ -263,7 +264,7 @@ function installPatterns(stocks, funds, reportDate){
   query.oninput=()=>query.setCustomValidity('');
   document.addEventListener('click',ev=>{
     const button=ev.target.closest('[data-pattern],[data-es-code]');
-    if(button) open(button.dataset.pattern||button.dataset.esCode,false,button.matches('.es-item'));
+    if(button) open(button.dataset.pattern||button.dataset.esCode,false,button.matches('.es-item,.es-preview') || !!button.closest('.es-stock-cell'));
   });
   $('close').onclick=()=>dialog.close();
   dialog.onclose=()=>{request?.abort();request=null;bars=null};

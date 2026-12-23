@@ -80,6 +80,13 @@ function zoneGap(p,z) {
   return `${diff>0?'待回升':'待回落'} ${+Math.abs(diff).toFixed(2)} 元（${pct<.01?'<0.01':+pct.toFixed(2)}%）`;
 }
 
+function chartBars(snapshot,code) {
+  const series=snapshot.charts?.[code];
+  // Older reports stored named fields for the scan candidates only.
+  if(!Array.isArray(series?.[0])) return series;
+  return series.map(([date,o,h,l,c,v])=>({date,o,h,l,c,v}));
+}
+
 function earlyView(snapshot,rows,meta,guide,esc) {
   const {signals,picks,date}=snapshot;
   const selection=entryOpportunities(snapshot,rows,meta,guide);
@@ -100,8 +107,10 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     return !!signals[code] && groups[choice].includes(signals[code].state);
   }
   const detector=pricePatterns();
+  const previews=new Map();
   function thumbnail(code) {
-    const bars=snapshot.charts?.[code];
+    if(previews.has(code)) return previews.get(code);
+    const bars=chartBars(snapshot,code);
     const hit=bars && detector.analyze(bars);
     if(!hit) return '<small>縮圖待更新</small>';
     const start=hit.pole??hit.start;
@@ -112,16 +121,31 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     const step=120/(series.length-1);
     const x=i=>(4+(i-start)*step).toFixed(2);
     const y=p=>(62-58*(p-low)/(high-low||1)).toFixed(2);
-    const candles=series.map((b,i)=>{
-      const cx=x(start+i), color=b.c>=b.o?'#c63c35':'#008465';
-      return `<g stroke="${color}"><path d="M${cx} ${y(b.h)}V${y(b.l)}"/><path stroke-width="${Math.max(1,step*.66)}" d="M${cx} ${y(b.o)}V${y(b.c)}"/></g>`;
+    // Group wicks and bodies by colour to keep the full ranking DOM small.
+    const candles=['#008465','#c63c35'].map((color,rising)=>{
+      let wicks='', bodies='';
+      series.forEach((b,i)=>{
+        if(Number(b.c>=b.o)!==rising) return;
+        const cx=x(start+i);
+        wicks+=`M${cx} ${y(b.h)}V${y(b.l)}`;
+        bodies+=`M${cx} ${y(b.o)}V${y(b.c)}`;
+      });
+      return `<g stroke="${color}"><path d="${wicks}"/><path stroke-width="${Math.max(1,step*.66)}" d="${bodies}"/></g>`;
     }).join('');
     function boundary(line,color){
       const endY=y(line(hit.end));
       const tail=hit.end<bars.length-1 ? `<path d="M${x(hit.end)} ${endY}H124" stroke="${color}" stroke-dasharray="1 2"/>` : '';
       return `<line x1="${x(hit.start)}" y1="${y(line(hit.start))}" x2="${x(hit.end)}" y2="${endY}" stroke="${color}" stroke-width="2" stroke-dasharray="5 2"/>${tail}`;
     }
-    return `<svg class="es-spark" viewBox="0 0 128 66" aria-hidden="true">${candles}${boundary(hit.up,'#bb362f')}${boundary(hit.down,'#245fb3')}</svg>`;
+    const svg=`<svg class="es-spark" viewBox="0 0 128 66" aria-hidden="true">${candles}${boundary(hit.up,'#bb362f')}${boundary(hit.down,'#245fb3')}</svg>`;
+    previews.set(code,svg);
+    return svg;
+  }
+  function rankingPreview(code) {
+    const s=signals[code];
+    if(!s || !snapshot.charts?.[code]) return '<small class="es-no-chart">缺日 K</small>';
+    const label=esc(code+' '+patternLabel(s)+' · '+detail(s));
+    return `<button type="button" class="es-preview" data-es-code="${esc(code)}" title="${label}" aria-label="${label}，開啟日 K">${thumbnail(code)}</button>`;
   }
   function spark(s) {
     const min=Math.min(...s.trail,s.support), max=Math.max(...s.trail,s.resistance);
@@ -210,6 +234,6 @@ function earlyView(snapshot,rows,meta,guide,esc) {
       el.timeout=setTimeout(()=>{el.hidden=true},v.ttl);
     }
   }
-  return {chip,match,drawBoard,live,charts:snapshot.charts};
+  return {chip,match,drawBoard,live,rankingPreview,barsFor:code=>chartBars(snapshot,code)};
 }
-module.exports={earlyView,intradaySignal,entryOpportunities,volumeCue,volumeText,zoneGap};
+module.exports={chartBars,earlyView,intradaySignal,entryOpportunities,volumeCue,volumeText,zoneGap};
