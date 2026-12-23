@@ -2,6 +2,13 @@
 const assert=require('node:assert/strict');
 const {classify,scan,restore}=require('../early-signals');
 const {intradaySignal}=require('../early-ui');
+const {barsThroughClose}=require('../full-professional-stock-screen');
+const dailyBars=['2026-12-21','2026-12-22','2026-12-23'].map(day=>({
+  timestamp:Date.parse(day+'T09:00:00+08:00')/1000
+}));
+assert.deepEqual(barsThroughClose(dailyBars,'2026-12-22'),dailyBars.slice(0,2));
+assert.deepEqual(barsThroughClose(dailyBars,'2026-12-23'),dailyBars);
+assert.throws(()=>barsThroughClose(dailyBars,''),/Invalid technical close date/);
 const hit={id:1,down:()=>100,up:()=>105,start:4,end:29,direction:0,name:'上升三角形'};
 function trial(price=102,extra={},change={}) {
   const bars=Array.from({length:30},(_,i)=>({o:101,l:100,h:102,c:101,v:1000,date:String(i)}));

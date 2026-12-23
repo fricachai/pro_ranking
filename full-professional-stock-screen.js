@@ -509,6 +509,14 @@ function technicalFromCloses(rawCloses, rawOhlc = []) {
   };
 }
 
+// Yahoo includes today's unfinished bar during the session. Keep all close-based
+// features on the same Taipei trading date as the report's closeDate.
+function barsThroughClose(series,closeDate) {
+  const cutoff=Date.parse(closeDate+'T00:00:00+08:00')/1000+86400;
+  if (!Number.isFinite(cutoff)) throw new Error('Invalid technical close date');
+  return series.filter(bar=>Number.isFinite(bar.timestamp) && bar.timestamp<cutoff);
+}
+
 async function fetchYahooOhlc(code, market = 'TWSE') {
   const suffix = market === 'TPEX' ? '.TWO' : '.TW';
   const url = `${SOURCES.yahooChart}${encodeURIComponent(code)}${suffix}?range=6mo&interval=1d&events=div%2Csplits`;
@@ -2813,9 +2821,11 @@ async function main() {
     };
   }
   console.log('  讀取Yahoo Finance完整日K高低收，供標準KD計算...');
+  const closeDate = yyyymmddToIso(data.meta.price_date);
   const ohlcSeries = await mapLimit(stockEntries, 12, async ([code], index) => {
     if ((index + 1) % 100 === 0) console.log(`  KD日K已完成 ${index + 1}/${stockEntries.length}`);
-    return fetchYahooOhlc(code, marketByCode.get(code));
+    const series = await fetchYahooOhlc(code, marketByCode.get(code));
+    return barsThroughClose(series, closeDate);
   });
   institutionalHistory = mergeTpexInstitutionalSnapshot(institutionalHistory, tpexInstitutionalRows);
   console.log(`  外資持股已取得 ${foreignHoldingHistory.dates.length} 個交易日，最新 ${foreignHoldingHistory.dates[0]}`);
@@ -2968,7 +2978,7 @@ async function main() {
       eventsLayer: stockEvents, credit, tdcc, officialMaterialRisk, financialPeriod, financialSourceMode,
       financialCurrentPeriod, financialFreshnessPenalty, financialSnapshotSourceFile: usePriorFinancial ? priorFinancial.sourceFile : null,
       financialSnapshotGeneratedAt: usePriorFinancial ? priorFinancial.sourceGeneratedAt : null,
-      closeDate: yyyymmddToIso(data.meta.price_date), confidence: round(confidence, 1), live: null,
+      closeDate, confidence: round(confidence, 1), live: null,
       metrics: {
         price, revenueYoy, revenueYtdYoy, operatingMargin: opMargin, grossMargin, netMargin, nonOperatingContributionPct, eps, debtRatio, currentRatio,
         pe, pb, yield: dividendYield,
@@ -3329,6 +3339,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  barsThroughClose,
   buildHtml,
   fetchMacroOverlay,
   positionDecision,
