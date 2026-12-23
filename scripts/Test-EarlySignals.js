@@ -64,6 +64,14 @@ if(page.includes('id="early-snapshot"')){
     assert.equal(s.trail.length,10);
     assert.equal(s.trail.at(-1),s.price);
   }
+  for(const [code,bars] of Object.entries(data.charts||{})){
+    const hit=require('../price-patterns')().analyze(bars);
+    const s=data.signals[code];
+    assert.equal(hit.id,s.id);
+    assert.equal(bars.at(-1).date,data.date);
+    assert.ok(Math.abs(hit.up(hit.end)-s.resistance)<.0001);
+    assert.ok(Math.abs(hit.down(hit.end)-s.support)<.0001);
+  }
   for(const code of data.picks){
     const s=data.signals[code];
     assert.ok(s.setup && s.id>0 && s.asOf===data.date && ['turn','near','break'].includes(s.state));
@@ -85,6 +93,10 @@ const board=entryOpportunities(sampleData,sample,meta,guide,date);
 assert.equal(board.ready.length,1);
 assert.equal(board.ready[0].row.code,'1001');
 assert.equal(board.waiting.length,9);
+// An in-zone candidate takes precedence over a qualified but more distant stock.
+const distant={...entryRow,addZone:{low:99,high:101}};
+const closer=entryOpportunities(sampleData,[distant,pool[0]],meta,guide,date);
+assert.deepEqual(closer.waiting.map(item=>item.row.code),['2000','1001']);
 assert.equal(board.waiting[0].row.code,'2000');
 assert.ok(board.waiting.every(item=>!item.ok));
 assert.equal(entryOpportunities(sampleData,pool,meta,guide,date).waiting.length,10);

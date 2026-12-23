@@ -51,8 +51,8 @@ function entryOpportunities(snapshot,rows,meta,guide,today) {
     else hint='等新買資格';
     (ok?ready:waiting).push({row,s,a,hint,distance,ok});
   }
-  const order=(x,y)=>Number(y.a)-Number(x.a)||x.distance-y.distance||
-    Number(y.s.setup)-Number(x.s.setup)||x.row.rank-y.row.rank;
+  const order=(x,y)=>x.distance-y.distance || Number(y.a)-Number(x.a) ||
+    Number(y.s.setup)-Number(x.s.setup) || Number(!!y.s.id)-Number(!!x.s.id) || x.row.rank-y.row.rank;
   ready.sort(order); waiting.sort(order);
   return {ready:ready.slice(0,10),waiting:waiting.slice(0,Math.max(0,10-ready.length)),qualified,above,
     stale,readyTotal:ready.length};
@@ -99,6 +99,30 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     if(choice==='pattern')return picks.includes(code);
     return !!signals[code] && groups[choice].includes(signals[code].state);
   }
+  const detector=pricePatterns();
+  function thumbnail(code) {
+    const bars=snapshot.charts?.[code];
+    const hit=bars && detector.analyze(bars);
+    if(!hit) return '<small>縮圖待更新</small>';
+    const start=hit.pole??hit.start;
+    const series=bars.slice(start);
+    const levels=[hit.up,hit.down].flatMap(line=>[line(hit.start),line(hit.end)]);
+    const low=Math.min(...levels,...series.map(b=>b.l));
+    const high=Math.max(...levels,...series.map(b=>b.h));
+    const step=120/(series.length-1);
+    const x=i=>(4+(i-start)*step).toFixed(2);
+    const y=p=>(62-58*(p-low)/(high-low||1)).toFixed(2);
+    const candles=series.map((b,i)=>{
+      const cx=x(start+i), color=b.c>=b.o?'#c63c35':'#008465';
+      return `<g stroke="${color}"><path d="M${cx} ${y(b.h)}V${y(b.l)}"/><path stroke-width="${Math.max(1,step*.66)}" d="M${cx} ${y(b.o)}V${y(b.c)}"/></g>`;
+    }).join('');
+    function boundary(line,color){
+      const endY=y(line(hit.end));
+      const tail=hit.end<bars.length-1 ? `<path d="M${x(hit.end)} ${endY}H124" stroke="${color}" stroke-dasharray="1 2"/>` : '';
+      return `<line x1="${x(hit.start)}" y1="${y(line(hit.start))}" x2="${x(hit.end)}" y2="${endY}" stroke="${color}" stroke-width="2" stroke-dasharray="5 2"/>${tail}`;
+    }
+    return `<svg class="es-spark" viewBox="0 0 128 66" aria-hidden="true">${candles}${boundary(hit.up,'#bb362f')}${boundary(hit.down,'#245fb3')}</svg>`;
+  }
   function spark(s) {
     const min=Math.min(...s.trail,s.support), max=Math.max(...s.trail,s.resistance);
     const y=v=>(31-27*(v-min)/(max-min||1)).toFixed(1);
@@ -132,9 +156,10 @@ function earlyView(snapshot,rows,meta,guide,esc) {
       return `<button type="button" class="es-item" data-es-code="${esc(code)}" data-ready="${ok && !historical}" title="${esc(detail(s))}｜${esc(why)}，開啟日 K">
         <span class="es-index">${String(offset+i+1).padStart(2,'0')}</span>
         <span class="es-stock"><strong>${esc(code)} ${esc(row.name)}</strong><small>${labels[s.state]}</small><small>${esc(patternLabel(s))}</small></span>
-        ${spark(s)}
-        <span class="es-last"><strong>${fmt(s.price)}</strong><small>${volumeCue(s)} ${esc(volumeText(s.ratio))} 倍</small></span>
-        <span class="es-zone"><strong>${esc(zoneGap(s.price,z))}</strong><small>承接 ${fmt(z.low)}–${fmt(z.high)}</small></span>
+        ${thumbnail(code)}
+        <span class="es-last"><strong>收 ${fmt(s.price)}</strong><small>${volumeCue(s)} ${esc(volumeText(s.ratio))} 倍</small></span>
+        <span class="es-zone"><strong>${s.price>=z.low && s.price<=z.high?"收盤在承接區":esc(zoneGap(s.price,z))}</strong><small>承接 ${fmt(z.low)}–${fmt(z.high)}</small></span>
+        ${row.liveDate && row.livePrice>0 && row.liveDate>date ? `<span class="es-report-price">報告價 ${esc(row.liveDate.slice(5))} ${esc(row.liveTime||'')}　<b>${fmt(row.livePrice)} 元</b> · ${row.livePrice<z.low?'低於承接區':row.livePrice>z.high?'高於承接區':'在承接區內'}</span>`:''}
         <span class="es-action">${historical?"歷史紀錄":esc(hint)}</span>
         ${historical?'':`<span class="es-plan"><span><b>買進觀察</b> ${!s.id?'守住 '+fmt(s.support)+' 等轉強，上緣 '+fmt(s.resistance):s.state==='break'||s.state==='above'?'回測 '+fmt(s.resistance)+' 守穩':'守住支撐，放量突破 '+fmt(s.resistance)}</span>
           <span><b>賣出觀察</b> 收盤跌破 ${fmt(s.support)} 未收復，評估減碼</span></span>`}
@@ -151,10 +176,11 @@ function earlyView(snapshot,rows,meta,guide,esc) {
       <p><b>先看價格，再看量。</b> 量比是收盤日成交量除以前 20 個交易日均量。2.21 倍就是比平均多 121%。放量突破表示有成交量配合，放量下跌要留意賣壓。量縮上漲則等後續確認。量比不作為排名加分。</p>
       <p>本站用低於 0.8 倍表示量縮，0.8 至未滿 1.2 倍為量平，1.2 倍起為放量，3 倍起為大量。以上是顯示門檻，未經勝率回測。</p>
       <p><b>符合買點</b> 須通過原系統 A 級與資料健康門檻，報告參考價、收盤價均在承接區內，且 16 型出現支撐反彈、逼近壓力或當日帶量突破。近 5 日曾測試支撐並守住、當天收紅上漲，突破量至少 1.2 倍，排除漲幅過大。</p>
-      <p><b>接近買點</b> 限 A 或 B 級、守住支撐且距承接區不超過 4%。排除已跌破、回穿、漲幅過大、重大風險及減碼訊號。也可用 20 日區間觀察，尚未確認型態。A 級優先，再依距離、型態及原排名排序。提示只列其中一項待確認條件。</p>
-      <p>差額是收盤到承接區最近邊界的距離，百分比以收盤為分母。盤中另以最新成交價計算，不變更收盤資格。迷你圖為 Yahoo 近 10 日收盤，紅線為壓力、藍線為支撐。</p></details></div>
+      <p><b>接近買點</b> 限 A 或 B 級、守住支撐且距承接區不超過 4%。排除已跌破、回穿、漲幅過大、重大風險及減碼訊號。也可用 20 日區間觀察，尚未確認型態。距承接區百分比越小越前面，區內為零。同距離依序看 A 級、型態轉強、具名型態與原排名。提示只列其中一項待確認條件。</p>
+      <p>差額是收盤到承接區最近邊界的距離，百分比以收盤為分母。盤中另以最新成交價計算，不變更收盤資格。縮圖與點開的日 K 使用同一份 Yahoo 行情。紅線為壓力、藍線為支撐，點線延伸事件日價位。</p></details></div>
       <div class="es-help" id="es-update-info" hidden>週一至週五 09:15、每天 18:00 自動更新。手動更新請在已設定的 Windows 電腦桌面雙擊「更新全部個股」，即可直接啟動同一排程。抓取、驗證及發布需要數分鐘，請稍後點「查看最新版」核對報告時間。</div>
       ${historical?`<div class="es-expired" role="status">報告已過期，請先更新。下列為 ${esc(date)} 收盤的歷史名單，暫停今日買點判斷。</div>`:''}
+      <div class="es-help">先列符合買點，再依收盤距承接區的百分比由小到大排列。報告價與盤中成交另列。</div>
       <div class="es-group es-qualified"><strong>${historical?'當時':'✓ '}符合買點　${ready.length} 檔</strong><span>${historical?'僅供歷史對照':ready.length?(readyTotal>10?'共 '+readyTotal+' 檔，列前 10 檔':'可評估分批 · 下單前再核對現價'):explain}</span></div>
       ${ready.length?`<div class="es-grid" id="es-ready">${cards(ready,0)}</div>`:''}
       ${waiting.length || historical?`<div class="es-group es-watch"><strong>${historical?'當時':'◷ '}接近買點　${waiting.length} 檔</strong><span>${historical?'請更新後再確認價格與型態':'尚未符合 · 價格入區後仍須確認新買資格與型態'}</span></div>
@@ -184,6 +210,6 @@ function earlyView(snapshot,rows,meta,guide,esc) {
       el.timeout=setTimeout(()=>{el.hidden=true},v.ttl);
     }
   }
-  return {chip,match,drawBoard,live};
+  return {chip,match,drawBoard,live,charts:snapshot.charts};
 }
 module.exports={earlyView,intradaySignal,entryOpportunities,volumeCue,volumeText,zoneGap};

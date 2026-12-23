@@ -138,7 +138,7 @@ function installPatterns(stocks, funds, reportDate){
   for(const [code,name] of funds) byCode.set(code,name);
   for(const [code,name] of byCode) $('list').append(new Option(name,code));
   $('examples').innerHTML=patternGuide(engine.names);
-  let selection, bars, signal, limit=80, request, jump;
+  let selection, bars, signal, limit=80, request, jump, fromScan;
   function plot(){
     if(!bars?.length || !dialog.open) return;
     const offset=Math.max(0,bars.length-limit);
@@ -154,7 +154,7 @@ function installPatterns(stocks, funds, reportDate){
   function display(){
     const last=bars.at(-1), prev=bars.at(-2), change=prev?(last.c/prev.c-1)*100:null;
     const stale=!guide.fresh(last.date);
-    $('date').textContent=`日 K 截至 ${last.date}　原報告 ETF 資料日 ${reportDate}`;
+    $('date').textContent=`${fromScan?'Yahoo 掃描快照':'FinMind'} · 日 K 截至 ${last.date}　原報告 ETF 資料日 ${reportDate}`;
     $('price').textContent=fmt(last.c);
 
     $('delta').className=change>0?'pp-rise':change<0?'pp-fall':'';
@@ -204,13 +204,14 @@ function installPatterns(stocks, funds, reportDate){
       $('sell').textContent=plan.sell;
       $('basis').textContent=(mismatch ? '日期或收盤價與報告不同，暫緩套用承接區。' : stale || jump ? '暫緩操作，先核對行情。' : '')+
         (!s.id?'近 20 日區間｜未對應 01–16。':pendingBox?'箱型尚未選方向。':'')+
-        '日 K 採 FinMind，07 採報告日 Yahoo 快照。新買仍須通過 07 條件，突破量須達前 20 日均量 1.2 倍。';
+        (fromScan?'與 07 縮圖同源。':'日 K 採 FinMind，07 採報告日 Yahoo 快照。')+
+        '新買仍須通過 07 條件，突破量須達前 20 日均量 1.2 倍。';
     }
     $('status').hidden=true;
     $('content').hidden=false;
     plot();
   }
-  async function open(code, force=false){
+  async function open(code, force=false, scan=false){
     if(document.body.classList.contains('auth-locked') || !/^(?:\d{4}|00\d{2,4}[A-Z]?)$/.test(code)) return;
     selection=code;
     request?.abort();
@@ -228,7 +229,10 @@ function installPatterns(stocks, funds, reportDate){
     const timer=setTimeout(()=>controller.abort(),14000);
     try{
       const cached=cache.get(code);
-      if(!force && cached && Date.now()-cached.time<600000) bars=cached.bars;
+      fromScan=!!(scan && early.charts?.[code]);
+      $('reload').textContent=fromScan?'更新至 FinMind':'更新';
+      if(fromScan) bars=early.charts[code];
+      else if(!force && cached && Date.now()-cached.time<600000) bars=cached.bars;
       else{
         const start=new Date(Date.now()-265*86400000).toISOString().slice(0,10);
         const response=await fetch('https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id='+code+'&start_date='+start,
@@ -259,7 +263,7 @@ function installPatterns(stocks, funds, reportDate){
   query.oninput=()=>query.setCustomValidity('');
   document.addEventListener('click',ev=>{
     const button=ev.target.closest('[data-pattern],[data-es-code]');
-    if(button) open(button.dataset.pattern||button.dataset.esCode);
+    if(button) open(button.dataset.pattern||button.dataset.esCode,false,button.matches('.es-item'));
   });
   $('close').onclick=()=>dialog.close();
   dialog.onclose=()=>{request?.abort();request=null;bars=null};

@@ -1,4 +1,6 @@
 'use strict';
+const {entryOpportunities}=require('./early-ui');
+const guide=require('./price-guide')();
 const patterns = require('./price-patterns')();
 
 // EARLY_SIGNALS_V1. Same 16-pattern detector as the chart. Freeze both lines at the event.
@@ -41,6 +43,7 @@ function classify(bars, hit) {
 
 function scan(report,byCode,now=Date.now()) {
   const date=report.meta.marketDate, signals={}, picks=[];
+  const histories=new Map();
   for (const row of report.ranking) {
     if (row.closeDate!==date || !(row.close>0)) continue;
     const series=byCode.get(row.code)||[];
@@ -53,13 +56,19 @@ function scan(report,byCode,now=Date.now()) {
     const s=classify(bars,patterns.analyze(bars));
     if (!s) continue;
     signals[row.code]=s;
+    if (row.bucket==='A' || row.bucket==='B') histories.set(row.code,bars);
     // Technical matches only. Always display the separate entry veto, even for C and D.
     if (s.setup && row.dataHealth?.eligible && row.dataHealth.score>=65 && !row.isLimitUp) picks.push(row);
   }
   const order={near:0,turn:1,break:2};
   picks.sort((a,b)=>order[signals[a.code].state]-order[signals[b.code].state] ||
     signals[b.code].ratio-signals[a.code].ratio || a.rank-b.rank);
-  return {date,generatedAt:report.meta.generatedAt,signals,picks:picks.map(r=>r.code)};
+  const snapshot={date,generatedAt:report.meta.generatedAt,signals,picks:picks.map(r=>r.code)};
+  // Keep the exact series used by the detector only for the visible scan cards.
+  const {ready,waiting}=entryOpportunities(snapshot,report.ranking,report.meta,guide,report.meta.liveDate||date);
+  snapshot.charts={};
+  for (const {row} of [...ready,...waiting]) snapshot.charts[row.code]=histories.get(row.code);
+  return snapshot;
 }
 
 function restore(html,report) {

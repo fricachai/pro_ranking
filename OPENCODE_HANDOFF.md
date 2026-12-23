@@ -951,3 +951,7 @@ OpenCode 必須依結果回報：
 查 pro_ranking 排程 更新、中文路徑 編碼，讀專案 SOP 10/27 預檢診斷、AGENTS 每日自動排程、/update-report。依本次實際 log 排除歷史抓取錯誤。首頁與 d6a8d66 相符。以 price-guide、entryOpportunities 代入 12/18 同一快照，12/22 為 0+10，12/23 逾 4 日變 0+0。12/22 晚及 12/23 早工作均在舊 main 595b1b1 被 6 個 staged 檔擋下，no_run_started，原暫存樹 7ad0676d7aa43ab47d196c4b3ca20c6aeb8116a8 須保留。建議獨立乾淨 main 及本機確認入口，等待使用者決定是否調整排程、註冊連結及更新發布。
 使用者已確認獨立更新目錄 pro_ranking-update、兩排程切換、註冊本機確認連結及更新發布。07 新增更新全部個股、查看最新版。Edge 實測 390/1050/1440，歷史與有效各 10 筆，歷史不顯示買賣觀察，不列入 08 有效候選。後續程式發布須同步獨立更新目錄 main 再跑受控更新。
 2026-12-23 改用使用者確認的桌面捷徑「更新全部個股」直接執行 schtasks /Run，網站只提供說明及查看最新版。自動核准審查拒絕專用 URL 與背景 PowerShell 啟動器。兩排程已移至 pro_ranking-update，第一次手動排程 published 4da91c9，但盤中日 K 混入前日技術收盤，僅 47/588 通過；改在計算技術指標前依 price_date 截斷，盤中另取 MIS，新增回歸測試。
+2026-12-23 10:56 驗收：由桌面「更新全部個股」啟動 09:15 工作，10:45:39–10:56:05，published 841026e，排程結果 0，Actions 51232461943 complete，首頁與 20261222 日期版 SHA256 8b37be5e97107fe3ea3b333c2ae3c26e6cb7c5e4607cf979fccd63cf825aa4ad 與 Git 相同。原 6 staged 樹未變。588/588，12/22 收盤，12/23 10:52:56 盤中，0+7，Edge 390/1050/1440 驗過有效、過期及說明。PowerShell 空白視窗隨工作退出。自動觸發待 18:00 及隔日 09:15 實際紀錄。日常工作與 /update-report 用 pro_ranking-update，勿直接改該目錄交接檔造成 dirty。
+
+## 2026-12-23 07 同源日 K 縮圖、距離排序
+查 pro_ranking 型態 排序，讀開發與部署 SOP 的事件日凍結、ENTRY_OPPORTUNITIES_V2。依使用者修正，07 符合優先，候選依收盤距區間百分比、A、setup、具名、原名次，取代舊 A 優先。盤中報價另列。07 共用 Yahoo 快照的完整候選日 K 與同一 detector，縮圖取型態起點至末日，事件後延伸固定價位。手動更新及其他入口 FinMind。舊快照需 --render-existing --refresh-patterns。841026e 資料重新取日 K，588/588 訊號相同。422 C/D、5 風險或資料、151 支撐型態、3 距離排除，0+7。Edge 390/1050/1440、7 圖與期間、1785 雙線方向與價位、模擬 FinMind 及 ETF、過期、四組 Node 測試通過。排程專用 main 需同步。
