@@ -46,3 +46,9 @@
 .es-plan b,#pp-plan b{color:#126349;margin-right:4px}
 .es-plan span+span b,#pp-plan div+div>b{color:#884b22}
 .es-grid .es-item [data-es-live]:not([hidden]){grid-row:4}
+
+#earlyBoard .es-update,#earlyBoard .es-latest{display:inline-block;font-weight:700;padding:7px 12px;border-radius:6px;border:1px solid #176244;text-decoration:none;color:#14543c;background:white}
+#earlyBoard .es-update{color:white;background:#146043}
+#earlyBoard .es-update:hover{background:#0d4934}
+.es-help,.es-expired{padding:6px 14px;font-size:13px;color:#496458;line-height:1.55}
+.es-expired{font-weight:700;color:#804709;background:#fff3d9}

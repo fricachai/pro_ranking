@@ -646,6 +646,12 @@ td button[data-pattern]{display:flex;margin:4px 0 0}
 .es-plan span+span b,#pp-plan div+div>b{color:#884b22}
 .es-grid .es-item [data-es-live]:not([hidden]){grid-row:4}
 
+#earlyBoard .es-update,#earlyBoard .es-latest{display:inline-block;font-weight:700;padding:7px 12px;border-radius:6px;border:1px solid #176244;text-decoration:none;color:#14543c;background:white}
+#earlyBoard .es-update{color:white;background:#146043}
+#earlyBoard .es-update:hover{background:#0d4934}
+.es-help,.es-expired{padding:6px 14px;font-size:13px;color:#496458;line-height:1.55}
+.es-expired{font-weight:700;color:#804709;background:#fff3d9}
+
 </style>
 </head>
 <body class="auth-locked">
@@ -5081,19 +5087,23 @@ function earlyView(snapshot,rows,meta,guide,esc) {
   }
   function drawBoard() {
     const board=document.getElementById('earlyBoard'), total=Object.keys(signals).length;
-    const {ready,readyTotal,waiting,qualified,above,stale}=selection;
+    const historical=selection.stale && !selection.ready.length && !selection.waiting.length && !selection.qualified;
+    const reportDay=meta.generatedAt?.match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})/);
+    const asOf=reportDay ? reportDay.slice(1).map(n=>n.padStart(2,'0')).join('-') : date;
+    const view=historical ? entryOpportunities(snapshot,rows,meta,guide,asOf) : selection;
+    const {ready,readyTotal,waiting,qualified,above,stale}=view;
     const cards=(list,offset)=>list.map(({row,s,hint,ok},i)=>{
       const code=row.code,z=row.addZone;
       const why=ok?'新買、價格及型態均符合':row.rejectionReasons?.[0]||hint;
-      return `<button type="button" class="es-item" data-es-code="${esc(code)}" data-ready="${ok}" title="${esc(detail(s))}｜${esc(why)}，開啟日 K">
+      return `<button type="button" class="es-item" data-es-code="${esc(code)}" data-ready="${ok && !historical}" title="${esc(detail(s))}｜${esc(why)}，開啟日 K">
         <span class="es-index">${String(offset+i+1).padStart(2,'0')}</span>
         <span class="es-stock"><strong>${esc(code)} ${esc(row.name)}</strong><small>${labels[s.state]}</small><small>${esc(patternLabel(s))}</small></span>
         ${spark(s)}
         <span class="es-last"><strong>${fmt(s.price)}</strong><small>${volumeCue(s)} ${esc(volumeText(s.ratio))} 倍</small></span>
         <span class="es-zone"><strong>${esc(zoneGap(s.price,z))}</strong><small>承接 ${fmt(z.low)}–${fmt(z.high)}</small></span>
-        <span class="es-action">${esc(hint)}</span>
-        <span class="es-plan"><span><b>買進觀察</b> ${!s.id?'守住 '+fmt(s.support)+' 等轉強，上緣 '+fmt(s.resistance):s.state==='break'||s.state==='above'?'回測 '+fmt(s.resistance)+' 守穩':'守住支撐，放量突破 '+fmt(s.resistance)}</span>
-          <span><b>賣出觀察</b> 收盤跌破 ${fmt(s.support)} 未收復，評估減碼</span></span>
+        <span class="es-action">${historical?"歷史紀錄":esc(hint)}</span>
+        ${historical?'':`<span class="es-plan"><span><b>買進觀察</b> ${!s.id?'守住 '+fmt(s.support)+' 等轉強，上緣 '+fmt(s.resistance):s.state==='break'||s.state==='above'?'回測 '+fmt(s.resistance)+' 守穩':'守住支撐，放量突破 '+fmt(s.resistance)}</span>
+          <span><b>賣出觀察</b> 收盤跌破 ${fmt(s.support)} 未收復，評估減碼</span></span>`}
         <b data-es-live hidden></b></button>`;
     }).join('');
     const explain=!total?'日 K 資料不足':!meta.activeEtfDataComplete?'ETF 資料待更新':
@@ -5101,24 +5111,31 @@ function earlyView(snapshot,rows,meta,guide,esc) {
       qualified===above?`${qualified} 檔通過新買資格，收盤都高於承接區`:'新買、承接區與支撐轉強尚未同時符合';
     board.innerHTML=`<div class="es-head"><h3>支撐轉強 · 買點掃描</h3>
       <span>${guide.fresh(date)?'':'歷史資料 · '}${esc(date)} 收盤　已掃描 ${total} / ${rows.length}</span>
+      <a class="es-update" href="proranking-update://run">更新全部個股</a>
+      <a class="es-latest" href="https://fricachai.github.io/pro_ranking/">查看最新版</a>
       <details><summary>怎麼選？量怎麼看？</summary>
       <p><b>先看價格，再看量。</b> 量比是收盤日成交量除以前 20 個交易日均量。2.21 倍就是比平均多 121%。放量突破表示有成交量配合，放量下跌要留意賣壓。量縮上漲則等後續確認。量比不作為排名加分。</p>
       <p>本站用低於 0.8 倍表示量縮，0.8 至未滿 1.2 倍為量平，1.2 倍起為放量，3 倍起為大量。以上是顯示門檻，未經勝率回測。</p>
       <p><b>符合買點</b> 須通過原系統 A 級與資料健康門檻，報告參考價、收盤價均在承接區內，且 16 型出現支撐反彈、逼近壓力或當日帶量突破。近 5 日曾測試支撐並守住、當天收紅上漲，突破量至少 1.2 倍，排除漲幅過大。</p>
       <p><b>接近買點</b> 限 A 或 B 級、守住支撐且距承接區不超過 4%。排除已跌破、回穿、漲幅過大、重大風險及減碼訊號。也可用 20 日區間觀察，尚未確認型態。A 級優先，再依距離、型態及原排名排序。提示只列其中一項待確認條件。</p>
       <p>差額是收盤到承接區最近邊界的距離，百分比以收盤為分母。盤中另以最新成交價計算，不變更收盤資格。迷你圖為 Yahoo 近 10 日收盤，紅線為壓力、藍線為支撐。</p></details></div>
-      <div class="es-group es-qualified"><strong>✓ 符合買點　${ready.length} 檔</strong><span>${ready.length?(readyTotal>10?'共 '+readyTotal+' 檔，列前 10 檔':'可評估分批 · 下單前再核對現價'):explain}</span></div>
+      <div class="es-help">限已設定的 Windows 電腦。確認後會重新抓取資料、驗證並發布，完成後自動開啟最新版。</div>
+      ${historical?`<div class="es-expired" role="status">報告已過期，請先更新。下列為 ${esc(date)} 收盤的歷史名單，暫停今日買點判斷。</div>`:''}
+      <div class="es-group es-qualified"><strong>${historical?'當時':'✓ '}符合買點　${ready.length} 檔</strong><span>${historical?'僅供歷史對照':ready.length?(readyTotal>10?'共 '+readyTotal+' 檔，列前 10 檔':'可評估分批 · 下單前再核對現價'):explain}</span></div>
       ${ready.length?`<div class="es-grid" id="es-ready">${cards(ready,0)}</div>`:''}
-      ${waiting.length?`<div class="es-group es-watch"><strong>◷ 接近買點　${waiting.length} 檔</strong><span>尚未符合 · 價格入區後仍須確認新買資格與型態</span></div>
+      ${waiting.length || historical?`<div class="es-group es-watch"><strong>${historical?'當時':'◷ '}接近買點　${waiting.length} 檔</strong><span>${historical?'請更新後再確認價格與型態':'尚未符合 · 價格入區後仍須確認新買資格與型態'}</span></div>
       <div class="es-grid" id="es-waiting">${cards(waiting,ready.length)}</div>`:''}
       <div class="es-foot">點選看日 K　·　量比對照前 20 日均量，越大不代表越適合買　·　盤中僅標示 90 秒內成交價</div>`;
+    board.querySelector('.es-latest').onclick=function(){
+      this.href='https://fricachai.github.io/pro_ranking/?refresh='+Date.now();
+    };
   }
 
   function live(card,quote){
     const el=card.querySelector('[data-es-live]');
     if(!el)return;
     clearTimeout(el.timeout);
-    const v=quote && intradaySignal(signals[card.dataset.positionCode||card.dataset.esCode],quote,date);
+    const v=quote && !(card.closest('#earlyBoard') && !selected.has(card.dataset.esCode)) && intradaySignal(signals[card.dataset.positionCode||card.dataset.esCode],quote,date);
     el.hidden=!v;
     if(v){
       const item=selected.get(card.dataset.esCode);
