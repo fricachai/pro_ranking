@@ -2641,21 +2641,29 @@ function setupTableScroller(wrap,scroll,sizer,table,leftButton,rightButton){
     const text=atEnd()&&!riskJump.disabled?'回左側':'看風險';
     if(riskJump.textContent!==text)riskJump.textContent=text;
   }
-  function syncWidth(){
-    sizer.style.width=(table.scrollWidth+scroll.clientWidth-wrap.clientWidth)+'px';
-    scroll.scrollLeft=wrap.scrollLeft;
+  // Ignore the top bar's own delayed scroll events during a swipe or smooth step.
+  let mirroredLeft=0;
+  function mirrorTable(){
+    if(Math.abs(scroll.scrollLeft-wrap.scrollLeft)>0.5)scroll.scrollLeft=wrap.scrollLeft;
+    mirroredLeft=scroll.scrollLeft;
     updateJump();
   }
+  function syncWidth(){
+    sizer.style.width=(table.scrollWidth+scroll.clientWidth-wrap.clientWidth)+'px';
+    mirrorTable();
+  }
   scroll.addEventListener('scroll',()=>{
-    if(Math.abs(wrap.scrollLeft-scroll.scrollLeft)>0.5)wrap.scrollLeft=scroll.scrollLeft;
+    if(scroll.scrollLeft===mirroredLeft)return;
+    mirroredLeft=scroll.scrollLeft;
+    wrap.scrollLeft=mirroredLeft;
   });
-  wrap.addEventListener('scroll',()=>{
-    if(Math.abs(scroll.scrollLeft-wrap.scrollLeft)>0.5)scroll.scrollLeft=wrap.scrollLeft;
-    updateJump();
-  });
-  const step=()=>Math.max(100,wrap.clientWidth*.6);
-  leftButton.addEventListener('click',()=>wrap.scrollBy({left:-step(),behavior:'smooth'}));
-  rightButton.addEventListener('click',()=>wrap.scrollBy({left:step(),behavior:'smooth'}));
+  wrap.addEventListener('scroll',mirrorTable);
+  function step(direction){
+    const behavior=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+    wrap.scrollBy({left:direction*Math.max(100,wrap.clientWidth*.6),behavior});
+  }
+  leftButton.addEventListener('click',()=>step(-1));
+  rightButton.addEventListener('click',()=>step(1));
   riskJump.addEventListener('click',()=>{wrap.scrollLeft=atEnd()?0:wrap.scrollWidth});
   window.addEventListener('resize',syncWidth);
   requestAnimationFrame(syncWidth);
