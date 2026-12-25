@@ -1,6 +1,6 @@
 {
   "schemaVersion": "HORIZON_BACKTEST_SNAPSHOT_V1",
-  "capturedAt": "2026-12-25T01:21:00.574Z",
+  "capturedAt": "2026-12-25T10:06:57.682Z",
   "asOf": "2026-12-24",
   "meta": {
     "priceDate": "2026-12-24",
@@ -58699,11 +58699,11 @@
     }
   ],
   "internationalResearch": {
-    "availableAt": "2026-12-25T01:19:08.669Z",
+    "availableAt": "2026-12-25T10:04:50.949Z",
     "eligibleForExistingBacktest": false,
     "context": {
       "version": "INTERNATIONAL_CONTEXT_V1",
-      "checkedAt": "2026-12-25T01:19:08.669Z",
+      "checkedAt": "2026-12-25T10:04:50.949Z",
       "asOf": "2026-12-25",
       "sources": [
         {
@@ -58713,7 +58713,7 @@
           "evidence": "A",
           "cadence": "每日參考值",
           "maxAgeDays": 4,
-          "checkedAt": "2026-12-25T01:19:08.669Z",
+          "checkedAt": "2026-12-25T10:04:50.949Z",
           "status": "current",
           "observedAt": "2026-12-24",
           "requestedDate": "2026-12-25",
@@ -58727,7 +58727,7 @@
           "evidence": "A",
           "cadence": "每日盤後",
           "maxAgeDays": 4,
-          "checkedAt": "2026-12-25T01:19:08.669Z",
+          "checkedAt": "2026-12-25T10:04:50.949Z",
           "status": "stale",
           "observedAt": "2026-12-22",
           "fallbackUsed": true,
@@ -58741,7 +58741,7 @@
           "evidence": "A",
           "cadence": "美國營業日",
           "maxAgeDays": 4,
-          "checkedAt": "2026-12-25T01:19:08.669Z",
+          "checkedAt": "2026-12-25T10:04:50.949Z",
           "status": "current",
           "observedAt": "2026-12-24",
           "requestedDate": "2026-12-25",
@@ -58755,12 +58755,12 @@
           "evidence": "A",
           "cadence": "美國收盤",
           "maxAgeDays": 4,
-          "checkedAt": "2026-12-25T01:19:08.669Z",
+          "checkedAt": "2026-12-25T10:04:50.949Z",
           "status": "current",
-          "observedAt": "2026-12-23",
+          "observedAt": "2026-12-24",
           "requestedDate": "2026-12-25",
           "historyRequestedThrough": "2026-12-25",
-          "dateBackfillDays": 2
+          "dateBackfillDays": 1
         },
         {
           "id": "dollar",
@@ -58769,7 +58769,7 @@
           "evidence": "A",
           "cadence": "每週公布前週日資料",
           "maxAgeDays": 11,
-          "checkedAt": "2026-12-25T01:19:08.669Z",
+          "checkedAt": "2026-12-25T10:04:50.949Z",
           "status": "current",
           "observedAt": "2026-12-18",
           "requestedDate": "2026-12-25",
@@ -58783,7 +58783,7 @@
           "evidence": "A",
           "cadence": "通常週五公布週二部位",
           "maxAgeDays": 11,
-          "checkedAt": "2026-12-25T01:19:08.669Z",
+          "checkedAt": "2026-12-25T10:04:50.949Z",
           "status": "current",
           "observedAt": "2026-12-21",
           "requestedDate": "2026-12-25",
@@ -58797,7 +58797,7 @@
           "evidence": "B",
           "cadence": "日行情／可能含盤中值",
           "maxAgeDays": 4,
-          "checkedAt": "2026-12-25T01:19:08.669Z",
+          "checkedAt": "2026-12-25T10:04:50.949Z",
           "status": "current",
           "observedAt": "2026-12-24",
           "requestedDate": "2026-12-25",
@@ -58811,7 +58811,7 @@
           "evidence": "B",
           "cadence": "日行情／可能含盤中值",
           "maxAgeDays": 4,
-          "checkedAt": "2026-12-25T01:19:08.669Z",
+          "checkedAt": "2026-12-25T10:04:50.949Z",
           "status": "current",
           "observedAt": "2026-12-24",
           "requestedDate": "2026-12-25",
@@ -58825,7 +58825,7 @@
           "evidence": "B",
           "cadence": "近月合約／有轉倉影響",
           "maxAgeDays": 4,
-          "checkedAt": "2026-12-25T01:19:08.669Z",
+          "checkedAt": "2026-12-25T10:04:50.949Z",
           "status": "current",
           "observedAt": "2026-12-24",
           "requestedDate": "2026-12-25",
@@ -58839,7 +58839,7 @@
           "evidence": "A",
           "cadence": "事件發布",
           "maxAgeDays": null,
-          "checkedAt": "2026-12-25T01:19:08.669Z",
+          "checkedAt": "2026-12-25T10:04:50.949Z",
           "status": "current",
           "observedAt": "2026-12-09",
           "contentFetchedCount": 3,
@@ -58855,7 +58855,7 @@
           "evidence": "A",
           "cadence": "事件發布",
           "maxAgeDays": null,
-          "checkedAt": "2026-12-25T01:19:08.669Z",
+          "checkedAt": "2026-12-25T10:04:50.949Z",
           "status": "current",
           "observedAt": "2026-12-21",
           "contentFetchedCount": 3,
@@ -58871,7 +58871,7 @@
           "evidence": "A",
           "cadence": "事件發布",
           "maxAgeDays": null,
-          "checkedAt": "2026-12-25T01:19:08.669Z",
+          "checkedAt": "2026-12-25T10:04:50.949Z",
           "status": "stale",
           "observedAt": "2026-10-28",
           "contentFetchedCount": 0,
@@ -59400,43 +59400,279 @@
             ]
           }
         },
-        "dollar": {
-          "unit": "2006年1月＝100",
-          "publishedAt": "2026-12-21",
-          "date": "2026-12-18",
-          "value": 125.8799,
-          "comparisonDate": "2026-12-17",
-          "comparisonValue": 125.7824,
-          "changeFromPrevious": 0.0975000000000108,
-          "change5": null,
-          "change20": null,
-          "difference5": null,
-          "sampleCount": 5,
+        "vix": {
+          "unit": "點",
+          "date": "2026-12-24",
+          "value": 14.82,
+          "comparisonDate": "2026-12-23",
+          "comparisonValue": 15.68,
+          "changeFromPrevious": -0.8599999999999994,
+          "change5": -27.28164867517173,
+          "change20": -44.701492537313435,
+          "difference5": -5.559999999999999,
+          "sampleCount": 9345,
           "series": [
             {
+              "date": "2026-09-25",
+              "value": 14.87
+            },
+            {
+              "date": "2026-09-28",
+              "value": 16.07
+            },
+            {
+              "date": "2026-09-29",
+              "value": 16.04
+            },
+            {
+              "date": "2026-09-30",
+              "value": 16.34
+            },
+            {
+              "date": "2026-10-01",
+              "value": 16.39
+            },
+            {
+              "date": "2026-10-02",
+              "value": 15.31
+            },
+            {
+              "date": "2026-10-05",
+              "value": 15.52
+            },
+            {
+              "date": "2026-10-06",
+              "value": 15.01
+            },
+            {
+              "date": "2026-10-07",
+              "value": 15.08
+            },
+            {
+              "date": "2026-10-08",
+              "value": 15.41
+            },
+            {
+              "date": "2026-10-09",
+              "value": 14.84
+            },
+            {
+              "date": "2026-10-12",
+              "value": 15.21
+            },
+            {
+              "date": "2026-10-13",
+              "value": 15.27
+            },
+            {
+              "date": "2026-10-14",
+              "value": 16.87
+            },
+            {
+              "date": "2026-10-15",
+              "value": 16.46
+            },
+            {
+              "date": "2026-10-16",
+              "value": 19.99
+            },
+            {
+              "date": "2026-10-19",
+              "value": 18.44
+            },
+            {
+              "date": "2026-10-20",
+              "value": 17.31
+            },
+            {
+              "date": "2026-10-21",
+              "value": 16.68
+            },
+            {
+              "date": "2026-10-22",
+              "value": 19.03
+            },
+            {
+              "date": "2026-10-23",
+              "value": 19.45
+            },
+            {
+              "date": "2026-10-26",
+              "value": 18.39
+            },
+            {
+              "date": "2026-10-27",
+              "value": 17.52
+            },
+            {
+              "date": "2026-10-28",
+              "value": 16.91
+            },
+            {
+              "date": "2026-10-29",
+              "value": 17.2
+            },
+            {
+              "date": "2026-10-30",
+              "value": 19.42
+            },
+            {
+              "date": "2026-11-02",
+              "value": 21.15
+            },
+            {
+              "date": "2026-11-03",
+              "value": 20.83
+            },
+            {
+              "date": "2026-11-04",
+              "value": 16.61
+            },
+            {
+              "date": "2026-11-05",
+              "value": 28.18
+            },
+            {
+              "date": "2026-11-06",
+              "value": 25.64
+            },
+            {
+              "date": "2026-11-09",
+              "value": 19.92
+            },
+            {
+              "date": "2026-11-10",
+              "value": 19.46
+            },
+            {
+              "date": "2026-11-11",
+              "value": 17.49
+            },
+            {
+              "date": "2026-11-12",
+              "value": 18.7
+            },
+            {
+              "date": "2026-11-13",
+              "value": 19.3
+            },
+            {
+              "date": "2026-11-16",
+              "value": 22.91
+            },
+            {
+              "date": "2026-11-17",
+              "value": 25.46
+            },
+            {
+              "date": "2026-11-18",
+              "value": 24.56
+            },
+            {
+              "date": "2026-11-19",
+              "value": 28.44
+            },
+            {
+              "date": "2026-11-20",
+              "value": 35.89
+            },
+            {
+              "date": "2026-11-23",
+              "value": 26.62
+            },
+            {
+              "date": "2026-11-24",
+              "value": 26.36
+            },
+            {
+              "date": "2026-11-25",
+              "value": 28.29
+            },
+            {
+              "date": "2026-11-26",
+              "value": 26.8
+            },
+            {
+              "date": "2026-11-27",
+              "value": 23.76
+            },
+            {
+              "date": "2026-11-30",
+              "value": 21.85
+            },
+            {
+              "date": "2026-12-01",
+              "value": 19.08
+            },
+            {
+              "date": "2026-12-02",
+              "value": 18.21
+            },
+            {
+              "date": "2026-12-03",
+              "value": 18.46
+            },
+            {
+              "date": "2026-12-04",
+              "value": 21.67
+            },
+            {
+              "date": "2026-12-07",
+              "value": 23.26
+            },
+            {
+              "date": "2026-12-08",
+              "value": 21.83
+            },
+            {
+              "date": "2026-12-09",
+              "value": 20.73
+            },
+            {
+              "date": "2026-12-10",
+              "value": 26.23
+            },
+            {
+              "date": "2026-12-11",
+              "value": 23.25
+            },
+            {
               "date": "2026-12-14",
-              "value": 125.5745
+              "value": 24.61
             },
             {
               "date": "2026-12-15",
-              "value": 125.573
+              "value": 25.4
             },
             {
               "date": "2026-12-16",
-              "value": 126.1337
+              "value": 23.77
             },
             {
               "date": "2026-12-17",
-              "value": 125.7824
+              "value": 20.38
             },
             {
               "date": "2026-12-18",
-              "value": 125.8799
+              "value": 17.39
+            },
+            {
+              "date": "2026-12-21",
+              "value": 17
+            },
+            {
+              "date": "2026-12-22",
+              "value": 17.35
+            },
+            {
+              "date": "2026-12-23",
+              "value": 15.68
+            },
+            {
+              "date": "2026-12-24",
+              "value": 14.82
             }
-          ],
-          "periodChange": 0.24320224249350098,
-          "periodStart": "2026-12-14",
-          "limitation": "Fed 廣義美元指數，並非 ICE DXY；本期變動僅比較本次公布期間。"
+          ]
         },
         "treasury": {
           "unit": "%",
@@ -59714,279 +59950,43 @@
           "y2": 4.85,
           "spread10y2y": 0.1900000000000004
         },
-        "vix": {
-          "unit": "點",
-          "date": "2026-12-23",
-          "value": 15.68,
-          "comparisonDate": "2026-12-22",
-          "comparisonValue": 17.35,
-          "changeFromPrevious": -1.6700000000000017,
-          "change5": -34.03449726546066,
-          "change20": -44.57405443619653,
-          "difference5": -8.09,
-          "sampleCount": 9344,
+        "dollar": {
+          "unit": "2006年1月＝100",
+          "publishedAt": "2026-12-21",
+          "date": "2026-12-18",
+          "value": 125.8799,
+          "comparisonDate": "2026-12-17",
+          "comparisonValue": 125.7824,
+          "changeFromPrevious": 0.0975000000000108,
+          "change5": null,
+          "change20": null,
+          "difference5": null,
+          "sampleCount": 5,
           "series": [
             {
-              "date": "2026-09-24",
-              "value": 15.67
-            },
-            {
-              "date": "2026-09-25",
-              "value": 14.87
-            },
-            {
-              "date": "2026-09-28",
-              "value": 16.07
-            },
-            {
-              "date": "2026-09-29",
-              "value": 16.04
-            },
-            {
-              "date": "2026-09-30",
-              "value": 16.34
-            },
-            {
-              "date": "2026-10-01",
-              "value": 16.39
-            },
-            {
-              "date": "2026-10-02",
-              "value": 15.31
-            },
-            {
-              "date": "2026-10-05",
-              "value": 15.52
-            },
-            {
-              "date": "2026-10-06",
-              "value": 15.01
-            },
-            {
-              "date": "2026-10-07",
-              "value": 15.08
-            },
-            {
-              "date": "2026-10-08",
-              "value": 15.41
-            },
-            {
-              "date": "2026-10-09",
-              "value": 14.84
-            },
-            {
-              "date": "2026-10-12",
-              "value": 15.21
-            },
-            {
-              "date": "2026-10-13",
-              "value": 15.27
-            },
-            {
-              "date": "2026-10-14",
-              "value": 16.87
-            },
-            {
-              "date": "2026-10-15",
-              "value": 16.46
-            },
-            {
-              "date": "2026-10-16",
-              "value": 19.99
-            },
-            {
-              "date": "2026-10-19",
-              "value": 18.44
-            },
-            {
-              "date": "2026-10-20",
-              "value": 17.31
-            },
-            {
-              "date": "2026-10-21",
-              "value": 16.68
-            },
-            {
-              "date": "2026-10-22",
-              "value": 19.03
-            },
-            {
-              "date": "2026-10-23",
-              "value": 19.45
-            },
-            {
-              "date": "2026-10-26",
-              "value": 18.39
-            },
-            {
-              "date": "2026-10-27",
-              "value": 17.52
-            },
-            {
-              "date": "2026-10-28",
-              "value": 16.91
-            },
-            {
-              "date": "2026-10-29",
-              "value": 17.2
-            },
-            {
-              "date": "2026-10-30",
-              "value": 19.42
-            },
-            {
-              "date": "2026-11-02",
-              "value": 21.15
-            },
-            {
-              "date": "2026-11-03",
-              "value": 20.83
-            },
-            {
-              "date": "2026-11-04",
-              "value": 16.61
-            },
-            {
-              "date": "2026-11-05",
-              "value": 28.18
-            },
-            {
-              "date": "2026-11-06",
-              "value": 25.64
-            },
-            {
-              "date": "2026-11-09",
-              "value": 19.92
-            },
-            {
-              "date": "2026-11-10",
-              "value": 19.46
-            },
-            {
-              "date": "2026-11-11",
-              "value": 17.49
-            },
-            {
-              "date": "2026-11-12",
-              "value": 18.7
-            },
-            {
-              "date": "2026-11-13",
-              "value": 19.3
-            },
-            {
-              "date": "2026-11-16",
-              "value": 22.91
-            },
-            {
-              "date": "2026-11-17",
-              "value": 25.46
-            },
-            {
-              "date": "2026-11-18",
-              "value": 24.56
-            },
-            {
-              "date": "2026-11-19",
-              "value": 28.44
-            },
-            {
-              "date": "2026-11-20",
-              "value": 35.89
-            },
-            {
-              "date": "2026-11-23",
-              "value": 26.62
-            },
-            {
-              "date": "2026-11-24",
-              "value": 26.36
-            },
-            {
-              "date": "2026-11-25",
-              "value": 28.29
-            },
-            {
-              "date": "2026-11-26",
-              "value": 26.8
-            },
-            {
-              "date": "2026-11-27",
-              "value": 23.76
-            },
-            {
-              "date": "2026-11-30",
-              "value": 21.85
-            },
-            {
-              "date": "2026-12-01",
-              "value": 19.08
-            },
-            {
-              "date": "2026-12-02",
-              "value": 18.21
-            },
-            {
-              "date": "2026-12-03",
-              "value": 18.46
-            },
-            {
-              "date": "2026-12-04",
-              "value": 21.67
-            },
-            {
-              "date": "2026-12-07",
-              "value": 23.26
-            },
-            {
-              "date": "2026-12-08",
-              "value": 21.83
-            },
-            {
-              "date": "2026-12-09",
-              "value": 20.73
-            },
-            {
-              "date": "2026-12-10",
-              "value": 26.23
-            },
-            {
-              "date": "2026-12-11",
-              "value": 23.25
-            },
-            {
               "date": "2026-12-14",
-              "value": 24.61
+              "value": 125.5745
             },
             {
               "date": "2026-12-15",
-              "value": 25.4
+              "value": 125.573
             },
             {
               "date": "2026-12-16",
-              "value": 23.77
+              "value": 126.1337
             },
             {
               "date": "2026-12-17",
-              "value": 20.38
+              "value": 125.7824
             },
             {
               "date": "2026-12-18",
-              "value": 17.39
-            },
-            {
-              "date": "2026-12-21",
-              "value": 17
-            },
-            {
-              "date": "2026-12-22",
-              "value": 17.35
-            },
-            {
-              "date": "2026-12-23",
-              "value": 15.68
+              "value": 125.8799
             }
-          ]
+          ],
+          "periodChange": 0.24320224249350098,
+          "periodStart": "2026-12-14",
+          "limitation": "Fed 廣義美元指數，並非 ICE DXY；本期變動僅比較本次公布期間。"
         },
         "sp500": {
           "unit": "點",
@@ -60265,13 +60265,13 @@
           "quoteKind": "日行情，最近一筆可能尚未收盤",
           "exchangeTimezone": "America/New_York",
           "date": "2026-12-24",
-          "value": 9743.2529296875,
+          "value": 9743.25,
           "comparisonDate": "2026-12-23",
           "comparisonValue": 9831.26953125,
-          "changeFromPrevious": -88.0166015625,
-          "change5": -4.290530892522715,
-          "change20": 11.035988486729176,
-          "difference5": -436.77734375,
+          "changeFromPrevious": -88.01953125,
+          "change5": -4.290559671292726,
+          "change20": 11.035955099445683,
+          "difference5": -436.7802734375,
           "sampleCount": 64,
           "series": [
             {
@@ -60528,7 +60528,7 @@
             },
             {
               "date": "2026-12-24",
-              "value": 9743.2529296875
+              "value": 9743.25
             }
           ]
         },
@@ -60810,7 +60810,7 @@
             "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
             "publishedAt": "2026-12-09T19:00:00.000Z",
             "contentStatus": "fetched",
-            "contentFetchedAt": "2026-12-25T01:19:08.669Z",
+            "contentFetchedAt": "2026-12-25T10:04:50.949Z",
             "contentLength": 2125,
             "contentAnalysis": {
               "version": "EVENT_CONTENT_GUIDE_V1",
@@ -60828,7 +60828,7 @@
             "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
             "publishedAt": "2026-12-09T19:00:00.000Z",
             "contentStatus": "fetched",
-            "contentFetchedAt": "2026-12-25T01:19:08.669Z",
+            "contentFetchedAt": "2026-12-25T10:04:50.949Z",
             "contentLength": 1601,
             "contentAnalysis": {
               "version": "EVENT_CONTENT_GUIDE_V1",
@@ -60846,7 +60846,7 @@
             "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
             "publishedAt": "2026-11-24T19:00:00.000Z",
             "contentStatus": "fetched",
-            "contentFetchedAt": "2026-12-25T01:19:08.669Z",
+            "contentFetchedAt": "2026-12-25T10:04:50.949Z",
             "contentLength": 1780,
             "contentAnalysis": {
               "version": "EVENT_CONTENT_GUIDE_V1",
@@ -60963,7 +60963,7 @@
             "url": "https://www.eia.gov/todayinenergy/detail.php?id=68645",
             "publishedAt": "2026-12-21T14:00:00.000Z",
             "contentStatus": "fetched",
-            "contentFetchedAt": "2026-12-25T01:19:08.669Z",
+            "contentFetchedAt": "2026-12-25T10:04:50.949Z",
             "contentLength": 7640,
             "contentAnalysis": {
               "version": "EVENT_CONTENT_GUIDE_V1",
@@ -60981,7 +60981,7 @@
             "url": "https://www.eia.gov/todayinenergy/detail.php?id=68644",
             "publishedAt": "2026-12-18T14:00:00.000Z",
             "contentStatus": "fetched",
-            "contentFetchedAt": "2026-12-25T01:19:08.669Z",
+            "contentFetchedAt": "2026-12-25T10:04:50.949Z",
             "contentLength": 7443,
             "contentAnalysis": {
               "version": "EVENT_CONTENT_GUIDE_V1",
@@ -60999,7 +60999,7 @@
             "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
             "publishedAt": "2026-12-17T14:00:00.000Z",
             "contentStatus": "fetched",
-            "contentFetchedAt": "2026-12-25T01:19:08.669Z",
+            "contentFetchedAt": "2026-12-25T10:04:50.949Z",
             "contentLength": 8210,
             "contentAnalysis": {
               "version": "EVENT_CONTENT_GUIDE_V1",
