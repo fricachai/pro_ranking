@@ -2084,10 +2084,10 @@ function buildHtml(report, snapshot = earlySignals.scan(report,new Map())) {
   const degradedNewsNotice = report.meta.yahooNewsStatus === 'complete' ? '' : `
 <div class="warning warning-news"><b>新聞來源狀態：</b>Yahoo Finance RSS 本次${newsStatusLabel}（成功率 ${fmt(report.meta.yahooNewsCoverageRate, 1)}%）。官方重大訊息與結構化事件已重新檢查，報告照常更新；Yahoo 新聞僅屬待確認資訊，不直接計分。</div>`;
   const quotePhaseNotice = report.meta.quotePhase === 'close'
-    ? `<div class="quote-phase-banner is-close" id="quotePhaseBanner"><b>收盤資料已確認</b><span>本次價格與技術訊號使用 ${escapeHtml(report.meta.liveFreeze)} 的收盤狀態；持倉門檻仍須依下一交易日收盤確認，不以單一價位機械式下單。</span></div>`
+    ? `<div class="quote-phase-banner is-close" id="quotePhaseBanner"><b>收盤資料已確認</b><span>股價和技術指標以 ${escapeHtml(report.meta.liveFreeze)} 收盤為準。持股是否達到調整條件，要等下一個交易日收盤再確認。</span></div>`
     : report.meta.quotePhase === 'no_live_quote'
       ? `<div class="quote-phase-banner is-intraday" id="quotePhaseBanner"><b>本次無可驗證即時報價</b><span>抓取時點未取得即時行情，價格與技術訊號以官方收盤資料（${escapeHtml(report.meta.priceDate || '資料日期未提供')}）為準；盤中變動無法確認，請等待今日收盤後再確認持倉動作。</span></div>`
-      : `<div class="quote-phase-banner is-intraday" id="quotePhaseBanner"><b>盤中訊號，尚未定案</b><span>本次價格凍結於 ${escapeHtml(report.meta.liveFreeze)}；盤中跌破或站回只先列觀察，請等待今日收盤後再確認持倉動作。</span></div>`;
+      : `<div class="quote-phase-banner is-intraday" id="quotePhaseBanner"><b>盤中訊號，尚未定案</b><span>報價時間為 ${escapeHtml(report.meta.liveFreeze)}。盤中跌破或站回都先觀察，等收盤再確認。</span></div>`;
   const staleEtfs = Array.isArray(report.meta.staleEtfs) ? report.meta.staleEtfs : [];
   const staleEtfDateSummary = [...new Set(staleEtfs.map(etf => yyyymmddToIso(etf.date) || etf.date || '日期未提供'))].join('、');
   const staleEtfList = staleEtfs.map(etf => `${etf.code} ${etf.name}（${yyyymmddToIso(etf.date) || etf.date || '日期未提供'}）`).join('、');
@@ -2149,6 +2149,16 @@ function buildHtml(report, snapshot = earlySignals.scan(report,new Map())) {
 .framework-table td:nth-child(3){min-width:330px}
 .framework-table ul{margin:0;padding-left:18px}
 .framework-table li{margin:2px 0}
+@media(max-width:1200px){
+ .framework-wrap .framework-table,.framework-table tbody,.framework-table tr{display:block;min-width:0;width:100%}
+ .framework-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .framework-wrap .framework-table td{display:block;min-width:0;white-space:normal;padding:8px 12px;text-align:left}
+ .framework-table td:first-child{background:#e7eee9;font-size:17px}
+ .framework-table td:not(:first-child)::before{display:block;color:#215747;font-size:13px;font-weight:700}
+ .framework-table td:nth-child(2)::before{content:"看哪些項目"}
+ .framework-table td:nth-child(3)::before{content:"能回答什麼"}
+ .framework-table td:nth-child(4)::before{content:"使用限制"}
+}
 .framework-note{color:var(--muted);font-size:12px;margin:10px 0 0;line-height:1.6}
 .full-table{min-width:2300px}
 .top30-table-wrap{max-height:60vh;overscroll-behavior:contain;scrollbar-color:#71857a #edf2ef;scrollbar-width:auto}
@@ -2328,15 +2338,15 @@ ${patternFile('early-signals.css')}
   <div class="page-jump-panel" id="pageJumpPanel" hidden>
     <p class="page-jump-head"><b>跳到本頁重要區塊</b><small>依頁面順序排列；目前閱讀位置會自動標示。</small></p>
     <ol class="page-jump-list">
-      <li><a href="#internationalContext" data-jump-target="internationalContext"><span class="page-jump-step">01</span><span><strong>國際市場脈動</strong><small>台股方向與環境結論</small></span></a></li>
-      <li><a href="#etfIncomePlanner" data-jump-target="etfIncomePlanner"><span class="page-jump-step">02</span><span><strong>ETF 月月配規劃</strong><small>資金、配置與每月股息</small></span></a></li>
-      <li><a href="#newsPricingRadar" data-jump-target="newsPricingRadar"><span class="page-jump-step">03</span><span><strong>消息起漲觀察雷達</strong><small>消息是否已被市場定價</small></span></a></li>
-      <li><a href="#quickGuide" data-jump-target="quickGuide"><span class="page-jump-step">04</span><span><strong>個股快速操作</strong><small>現在買、維持或減碼</small></span></a></li>
-      <li><a href="#sourceAudit" data-jump-target="sourceAudit"><span class="page-jump-step">05</span><span><strong>資料完整性與限制</strong><small>來源日期與缺漏說明</small></span></a></li>
-      <li><a href="#positionSection" data-jump-target="positionSection"><span class="page-jump-step">06</span><span><strong>持股決策總覽</strong><small>已持有部位的今天動作</small></span></a></li>
-      <li><a href="#top30Section" data-jump-target="top30Section"><span class="page-jump-step">07</span><span><strong>買點掃描與前30名</strong><small>快速掃描研究優先順序</small></span></a></li>
-      <li><a href="#fullRankingSection" data-jump-target="fullRankingSection"><span class="page-jump-step">08</span><span><strong>完整股票排名</strong><small>搜尋、篩選與排序</small></span></a></li>
-      <li><a href="#horizonFramework" data-jump-target="horizonFramework"><span class="page-jump-step">09</span><span><strong>三時間尺度評分架構</strong><small>短／中／長期怎麼算</small></span></a></li>
+      <li><a href="#internationalContext" data-jump-target="internationalContext"><span class="page-jump-step">01</span><span><strong>國際市場脈動</strong><small>先看大盤，再查個股</small></span></a></li>
+      <li><a href="#etfIncomePlanner" data-jump-target="etfIncomePlanner"><span class="page-jump-step">02</span><span><strong>ETF 月月配規劃</strong><small>試算每月可領多少</small></span></a></li>
+      <li><a href="#newsPricingRadar" data-jump-target="newsPricingRadar"><span class="page-jump-step">03</span><span><strong>消息起漲觀察雷達</strong><small>有消息，股價有跟上嗎？</small></span></a></li>
+      <li><a href="#quickGuide" data-jump-target="quickGuide"><span class="page-jump-step">04</span><span><strong>個股快速操作</strong><small>查一檔，看下一步</small></span></a></li>
+      <li><a href="#sourceAudit" data-jump-target="sourceAudit"><span class="page-jump-step">05</span><span><strong>資料更新與缺漏</strong><small>哪些資料還沒更新？</small></span></a></li>
+      <li><a href="#positionSection" data-jump-target="positionSection"><span class="page-jump-step">06</span><span><strong>持股決策總覽</strong><small>續抱、加碼或減碼？</small></span></a></li>
+      <li><a href="#top30Section" data-jump-target="top30Section"><span class="page-jump-step">07</span><span><strong>買點掃描與前30名</strong><small>先看誰符合條件</small></span></a></li>
+      <li><a href="#fullRankingSection" data-jump-target="fullRankingSection"><span class="page-jump-step">08</span><span><strong>完整股票排名</strong><small>找股票、比名次</small></span></a></li>
+      <li><a href="#horizonFramework" data-jump-target="horizonFramework"><span class="page-jump-step">09</span><span><strong>分數怎麼看</strong><small>短、中、長期差在哪？</small></span></a></li>
     </ol>
     <div class="page-jump-foot"><button class="page-jump-top" id="pageJumpTop" type="button">回到本頁最上面</button></div>
   </div>
@@ -2350,14 +2360,15 @@ ${etfIncomePlanner.renderEtfIncomePlanner(report.etfIncome,snapshot.funds)}
 ${newsPricingRadar.renderPricingRadar(report.pricingRadar)}
 <div class="quick-gate ${report.meta.activeEtfDataComplete ? '' : 'is-warning'}">主動ETF當日資料 ${report.meta.activeUpdated}/${report.meta.activeEtfs}｜${report.meta.activeEtfDataComplete ? '依個股條件判斷新部位' : '部分來源尚未完成核對：新部位只採個股完整門檻'}｜<a href="#sourceAudit">查看來源與補強狀態</a></div>
 ${internationalUi.quickGuideHtml}
-<details class="source-audit" id="sourceAudit"><summary>臺股資料完整性與各項限制</summary>
+<details class="source-audit" id="sourceAudit"><summary>臺股資料更新與缺漏</summary>
+<p class="section-lead">先比對股價和 ETF 持股的日期，再看缺了哪些資料。兩者若不同日，請分開判讀。</p>
 ${degradedNewsNotice}
 ${marketScopeNotice}
 ${quotePhaseNotice}
-<div class="warning warning-history"><b>外資持股歷史完整性：</b>本次由證交所取得 ${report.meta.foreignHoldingHistoryDays} 個有效交易日；至少 11 日才計算並發布 10 日持股變化。</div>
-<div class="warning warning-active"><b>主動ETF當日完整性：</b>${report.meta.activeUpdated}/${report.meta.activeEtfs} 檔（${fmt(report.meta.activeCoverageRate, 1)}%）。${report.meta.activeEtfDataComplete ? '完整，可使用主動ETF訊號判定新建部位。' : `部分來源尚未完成核對：${escapeHtml(report.meta.activeStaleEtfs.map(etf => `${etf.code} ${etf.name}`).join('、'))}；新部位只在個股完整門檻與承接區同時成立時執行。`}</div>
+<div class="warning warning-history"><b>外資持股紀錄：</b>證交所提供 ${report.meta.foreignHoldingHistoryDays} 個交易日的資料。至少要有 11 日，才能比較 10 日前後的差別。</div>
+<div class="warning warning-active"><b>主動式 ETF 更新進度：</b>${report.meta.activeUpdated}/${report.meta.activeEtfs} 檔（${fmt(report.meta.activeCoverageRate, 1)}%）。${report.meta.activeEtfDataComplete ? '完整，可用來判斷能否新買。' : `部分來源尚未完成核對：${escapeHtml(report.meta.activeStaleEtfs.map(etf => `${etf.code} ${etf.name}`).join('、'))}；新部位只在個股完整門檻與承接區同時成立時執行。`}</div>
 ${staleEtfNotice}
-<div class="warning warning-financial" id="financialCoverageBanner"><b>季報申報過渡期：</b>官方最新申報季為 ${escapeHtml(report.meta.financialCurrentPeriod || '未確認')}；本次 ${report.meta.financialCurrentCount} 檔使用本次官方端點資料、${report.meta.financialFallbackCount} 檔明確沿用先前已驗證官方快照（同季或前一季）、${report.meta.financialUnavailableCount} 檔改由個股其他可驗證條件判讀。個股評分明細會標示實際季別與來源狀態，不把歷史資料冒充本次新取得資料。</div>
+<div class="warning warning-financial" id="financialCoverageBanner"><b>季報申報過渡期：</b>官方最新申報季為 ${escapeHtml(report.meta.financialCurrentPeriod || '未確認')}；${report.meta.financialCurrentCount} 檔採用本次官方資料，${report.meta.financialFallbackCount} 檔沿用已核對的同季或前一季資料，${report.meta.financialUnavailableCount} 檔改看其他可查證的條件。個股評分明細會標示實際季別與來源狀態，不把歷史資料冒充本次新取得資料。</div>
 <div class="warning warning-boundary"><b>資料邊界：</b>研究母體是 ${report.meta.etfCount} 檔 ETF 所持有且可辨識的 ${report.meta.stockCount} 檔上市／上櫃普通股，已涵蓋本次 ETF 持股資料中的 ${report.meta.allEtfHeldStocks} 檔可辨識四碼普通股（上市 ${report.meta.twseHeldStockCount} 檔／上櫃 ${report.meta.tpexHeldStockCount} 檔）。ETF持股母體來自B級籌碼小宇快照（${escapeHtml(report.meta.etfSourceGeneratedAt || '未提供')}），證交所／櫃買中心官方清單只確認市場別，尚未逐檔與投信官方持股清單對帳。主動ETF是否可用於新建部位，僅以上方「主動ETF當日完整性」的明確 ${report.meta.activeUpdated}/${report.meta.activeEtfs} 門檻判定；其餘ETF的實際持股日期與落後曝險見上方日期覆蓋說明。上櫃股票的上市專屬官方欄位若無資料會保留缺漏，不以中性值補造。ETF 20日只作背景、10日看延續、5日看轉折。法人買賣超最新窗來源為 ${escapeHtml(report.meta.institutionalSource)}，官方未滿20日時才以B級歷史補齊；外資持股存量仍與買賣超流量分開。宏觀、信用交易與集保是獨立覆蓋，不重複灌入100分。評分是研究優先排序，不是保證報酬或個人化投資建議。</div>
 
 </details>
@@ -2369,7 +2380,7 @@ ${staleEtfNotice}
 </details>
 <section class="section position-board" id="positionSection" aria-labelledby="positionBoardTitle">
    <div class="position-board-head">
-     <div><p class="position-board-kicker">PORTFOLIO ACTION BOARD</p><h2 id="positionBoardTitle">持股決策總覽</h2><p>依序看：目前狀態、今天動作、下一次確認、改變條件。中期排名不是單獨買賣理由。可拖曳左側股票區塊調整順序。</p></div>
+     <div><p class="position-board-kicker">PORTFOLIO ACTION BOARD</p><h2 id="positionBoardTitle">持股決策總覽</h2><p>先看「今天動作」，再看什麼情況要調整。拖曳股票可調整順序。</p></div>
     <nav class="position-view-switch" aria-label="持股決策檢視"><span class="is-active" aria-current="page">我已持有</span><a href="#fullRankingSection">我尚未持有</a></nav>
   </div>
   <div class="position-board-body">
@@ -2379,28 +2390,28 @@ ${staleEtfNotice}
       <div class="position-summary-card is-hold"><b id="positionSummaryHoldCount">0</b><strong>正常／保護持有</strong><small id="positionSummaryHoldCodes">目前無標的</small></div>
       <div class="position-summary-card is-add"><b id="positionSummaryAddCount">0</b><strong>符合加碼條件</strong><small id="positionSummaryAddCodes">目前無標的</small></div>
     </div>
-    <div class="position-priority-note"><b>最高優先</b><span>若出現重大風險、基本面破壞或趨勢惡化，直接覆蓋加碼訊號；先處理減碼與出脫，再看其他標的。</span></div>
+    <div class="position-priority-note"><b>最高優先</b><span>有重大風險、公司營運或走勢變差時，先看減碼或賣出的條件，暫不加碼。</span></div>
     <div class="position-list-head" aria-hidden="true"><span>股票與現況</span><span>目前狀態／今天動作</span><span>下一步與條件</span><span>主要原因</span></div>
     <div class="position-card-list" id="positionRows"></div>
     <div class="position-board-footer">
       <div class="position-actions"><button class="position-action-button" id="exportPositions" type="button" title="下載布局追蹤JSON備份">&#8595; 下載追蹤備份</button><button class="position-action-button" id="importPositions" type="button" title="從JSON備份匯入布局追蹤">&#8593; 匯入追蹤備份</button><input id="importPositionsFile" type="file" accept="application/json,.json" hidden><span class="position-backup-status" id="positionBackupStatus" role="status" aria-live="polite"></span></div>
-      <p class="position-board-disclaimer"><b>閱讀順序：</b>先看「目前狀態」與「今天動作」，再看「下一次確認」與「改變條件」。價位以交易跳動單位呈現觀察區，不是保證成交或自動停損指令。</p>
+      <p class="position-board-disclaimer"><b>何時再看？</b> 看「下一次確認」和「改變條件」。卡片上的價位是觀察範圍，不會自動下單或停損。</p>
     </div>
   </div>
 </section>
 
 <section class="section"><h2>篩選覆蓋</h2><div class="summary-grid"><div><b>${report.meta.stockCount}／${report.meta.allEtfHeldStocks}</b><span>本次納入普通股／ETF持股可辨識母體</span></div><div><b>${report.meta.foreignHoldingCovered}</b><span>具官方外資持股趨勢</span></div><div><b>${report.meta.bucketA}</b><span>A級：通過初步布局門檻</span></div><div><b>${report.meta.rejected}</b><span>D級：硬性條件排除</span></div></div></section>
 
-  <section class="section" id="top30Section"><h2>買點掃描與前30名</h2><div id="earlyBoard" data-contract="ENTRY_OPPORTUNITIES_V2"></div><h3>前30名與主要風險</h3><p class="section-lead">排名只使用「中期研究分數」；短期分數回答時機，長期分數是方法覆蓋85%的初篩，資料健康度則獨立顯示。點擊分數可查看明細；點選 #、短期、中期或長期表頭可切換由小到大／由大到小排序。</p><div class="table-scroll-tools"><button class="scroll-button" id="top30ScrollLeft" type="button" title="向左捲動" aria-label="前30名表格向左捲動">&#8592;</button><div class="top-scroll" id="top30TopScroll" aria-label="前30名表格水平捲軸"><div class="top-scroll-sizer" id="top30TopScrollSizer"></div></div><button class="scroll-button" id="top30ScrollRight" type="button" title="向右捲動" aria-label="前30名表格向右捲動">&#8594;</button></div><div class="table-wrap top30-table-wrap" id="top30TableWrap"><table class="top30-table" id="top30Table"><thead><tr><th>${sortButton('#','rank')}</th><th>股票</th><th>型態 · ${escapeHtml(snapshot.date.slice(5))} 收盤</th><th>追蹤</th><th>建立新部位</th><th>已經持有</th><th>${sortButton('短期時機','short')}</th><th>${sortButton('中期研究／排名','medium')}</th><th>${sortButton('長期初篩','long')}</th><th>資料健康</th><th>營收YoY</th><th>PE</th><th>ETF 5日</th><th>主動ETF 5日</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信買賣超5日</th><th>RSI</th><th>K／D</th><th>最先注意風險</th></tr></thead><tbody>${topRows}</tbody></table></div></section>
+  <section class="section" id="top30Section"><h2>買點掃描與前30名</h2><p class="section-lead">先看「符合買點」，再看「接近買點」還缺什麼。點縮圖可放大。</p><div id="earlyBoard" data-contract="ENTRY_OPPORTUNITIES_V2"></div><h3>前30名與主要風險</h3><p class="section-lead">依中期分數排名。點分數看原因，點欄名切換排序。排名高也要確認買點。</p><div class="table-scroll-tools"><button class="scroll-button" id="top30ScrollLeft" type="button" title="向左捲動" aria-label="前30名表格向左捲動">&#8592;</button><div class="top-scroll" id="top30TopScroll" aria-label="前30名表格水平捲軸"><div class="top-scroll-sizer" id="top30TopScrollSizer"></div></div><button class="scroll-button" id="top30ScrollRight" type="button" title="向右捲動" aria-label="前30名表格向右捲動">&#8594;</button></div><div class="table-wrap top30-table-wrap" id="top30TableWrap"><table class="top30-table" id="top30Table"><thead><tr><th>${sortButton('#','rank')}</th><th>股票</th><th>型態 · ${escapeHtml(snapshot.date.slice(5))} 收盤</th><th>追蹤</th><th>建立新部位</th><th>已經持有</th><th>${sortButton('短期時機','short')}</th><th>${sortButton('中期研究／排名','medium')}</th><th>${sortButton('長期初篩','long')}</th><th>資料健康</th><th>營收YoY</th><th>PE</th><th>ETF 5日</th><th>主動ETF 5日</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信買賣超5日</th><th>RSI</th><th>K／D</th><th>最先注意風險</th></tr></thead><tbody>${topRows}</tbody></table></div></section>
 
- <section class="section" id="fullRankingSection"><h2>完整 ${report.meta.stockCount} 檔上市股票排名</h2><div class="filters"><input id="search" type="search" placeholder="搜尋代號或名稱"><select id="earlyFilter" aria-label="篩選日 K 型態"><option value="">全部型態</option><option value="list">07 買點與候選</option><option value="ready">只看符合買點</option><option value="pattern">純型態轉強</option><option value="up">支撐上行／反彈</option><option value="above">突破／壓力上方</option><option value="pull">回落／測支撐</option><option value="weak">跌破／支撐下方</option><option value="risk">漲幅已大／回穿</option></select><select id="bucket"><option value="">全部新部位動作</option><option value="A">可開始承接</option><option value="B">等待確認</option><option value="C">暫不承接</option><option value="D">不建立部位</option></select><select id="sector"><option value="">全部產業</option>${[...new Set(report.ranking.map(row => row.sector))].sort().map(value => `<option>${escapeHtml(value)}</option>`).join('')}</select><label class="position-toggle"><input id="positionOnly" type="checkbox"> <span>只看我的布局追蹤</span></label></div><div class="table-scroll-tools"><button class="scroll-button" id="scrollLeft" type="button" title="向左捲動" aria-label="向左捲動">&#8592;</button><div class="top-scroll" id="fullTopScroll" aria-label="表格水平捲軸"><div class="top-scroll-sizer" id="fullTopScrollSizer"></div></div><button class="scroll-button" id="scrollRight" type="button" title="向右捲動" aria-label="向右捲動">&#8594;</button></div><div class="table-wrap full-table-wrap" id="fullTableWrap"><table class="full-table" id="fullTable"><thead><tr><th>${sortButton('#','rank')}</th><th>股票</th><th>型態 · ${escapeHtml(snapshot.date.slice(5))} 收盤</th><th>追蹤</th><th>產業</th><th>建立新部位</th><th>已經持有</th><th>${sortButton('短期時機','short')}</th><th>${sortButton('中期研究／排名','medium')}</th><th>${sortButton('長期初篩','long')}</th><th>資料健康</th><th>即時/收盤</th><th>營收YoY</th><th>累計YoY</th><th>PE</th><th>ETF 5日</th><th>ETF 10日</th><th>主動5日</th><th>外資持股比</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信5日</th><th>投信10日</th><th>RSI</th><th>K／D</th><th>距20EMA</th><th>主要風險</th></tr></thead><tbody id="fullRows"></tbody></table></div><p class="small">中期研究分數決定排名；短期與長期分數提供不同時間尺度，不可互相替代。點選 # 或三個時間尺度表頭可排序顯示，但不改變研究排名、分數或投資動作。外資持股比率高低本身不是買賣訊號，重點是持股存量、法人買賣流量與ETF方向是否一致。</p></section>
+ <section class="section" id="fullRankingSection"><h2>股票排名（${report.meta.stockCount} 檔）</h2><p class="section-lead">輸入代號或名稱，也可選「只看符合買點」。左右滑看更多欄，點縮圖看日 K，點分數看原因。</p><div class="filters"><input aria-label="搜尋股票代號或名稱" id="search" type="search" placeholder="搜尋代號或名稱"><select id="earlyFilter" aria-label="篩選日 K 型態"><option value="">全部型態</option><option value="list">07 買點與候選</option><option value="ready">只看符合買點</option><option value="pattern">純型態轉強</option><option value="up">支撐上行／反彈</option><option value="above">突破／壓力上方</option><option value="pull">回落／測支撐</option><option value="weak">跌破／支撐下方</option><option value="risk">漲幅已大／回穿</option></select><select id="bucket"><option value="">全部新部位動作</option><option value="A">可開始承接</option><option value="B">等待確認</option><option value="C">暫不承接</option><option value="D">不建立部位</option></select><select id="sector"><option value="">全部產業</option>${[...new Set(report.ranking.map(row => row.sector))].sort().map(value => `<option>${escapeHtml(value)}</option>`).join('')}</select><label class="position-toggle"><input id="positionOnly" type="checkbox"> <span>只看我的布局追蹤</span></label></div><div class="table-scroll-tools"><button class="scroll-button" id="scrollLeft" type="button" title="向左捲動" aria-label="向左捲動">&#8592;</button><div class="top-scroll" id="fullTopScroll" aria-label="表格水平捲軸"><div class="top-scroll-sizer" id="fullTopScrollSizer"></div></div><button class="scroll-button" id="scrollRight" type="button" title="向右捲動" aria-label="向右捲動">&#8594;</button></div><div class="table-wrap full-table-wrap" id="fullTableWrap"><table class="full-table" id="fullTable"><thead><tr><th>${sortButton('#','rank')}</th><th>股票</th><th>型態 · ${escapeHtml(snapshot.date.slice(5))} 收盤</th><th>追蹤</th><th>產業</th><th>建立新部位</th><th>已經持有</th><th>${sortButton('短期時機','short')}</th><th>${sortButton('中期研究／排名','medium')}</th><th>${sortButton('長期初篩','long')}</th><th>資料健康</th><th>即時/收盤</th><th>營收YoY</th><th>累計YoY</th><th>PE</th><th>ETF 5日</th><th>ETF 10日</th><th>主動5日</th><th>外資持股比</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信5日</th><th>投信10日</th><th>RSI</th><th>K／D</th><th>距20EMA</th><th>主要風險</th></tr></thead><tbody id="fullRows"></tbody></table></div><p class="small">點「#」、短期、中期或長期可換順序，原名次依中期分數計算。看外資時，還要對照近期買賣與 ETF 持股變化。</p></section>
 
-<section class="section" id="horizonFramework"><h2>三時間尺度評分架構</h2><p class="section-lead">三個分數回答不同問題，不能互相替代；畫面以整數顯示，底層保留一位小數供稽核。只有中期研究分數用於排名，資料健康度不加分、不扣分，只作獨立品質門檻。</p><div class="framework-wrap"><table class="framework-table"><thead><tr><th>用途</th><th>實際權重</th><th>回答的問題</th><th>限制與使用方式</th></tr></thead><tbody>
+<section class="section" id="horizonFramework"><h2>短、中、長期分數怎麼看？</h2><p class="section-lead">短期看現在的時機，中期決定研究排名，長期初步看公司品質與價格。資料完整度另外檢查，不計分。</p><div class="framework-wrap"><table class="framework-table"><thead><tr><th>用途</th><th>實際權重</th><th>回答的問題</th><th>限制與使用方式</th></tr></thead><tbody>
 <tr><td><b>短期時機（100分）</b></td><td><ul><li>技術與時機 30%</li><li>ETF／法人短期流向 25%</li><li>事件催化 15%</li><li>風險與流動性 15%</li><li>基本面護欄 15%</li></ul></td><td>現在是不是相對合理的觀察、等待或分批時機？</td><td>不預測單日漲跌；盤中訊號一律等收盤確認。事件項不再重複放入營收成長。</td></tr>
 <tr><td><b>中期研究（100分，排名主軸）</b></td><td><ul><li>盈餘與營收趨勢 25%</li><li>企業營運品質 20%</li><li>技術趨勢 20%</li><li>估值 15%</li><li>ETF／法人籌碼 10%</li><li>事件、風險與流動性 10%</li></ul></td><td>未來數週至數月，哪一些股票最值得優先深入研究？</td><td>本益比只在估值計分；營收只在趨勢構面計分；仍須先通過資料、流動性、趨勢與法人等硬門檻。</td></tr>
-<tr><td><b>長期初篩（正規化100分）</b></td><td><ul><li>企業營運品質 25%</li><li>財務韌性 20%</li><li>成長耐久性 15%</li><li>估值 25%</li><li>資本配置品質 15%：尚未計分</li></ul></td><td>哪些公司具備較值得長期研究的品質與價格條件？</td><td>目前方法覆蓋85%，再正規化為100分以便比較；因尚缺完整自由現金流、ROIC與資本配置紀律，只能稱「初篩」，不可單獨形成長期買賣動作。</td></tr>
+<tr><td><b>長期初篩（換算成 100 分）</b></td><td><ul><li>企業營運品質 25%</li><li>財務韌性 20%</li><li>成長耐久性 15%</li><li>估值 25%</li><li>資本配置品質 15%：尚未計分</li></ul></td><td>哪些公司具備較值得長期研究的品質與價格條件？</td><td>目前已計分的項目占 85%，再按比例換算成 100 分。自由現金流、投入資本報酬率（ROIC）與資金運用資料還不完整，只能初篩，不能單靠它決定買賣。</td></tr>
 <tr><td><b>資料健康度（獨立）</b></td><td>ETF歷史、月營收、季報、估值、技術、法人、外資持股及資料落後程度</td><td>這筆研究是否有足夠資料可採用？</td><td>不進入任何投資分數，也不乘上分數係數；低於65%不得進入A級新部位候選。</td></tr>
-</tbody></table></div><p class="framework-note">反重複計分：本益比不再與盈餘殖利率重複；營收不再同時灌入基本面與催化；資料健康度不再出現在風險分數、總分乘數與硬門檻三個位置。高分若觸發硬性風險，仍會降級或排除。</p></section>
+</tbody></table></div><p class="framework-note">本益比和盈餘殖利率只算一次，營收也只算一次。即使分數高，遇到重大風險仍會降級或排除。</p></section>
 
 <section class="section method"><article><h3>多時間窗判讀原則</h3><p>ETF採20／10／5／3／1日多時間窗，主動與被動ETF分開。外資檢查官方持股存量與買賣超流量；投信則檢查1／5／10／20日買賣超、連續買賣天數與估算金額。法人買賣超直接取自證交所 T86，不再把次級整理來源當主要證據。技術面使用5、20、60日EMA、RSI、MACD、標準KD、乖離與趨勢斜率。</p></article><article><h3>新增風險覆蓋與時機檢查</h3><ul><li>融資快速增加且短線漲幅過大，列為擁擠風險。</li><li>借券賣出量與借券賣出餘額升高，列為壓力警示；借券本身不等於已賣出。</li><li>集保持股分級13–15占比只描述大額級距集中，不直接推論特定主力。</li><li>官方重大訊息若出現停止交易、財報延遲、訴訟、重大損失等高風險關鍵字，須先查原文。</li><li>宏觀與產業相對強弱屬覆蓋層，不直接改個股分數。</li></ul></article></section>
 
@@ -2513,7 +2524,7 @@ function renderPositionSummary(items){
  function renderPositions(){
    ensurePositionOrder();
    const tracked=Object.values(positions).map(p=>({p,r:rows.find(row=>row.code===String(p.code))})).sort((a,b)=>Number(a.p.positionOrder)-Number(b.p.positionOrder));
-  if(!tracked.length){renderPositionSummary([]);positionRows.innerHTML='<div class="position-empty"><b>尚未標記任何布局部位。</b><br>請在前三名、前30名或完整排名中勾選「追蹤」；系統會保存成本價與起始排名，之後套用最新判斷。</div>';return}
+  if(!tracked.length){renderPositionSummary([]);positionRows.innerHTML='<div class="position-empty"><b>還沒有追蹤的股票。</b><br>到 <a href="#fullRankingSection">08 完整排名</a> 搜尋股票，勾選「追蹤」就能在這裡看持股動作。</div>';return}
   const items=tracked.map(item=>({...item,view:item.r?positionDecisionMeta(item.p,item.r):null}));
   renderPositionSummary(items);
   positionRows.innerHTML=items.map(({p,r,view})=>{
@@ -2664,7 +2675,7 @@ function startApp(){
   early=earlyView(JSON.parse(document.getElementById('early-snapshot').textContent),rows,reportMeta,guide,e);
   early.drawBoard();
   document.getElementById('earlyFilter').onchange=draw;
-  document.querySelectorAll('[data-es-preview]').forEach(slot=>{slot.innerHTML=early.rankingPreview(slot.dataset.esPreview,slot.classList.contains('es-fund-preview'))});
+  document.querySelectorAll('[data-es-preview]').forEach(slot=>{slot.innerHTML=early.rankingPreview(slot.dataset.esPreview,slot.matches('.es-fund-preview, .nbr-chart'))});
   document.querySelectorAll('[data-es-top]').forEach(cell=>{cell.innerHTML=early.chip(cell.dataset.esTop)});
   installPageJumpNav();if(!scrollersInitialized){syncTop30ScrollWidth=setupTableScroller(top30TableWrap,top30TopScroll,top30TopScrollSizer,top30Table,document.getElementById('top30ScrollLeft'),document.getElementById('top30ScrollRight'));syncFullScrollWidth=setupTableScroller(tableWrap,topScroll,topScrollSizer,fullTable,document.getElementById('scrollLeft'),document.getElementById('scrollRight'));scrollersInitialized=true}renderPositions();draw();syncPositionChecks();const initialScore=location.hash.startsWith('#score-')?decodeURIComponent(location.hash.slice(7)):'';if(initialScore)openScore(initialScore,false)}function bootstrap(){if(appStarted)return;appStarted=true;document.querySelectorAll('[data-pg-entry]').forEach(el=>{
     const row=rows.find(item=>item.code===el.dataset.pgEntry);
@@ -2676,7 +2687,6 @@ ${internationalUi.installQuickGuide.toString()}
   return html
     .replaceAll('ETF持有上市股多因子研究報告', 'ETF持有普通股多因子研究報告')
     .replaceAll('研究母體為 ETF 持有且可辨識的上市普通股', '研究母體為所有 ETF 持有且可辨識的上市／上櫃普通股')
-    .replaceAll('檔上市股票排名', '檔 ETF持有普通股排名')
     .replaceAll('ETF持有上市普通股／全體上市普通股', '本次納入普通股／ETF持股可辨識母體')
     .replaceAll('目前不在本次ETF持股上市股票母體', '目前不在本次 ETF 持股普通股母體')
     .replace(/(<a class="stock-link"[^>]*>.*?<\/a><button [^>]*data-pattern="[^"]+"[^>]*>日 K<\/button>)<\/td><td>(?:上櫃|上市)<\/td><td><input class="table-position-check"/g, '$1</td><td><input class="table-position-check"')

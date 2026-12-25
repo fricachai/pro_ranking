@@ -655,14 +655,20 @@ function signedPct(value) {
 }
 
 function scoreBand(score) {
-  if (score >= 80) return { label: '起漲訊號強', cls: 'is-strong' };
-  if (score >= 70) return { label: '起漲觀察', cls: 'is-good' };
-  if (score >= 60) return { label: '初步訊號', cls: 'is-mid' };
-  return { label: '訊號不足', cls: 'is-low' };
+  if (score >= 80) return { label: '高分觀察', cls: 'is-strong' };
+  if (score >= 70) return { label: '持續觀察', cls: 'is-good' };
+  if (score >= 60) return { label: '初步觀察', cls: 'is-mid' };
+  return { label: '分數偏低', cls: 'is-low' };
 }
 
 function classChip(cls) {
-  return `<span class="nbr-class nbr-class-${esc(cls.code)}">${esc(cls.label)}</span>`;
+  const labels = {
+    A: 'A 級｜消息和股價同步轉強',
+    B: 'B 級｜有消息，等股價突破',
+    OBSERVE: '只看量價｜近期缺少已確認消息'
+  };
+  const label = labels[cls.code] || cls.label.replace('消息有利、股價尚未確認', '股價反應待確認').replace('股價過度乖離', '股價離均線太遠').replace('利多不漲', '消息後未上漲');
+  return `<span class="nbr-class nbr-class-${esc(cls.code)}">${esc(label)}</span>`;
 }
 
 function stockLink(code, name, market) {
@@ -676,17 +682,48 @@ function renderFlow(flow) {
   return `<div class="nbr-flow">${steps.join('<span class="nbr-flow-arrow">→</span>')}</div>`;
 }
 
+function watchSummary(item) {
+  const high = item.breakout?.priorHigh20;
+  const ratio = item.volume?.ratio5;
+  const price = Number.isFinite(item.price) ? fmtNum(item.price, 2) + ' 元' : '資料不足';
+  const levelText = item.breakout?.available && Number.isFinite(high)
+    ? '前 20 日高點 ' + fmtNum(high, 2) + ' 元' : '前高資料不足';
+  const volumeRatio = item.volume?.available && Number.isFinite(ratio)
+    ? '前 5 日平均的 ' + fmtNum(ratio, 2) + ' 倍' : '資料不足';
+  const event = item.news?.hasRecentEvent && item.news.eventTitle
+    ? [item.news.eventDate, item.news.eventTitle].filter(Boolean).join(' ')
+    : '近期沒有可確認的消息';
+  return `<div class="nbr-watch-body">
+    <div class="nbr-read">
+      <strong>參考價 ${price}</strong>
+      <span>${esc(levelText)}</span>
+      <span>成交量<br><b>${esc(volumeRatio)}</b></span>
+      <span>${item.capital?.signalCount ? esc(item.capital.status) : '法人資料不足'}</span>
+    </div>
+    <div class="nbr-chart" data-es-preview="${esc(item.code)}"></div>
+  </div>
+  <div class="nbr-event"><b>消息</b> ${esc(event)}</div>`;
+}
+
 function renderWatchlist(watchlist) {
   if (!watchlist || !watchlist.length) {
-    return '<div class="nbr-empty">目前沒有同時滿足「消息 ＋ 基本面 ＋ 量價 ＋ 法人 ＋ 突破 ＋ 相對強弱 ＋ 未過度乖離」的追蹤標的。</div>';
+    return '<div class="nbr-empty">這次沒有符合追蹤條件的股票。</div>';
   }
   const cards = watchlist.map(item => {
-    const band = scoreBand(item.observationScore);
-    const evidence = (item.coreEvidence || []).map(line => `<li>${esc(line)}</li>`).join('');
+    const { cls: scoreClass } = scoreBand(item.observationScore);
+    const evidence = (item.coreEvidence || []).map(line => {
+      const reason = line.replaceAll('YoY', '年增率').replace('EPS', '每股盈餘')
+        .replace('乖離：尚未過度乖離', '股價未明顯高於均線');
+      return `<li>${esc(reason)}</li>`;
+    }).join('');
     return `<div class="nbr-watch-card">
-<div class="nbr-watch-top"><div>${stockLink(item.code, item.name, item.market)}<div class="nbr-watch-stage">起漲階段：${esc(item.stage.label)}</div></div><span class="nbr-score ${band.cls}">${item.observationScore}<small>${esc(band.label)}</small></span></div>
+<div class="nbr-watch-top"><div>${stockLink(item.code, item.name, item.market)}<div class="nbr-watch-stage">${esc(item.stage.label)}</div></div><span class="nbr-score ${scoreClass}">${item.observationScore}<small>觀察分數</small></span></div>
 ${classChip(item.classification)}
-<div class="nbr-watch-evidence"><b>起漲核心證據</b><ul>${evidence}</ul></div>
+${watchSummary(item)}
+<div class="nbr-watch-foot">
+<details class="nbr-watch-evidence"><summary>入選原因</summary><ul>${evidence}</ul></details>
+<button type="button" class="nbr-lookup" data-quick-code="${esc(item.code)}" aria-label="到 04 查 ${esc(item.code)} ${esc(item.name)}">查個股 ↓</button>
+</div>
 </div>`;
   }).join('');
   return `<div class="nbr-watch-grid">${cards}</div>`;
@@ -696,25 +733,26 @@ function renderPricingRadar(data) {
   const radar = data && typeof data === 'object' ? data : { items: [], universeCount: 0, itemCount: 0, note: '' };
   const meta = [radar.priceDate ? `價量資料日 ${esc(radar.priceDate)}` : null, radar.marketDate ? `市場資料日 ${esc(radar.marketDate)}` : null]
     .filter(Boolean).join('｜');
-  const header = `<div class="nbr-head"><h2>📡 消息起漲觀察雷達（觀察層）</h2><p>用新聞找機會，用數據驗證：找出「利多開始被市場定價」的標的。此區不改變中期排名、個股動作或任何硬性門檻。</p></div>`;
-  const flow = renderFlow(radar.flow);
-  const stats = `<div class="nbr-stats"><span>研究母體 <b>${fmtNum(radar.universeCount, 0)}</b> 檔</span><span>近20日有可驗證消息 <b>${fmtNum(radar.withNewsCount, 0)}</b> 檔</span><span>進入觀察 <b>${fmtNum(radar.candidateCount, 0)}</b> 檔</span><span>資料不足 <b>${fmtNum(radar.insufficientCount, 0)}</b> 檔</span>${meta ? `<span class="nbr-meta">${meta}</span>` : ''}</div>`;
-  const watchSection = `<div class="nbr-block"><h3>🔥 最值得追蹤（${radar.watchlistCount || 0} 檔）</h3>${renderWatchlist(radar.watchlist)}</div>`;
+  const header = `<div class="nbr-head"><h2>消息起漲觀察雷達</h2><p>先看公告，再比對股價和成交量。點圖放大日 K，點「查個股」看買賣條件。分數高不代表可以買。</p></div>`;
+  const flow = `<details class="nbr-method"><summary>怎麼看縮圖和入選條件？</summary>${renderFlow(radar.flow)}<p>這裡的量比 1 倍，表示成交量和前 5 日平均一樣。縮圖上方是日 K，下方是 KD。藍線是 K，橘線是 D。型態 00 表示目前沒有明確型態。</p></details>`;
+  const stats = `<div class="nbr-stats"><span>已檢查 <b>${fmtNum(radar.universeCount, 0)}</b> 檔</span><span>近 20 個交易日有消息 <b>${fmtNum(radar.withNewsCount, 0)}</b> 檔</span><span>列入觀察 <b>${fmtNum(radar.candidateCount, 0)}</b> 檔</span><span>資料不足 <b>${fmtNum(radar.insufficientCount, 0)}</b> 檔</span>${meta ? `<span class="nbr-meta">${meta}</span>` : ''}</div>`;
+  const watchSection = `<div class="nbr-block"><h3>優先追蹤（${radar.watchlistCount || 0} 檔）</h3>${renderWatchlist(radar.watchlist)}</div>`;
   if (!radar.items || radar.items.length === 0) {
     return `<section class="section nbr-section" id="newsPricingRadar" data-news-pricing-radar="${NEWS_PRICING_RADAR_VERSION}" data-news-breakout-radar="${NEWS_BREAKOUT_RADAR_VERSION}"><!-- NEWS_PRICING_RADAR_V1 --><!-- NEWS_BREAKOUT_RADAR_V1 -->
 ${header}${flow}${stats}
-<div class="nbr-empty">本次沒有同時符合「可驗證消息 × 量能 × 前高突破」的標的；這代表目前沒有明確的利多定價跡象，不是資料失敗。</div>
+<div class="nbr-empty">這次沒有可列出的股票，請查看資料日期與缺漏。</div>
 <div class="nbr-note">${esc(radar.note || '')}</div></section>`;
   }
   const rows = radar.items.map(item => {
     const band = scoreBand(item.observationScore);
-    const newsText = item.news.hasRecentEvent ? `${esc(item.news.eventDate || '')}｜${esc(item.news.status)}` : esc(item.news.status);
+    const reaction = String(item.news.status || '資料不足').replace('已被市場定價（帶量上行）', '消息後價漲、量增');
+    const newsText = item.news.hasRecentEvent ? `${esc(item.news.eventDate || '')}｜${esc(reaction)}` : esc(reaction);
     const volumeText = item.volume.available ? `${item.volume.ratio5 != null ? item.volume.ratio5.toFixed(2) + '倍' : '—'}｜${esc(item.volume.status)}` : '資料不足';
     const breakoutText = item.breakout.available ? esc(item.breakout.status) : '資料不足';
     const capitalText = item.capital.signalCount ? esc(item.capital.status) : '資料不足';
     return `<tr>
 <td><span class="nbr-score ${band.cls}">${item.observationScore}<small>${esc(band.label)}</small></span></td>
-<td>${stockLink(item.code, item.name, item.market)}<div class="nbr-rank">${item.bucket ? esc(item.bucket) + ' 級' : ''}</div></td>
+<td>${stockLink(item.code, item.name, item.market)}<div class="nbr-rank">${item.bucket ? '個股評級 ' + esc(item.bucket) + ' 級' : ''}</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="${esc(item.code)}"></div></details></td>
 <td>${classChip(item.classification)}<div class="nbr-stage">${esc(item.stage.label)}</div></td>
 <td>${newsText}</td>
 <td>${volumeText}</td>
@@ -726,13 +764,17 @@ ${header}${flow}${stats}
   const details = radar.items.slice(0, 8).map(item => {
     const comp = item.components;
     const compHtml = `<div class="nbr-comp"><span>消息強度 ${comp.newsStrength}/20</span><span>基本面 ${comp.fundamentals}/20</span><span>股價反應 ${comp.priceReaction}/20</span><span>資金確認 ${comp.capitalFlow}/15</span><span>技術突破 ${comp.technical}/15</span><span>相對強弱 ${comp.relativeStrength}/10</span></div>`;
-    const analysis = (item.analysis || []).map((x, i) => `<li><b>${i + 1}. ${esc(x.q)}</b><span>${esc(x.a)}</span></li>`).join('');
+    const analysis = (item.analysis || []).map((x, i) => {
+      const answer = String(x.a || '資料不足').replace('、尚未過度乖離。', '。')
+        .replace('利多不漲', '消息後未上漲').replace('已被市場定價（帶量上行）', '消息後價漲、量增');
+      return `<li><b>${i + 1}. ${esc(x.q)}</b><span>${esc(answer)}</span></li>`;
+    }).join('');
     const catalog = (item.eventsCatalog || []).slice(0, 4).map(ev => {
       const conf = ev.confirmed ? '' : '<span class="nbr-pending">待確認</span>';
       const link = ev.url ? `<a href="${esc(ev.url)}" target="_blank" rel="noreferrer">${esc(ev.category)}｜${esc(ev.published_at || '日期未提供')}</a>` : esc(ev.category);
       return `<li>${link} ${conf}<div class="nbr-cat-title">${esc(ev.title.slice(0, 80))}</div></li>`;
     }).join('');
-    return `<details class="nbr-detail"><summary>${stockLink(item.code, item.name, item.market)}｜消息起漲分數 ${item.observationScore}｜${esc(item.classification.label)}｜${esc(item.stage.label)}</summary>
+    return `<details class="nbr-detail"><summary>${stockLink(item.code, item.name, item.market)}｜觀察分數 ${item.observationScore}｜${classChip(item.classification)}｜${esc(item.stage.label)}</summary>
 <div class="nbr-detail-body">
 ${compHtml}
 <div class="nbr-analysis"><b>每檔 10 項分析</b><ul>${analysis}</ul></div>
@@ -747,9 +789,9 @@ ${item.gaps && item.gaps.length ? `<div class="nbr-gap">⚠️ ${esc(item.gaps.j
 ${header}${flow}${stats}
 ${watchSection}
 <div class="nbr-block"><h3>完整觀察排名（前 ${radar.itemCount} 名）</h3>
-<div class="nbr-table-wrap"><table class="nbr-table"><thead><tr><th>消息起漲分數</th><th>股票</th><th>分類／起漲階段</th><th>最近可驗證消息</th><th>量比（5日）</th><th>前高突破</th><th>法人動向</th><th>乖離</th></tr></thead><tbody>${rows}</tbody></table></div></div>
-<div class="nbr-block"><h3>明細與每檔 10 項分析</h3>${details}</div>
-<div class="nbr-note">${esc(radar.note || '')}｜消息起漲分數只由六構面觀察計算，未寫入正式排名；不是買進建議。</div>
+<div class="nbr-table-wrap"><table class="nbr-table"><thead><tr><th>觀察分數</th><th>股票</th><th>觀察分類／階段</th><th>最近可驗證消息</th><th>量比（5日）</th><th>前高突破</th><th>法人動向</th><th>偏離均線程度</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+<div class="nbr-block"><h3>前 ${Math.min(8, radar.items.length)} 名詳細分析</h3>${details}</div>
+<div class="nbr-note">觀察分數看消息、營運、股價、資金、技術和相對表現。資料不足會標示，這裡的分數不影響正式排名。</div>
 </section>`;
 }
 
@@ -768,9 +810,43 @@ const styles = `
 .nbr-meta{margin-left:auto;color:#7b8a80}
 .nbr-block{margin:14px 0}
 .nbr-block h3{font-size:14px;color:#0b3d22;margin:0 0 8px}
-.nbr-watch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.nbr-watch-card{background:#fff;border:1px solid #dce7df;border-left:4px solid #0b6b3a;border-radius:11px;padding:12px 14px;box-shadow:0 3px 10px rgba(11,107,58,.08);transition:transform .16s ease,box-shadow .16s ease}
+.nbr-watch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,318px),1fr));gap:14px}
+.nbr-method,.nbr-watch-foot,.nbr-row-chart{font-size:14px;color:#205944}
+.nbr-section summary{cursor:pointer}
+.nbr-method p{margin:6px 0}
+.nbr-watch-body{display:grid;grid-template-columns:minmax(0,1fr) 44%;align-items:center;gap:8px;margin:10px 0}
+.nbr-read{display:grid;gap:7px;line-height:1.5;font-size:14px;color:#374e44;font-variant-numeric:tabular-nums}
+.nbr-read strong{font-size:16px;color:#143f31}
+.nbr-chart{width:100%;max-width:148px;justify-self:end;background:#f0f7f4;padding:6px;border-radius:8px;box-sizing:border-box}
+.nbr-chart .es-pattern,.nbr-chart .es-values{font-size:13px}
+.nbr-row-chart .nbr-chart{width:140px;margin-top:6px}
+.nbr-event{border-top:1px solid #dbe6df;padding:9px 0;line-height:1.5;font-size:13px;overflow-wrap:anywhere}
+.nbr-watch-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:auto}
+.nbr-watch-foot summary{padding:8px 0;font-weight:700}
+.nbr-lookup{border:1px solid #b2cfc0;border-radius:7px;background:#f2f8f5;color:#105438;white-space:nowrap;cursor:pointer;font:inherit;font-weight:700;padding:7px 12px}
+.nbr-lookup:hover,.nbr-lookup:focus-visible{color:white;background:#105438}
+.nbr-section .nbr-watch-evidence{margin:0;min-width:0;overflow-wrap:anywhere}
+.nbr-section .nbr-watch-foot:has(details[open]){flex-wrap:wrap}
+.nbr-watch-foot:has(details[open]) .nbr-watch-evidence{flex-basis:100%}
+.nbr-watch-evidence[open] ul{margin-bottom:8px}
+.nbr-section .nbr-class-B{color:#176744}
+.nbr-section .nbr-score small{font-size:12px}
+.nbr-section .nbr-chart .es-preview{color:#134c38}
+.nbr-section .nbr-row-chart summary{min-width:105px}
+@media(max-width:420px){
+ .nbr-watch-body{grid-template-columns:minmax(0,1fr) 45%}
+ .nbr-read{font-size:13px}
+ .nbr-chart .es-values{gap:4px;font-size:12px}
+ .nbr-stats{gap:5px}
+ .nbr-section .nbr-stats span{padding:4px 7px}
+}
+.nbr-section .nbr-watch-stage{font-size:13px}
+.nbr-section .nbr-meta{color:#475d54}
+.nbr-section .nbr-score.is-mid{background:#93620e}
+.nbr-section .nbr-score.is-good{background:#206f48}
+.nbr-watch-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;background:#fff;border:1px solid #dce7df;border-left:4px solid #0b6b3a;border-radius:11px;padding:12px 14px;box-shadow:0 3px 10px rgba(11,107,58,.08);transition:transform .16s ease,box-shadow .16s ease}
 .nbr-watch-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(11,107,58,.16)}
+.nbr-watch-top,.nbr-watch-body,.nbr-watch-foot,.nbr-event{width:100%;box-sizing:border-box}
 .nbr-watch-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .nbr-watch-stage{font-size:11.5px;color:#5b6b62;margin-top:3px}
 .nbr-watch-evidence{margin-top:8px}
@@ -781,7 +857,7 @@ const styles = `
 .nbr-score.is-strong{background:#0b6b3a}
 .nbr-score.is-good{background:#2f8a5b}
 .nbr-score.is-mid{background:#c0902a}
-.nbr-score.is-low{background:#9aa7a0}
+.nbr-score.is-low{background:#5a7065}
 .nbr-class{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;border:1px solid transparent}
 .nbr-class-A{background:#e3f4ea;color:#0b6b3a;border-color:#b6ddc5}
 .nbr-class-B{background:#eef7f1;color:#2f8a5b;border-color:#cfe3d7}

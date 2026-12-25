@@ -18,6 +18,16 @@
 .framework-table td:nth-child(3){min-width:330px}
 .framework-table ul{margin:0;padding-left:18px}
 .framework-table li{margin:2px 0}
+@media(max-width:1200px){
+ .framework-wrap .framework-table,.framework-table tbody,.framework-table tr{display:block;min-width:0;width:100%}
+ .framework-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .framework-wrap .framework-table td{display:block;min-width:0;white-space:normal;padding:8px 12px;text-align:left}
+ .framework-table td:first-child{background:#e7eee9;font-size:17px}
+ .framework-table td:not(:first-child)::before{display:block;color:#215747;font-size:13px;font-weight:700}
+ .framework-table td:nth-child(2)::before{content:"看哪些項目"}
+ .framework-table td:nth-child(3)::before{content:"能回答什麼"}
+ .framework-table td:nth-child(4)::before{content:"使用限制"}
+}
 .framework-note{color:var(--muted);font-size:12px;margin:10px 0 0;line-height:1.6}
 .full-table{min-width:2300px}
 .top30-table-wrap{max-height:60vh;overscroll-behavior:contain;scrollbar-color:#71857a #edf2ef;scrollbar-width:auto}
@@ -114,7 +124,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
  header h1{font-size:clamp(24px,3vw,36px)}header .header-row{gap:12px}header>p{max-width:850px}details>summary{cursor:pointer}details.source-audit{margin:18px 0;padding:14px;background:#fff;border:1px solid var(--line)}
  .context-card-use{display:flex;flex-direction:column;gap:3px;border-left:3px solid #397866;background:#f4f8f5;padding:7px 9px;margin:2px 0 3px}.context-card-use b{font-size:11px;color:#174f3a}.context-card-use span{font-size:12px;line-height:1.55;color:#244b3c}.context-section-guide{display:flex;flex-direction:column;gap:4px;background:#f8faf8;border-left:3px solid #aa7625;padding:10px 12px;margin:10px 0 14px}.context-section-guide b{font-size:14px}.context-section-guide span,.context-cot-note{font-size:13px;line-height:1.65}
  .context-card-judgment{display:flex;flex-direction:column;gap:3px;border-left:3px solid #aa7625;background:#fff8e8;padding:8px 9px;margin:2px 0 0}.context-card-judgment b{font-size:12px;color:#704d12}.context-card-judgment span{font-size:13px;line-height:1.55;color:#3f321c;font-weight:600}
- .context-judgment-key{display:flex;gap:6px;flex-wrap:wrap;background:#eef4f0;border:1px solid #cbd9d0;border-radius:7px;padding:9px 12px;margin:10px 0;font-size:12px;line-height:1.6}.context-judgment-key b{color:#174f3a}
+ .context-judgment-key summary{cursor:pointer;font-weight:700}.context-judgment-key{background:#eef4f0;border:1px solid #cbd9d0;border-radius:7px;padding:9px 12px;margin:10px 0;font-size:12px;line-height:1.6}.context-judgment-key b{color:#174f3a}
  .context-easy-direction{border:2px solid #397866;border-radius:12px;background:#f3f8f4;padding:14px 16px;margin:12px 0 14px}.context-easy-caution{border-color:#b77927;background:#fff8e8}.context-easy-blocked{border-color:#8b5b5b;background:#fff4f2}.context-easy-mixed{border-color:#b77927;background:#fffaf0}.context-easy-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.context-easy-title span{font-size:13px;color:#315b49}.context-easy-title strong{font-size:24px;color:#174f3a}.context-easy-caution .context-easy-title strong,.context-easy-mixed .context-easy-title strong{color:#7b531b}.context-easy-blocked .context-easy-title strong{color:#744545}.context-easy-why{margin:6px 0 10px;font-size:14px;line-height:1.65}.context-easy-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.context-easy-actions>div{display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid #d7e1da;border-radius:8px;padding:9px 11px}.context-easy-actions b{font-size:12px;color:#174f3a}.context-easy-actions span,.context-easy-direction>small{font-size:13px;line-height:1.55}.context-easy-direction>small{display:block;margin-top:9px;color:#59665f}.context-signal-balance{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:10px;font-size:12px;line-height:1.5;color:#304c40}.context-signal-balance span{background:#fff;border:1px solid #d7e1da;border-radius:6px;padding:6px 8px}.context-signal-balance b{color:#174f3a}
  .context-quick-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 10px}.context-quick-panel{border:1px solid #cbd9d0;border-radius:10px;background:#fff;padding:12px 13px;display:flex;flex-direction:column;gap:5px}.context-quick-support{border-top:4px solid #397866}.context-quick-mixed{border-top:4px solid #b77927}.context-quick-caution{border-top:4px solid #b77927;background:#fffaf0}.context-quick-blocked{border-top:4px solid #8b5b5b;background:#fff4f2}.context-quick-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.context-quick-head b{font-size:14px}.context-quick-head span{font-size:10px;color:#59665f}.context-quick-panel>strong{font-size:19px;color:#173d2e;line-height:1.3}.context-quick-panel p{margin:0;font-size:12px;line-height:1.5;color:#304c40}.context-quick-judgment{border-left:3px solid #aa7625;background:#fff8e8;padding:7px 8px;display:flex;flex-direction:column;gap:2px}.context-quick-judgment b{font-size:11px;color:#704d12}.context-quick-judgment span{font-size:12px;line-height:1.5;font-weight:600;color:#3f321c}.context-quick-panel>small{font-size:10px;line-height:1.45;color:#59665f}.context-chart-note{font-size:12px;color:#59665f;background:#f7faf8;border-left:3px solid #9cafa5;padding:8px 10px;margin:8px 0 12px}.context-chart-note b{color:#315b49}
  .context-map{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important}
@@ -353,9 +363,43 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .nbr-meta{margin-left:auto;color:#7b8a80}
 .nbr-block{margin:14px 0}
 .nbr-block h3{font-size:14px;color:#0b3d22;margin:0 0 8px}
-.nbr-watch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.nbr-watch-card{background:#fff;border:1px solid #dce7df;border-left:4px solid #0b6b3a;border-radius:11px;padding:12px 14px;box-shadow:0 3px 10px rgba(11,107,58,.08);transition:transform .16s ease,box-shadow .16s ease}
+.nbr-watch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,318px),1fr));gap:14px}
+.nbr-method,.nbr-watch-foot,.nbr-row-chart{font-size:14px;color:#205944}
+.nbr-section summary{cursor:pointer}
+.nbr-method p{margin:6px 0}
+.nbr-watch-body{display:grid;grid-template-columns:minmax(0,1fr) 44%;align-items:center;gap:8px;margin:10px 0}
+.nbr-read{display:grid;gap:7px;line-height:1.5;font-size:14px;color:#374e44;font-variant-numeric:tabular-nums}
+.nbr-read strong{font-size:16px;color:#143f31}
+.nbr-chart{width:100%;max-width:148px;justify-self:end;background:#f0f7f4;padding:6px;border-radius:8px;box-sizing:border-box}
+.nbr-chart .es-pattern,.nbr-chart .es-values{font-size:13px}
+.nbr-row-chart .nbr-chart{width:140px;margin-top:6px}
+.nbr-event{border-top:1px solid #dbe6df;padding:9px 0;line-height:1.5;font-size:13px;overflow-wrap:anywhere}
+.nbr-watch-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:auto}
+.nbr-watch-foot summary{padding:8px 0;font-weight:700}
+.nbr-lookup{border:1px solid #b2cfc0;border-radius:7px;background:#f2f8f5;color:#105438;white-space:nowrap;cursor:pointer;font:inherit;font-weight:700;padding:7px 12px}
+.nbr-lookup:hover,.nbr-lookup:focus-visible{color:white;background:#105438}
+.nbr-section .nbr-watch-evidence{margin:0;min-width:0;overflow-wrap:anywhere}
+.nbr-section .nbr-watch-foot:has(details[open]){flex-wrap:wrap}
+.nbr-watch-foot:has(details[open]) .nbr-watch-evidence{flex-basis:100%}
+.nbr-watch-evidence[open] ul{margin-bottom:8px}
+.nbr-section .nbr-class-B{color:#176744}
+.nbr-section .nbr-score small{font-size:12px}
+.nbr-section .nbr-chart .es-preview{color:#134c38}
+.nbr-section .nbr-row-chart summary{min-width:105px}
+@media(max-width:420px){
+ .nbr-watch-body{grid-template-columns:minmax(0,1fr) 45%}
+ .nbr-read{font-size:13px}
+ .nbr-chart .es-values{gap:4px;font-size:12px}
+ .nbr-stats{gap:5px}
+ .nbr-section .nbr-stats span{padding:4px 7px}
+}
+.nbr-section .nbr-watch-stage{font-size:13px}
+.nbr-section .nbr-meta{color:#475d54}
+.nbr-section .nbr-score.is-mid{background:#93620e}
+.nbr-section .nbr-score.is-good{background:#206f48}
+.nbr-watch-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;background:#fff;border:1px solid #dce7df;border-left:4px solid #0b6b3a;border-radius:11px;padding:12px 14px;box-shadow:0 3px 10px rgba(11,107,58,.08);transition:transform .16s ease,box-shadow .16s ease}
 .nbr-watch-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(11,107,58,.16)}
+.nbr-watch-top,.nbr-watch-body,.nbr-watch-foot,.nbr-event{width:100%;box-sizing:border-box}
 .nbr-watch-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .nbr-watch-stage{font-size:11.5px;color:#5b6b62;margin-top:3px}
 .nbr-watch-evidence{margin-top:8px}
@@ -366,7 +410,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .nbr-score.is-strong{background:#0b6b3a}
 .nbr-score.is-good{background:#2f8a5b}
 .nbr-score.is-mid{background:#c0902a}
-.nbr-score.is-low{background:#9aa7a0}
+.nbr-score.is-low{background:#5a7065}
 .nbr-class{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;border:1px solid transparent}
 .nbr-class-A{background:#e3f4ea;color:#0b6b3a;border-color:#b6ddc5}
 .nbr-class-B{background:#eef7f1;color:#2f8a5b;border-color:#cfe3d7}
@@ -757,15 +801,15 @@ td button[data-pattern]{display:flex;margin:4px 0 0}
   <div class="page-jump-panel" id="pageJumpPanel" hidden>
     <p class="page-jump-head"><b>跳到本頁重要區塊</b><small>依頁面順序排列；目前閱讀位置會自動標示。</small></p>
     <ol class="page-jump-list">
-      <li><a href="#internationalContext" data-jump-target="internationalContext"><span class="page-jump-step">01</span><span><strong>國際市場脈動</strong><small>台股方向與環境結論</small></span></a></li>
-      <li><a href="#etfIncomePlanner" data-jump-target="etfIncomePlanner"><span class="page-jump-step">02</span><span><strong>ETF 月月配規劃</strong><small>資金、配置與每月股息</small></span></a></li>
-      <li><a href="#newsPricingRadar" data-jump-target="newsPricingRadar"><span class="page-jump-step">03</span><span><strong>消息起漲觀察雷達</strong><small>消息是否已被市場定價</small></span></a></li>
-      <li><a href="#quickGuide" data-jump-target="quickGuide"><span class="page-jump-step">04</span><span><strong>個股快速操作</strong><small>現在買、維持或減碼</small></span></a></li>
-      <li><a href="#sourceAudit" data-jump-target="sourceAudit"><span class="page-jump-step">05</span><span><strong>資料完整性與限制</strong><small>來源日期與缺漏說明</small></span></a></li>
-      <li><a href="#positionSection" data-jump-target="positionSection"><span class="page-jump-step">06</span><span><strong>持股決策總覽</strong><small>已持有部位的今天動作</small></span></a></li>
-      <li><a href="#top30Section" data-jump-target="top30Section"><span class="page-jump-step">07</span><span><strong>買點掃描與前30名</strong><small>快速掃描研究優先順序</small></span></a></li>
-      <li><a href="#fullRankingSection" data-jump-target="fullRankingSection"><span class="page-jump-step">08</span><span><strong>完整股票排名</strong><small>搜尋、篩選與排序</small></span></a></li>
-      <li><a href="#horizonFramework" data-jump-target="horizonFramework"><span class="page-jump-step">09</span><span><strong>三時間尺度評分架構</strong><small>短／中／長期怎麼算</small></span></a></li>
+      <li><a href="#internationalContext" data-jump-target="internationalContext"><span class="page-jump-step">01</span><span><strong>國際市場脈動</strong><small>先看大盤，再查個股</small></span></a></li>
+      <li><a href="#etfIncomePlanner" data-jump-target="etfIncomePlanner"><span class="page-jump-step">02</span><span><strong>ETF 月月配規劃</strong><small>試算每月可領多少</small></span></a></li>
+      <li><a href="#newsPricingRadar" data-jump-target="newsPricingRadar"><span class="page-jump-step">03</span><span><strong>消息起漲觀察雷達</strong><small>有消息，股價有跟上嗎？</small></span></a></li>
+      <li><a href="#quickGuide" data-jump-target="quickGuide"><span class="page-jump-step">04</span><span><strong>個股快速操作</strong><small>查一檔，看下一步</small></span></a></li>
+      <li><a href="#sourceAudit" data-jump-target="sourceAudit"><span class="page-jump-step">05</span><span><strong>資料更新與缺漏</strong><small>哪些資料還沒更新？</small></span></a></li>
+      <li><a href="#positionSection" data-jump-target="positionSection"><span class="page-jump-step">06</span><span><strong>持股決策總覽</strong><small>續抱、加碼或減碼？</small></span></a></li>
+      <li><a href="#top30Section" data-jump-target="top30Section"><span class="page-jump-step">07</span><span><strong>買點掃描與前30名</strong><small>先看誰符合條件</small></span></a></li>
+      <li><a href="#fullRankingSection" data-jump-target="fullRankingSection"><span class="page-jump-step">08</span><span><strong>完整股票排名</strong><small>找股票、比名次</small></span></a></li>
+      <li><a href="#horizonFramework" data-jump-target="horizonFramework"><span class="page-jump-step">09</span><span><strong>分數怎麼看</strong><small>短、中、長期差在哪？</small></span></a></li>
     </ol>
     <div class="page-jump-foot"><button class="page-jump-top" id="pageJumpTop" type="button">回到本頁最上面</button></div>
   </div>
@@ -784,9 +828,8 @@ td button[data-pattern]{display:flex;margin:4px 0 0}
   <a class="decision-rail-item is-data" href="#sourceAudit"><span class="decision-rail-step">04</span><span><small>資料狀態</small><strong>27/27 檔主動ETF已核對</strong><em>資料完整，可照個股條件執行</em></span></a>
 </nav>
 <section class="section international-context" id="internationalContext" data-context-version="INTERNATIONAL_CONTEXT_V1">
-      <div class="context-heading"><div><h2>國際市場脈動</h2><p>先看環境結論，再照個股卡的動作執行。</p></div><a href="#quickGuide">直接查個股 ↓</a></div>
-      <div class="context-purpose"><strong>先給台股大方向，再查個股</strong><span>下方先回答「偏多、偏空，還是中性偏保守」，再依個股卡的明確動作買進、維持或減碼。</span></div>
-      <div class="context-judgment-key"><b>操作對照：</b><span>「偏多」＝可分批買符合條件個股；「中性偏保守」＝持股先維持、不追買；「偏空」＝停止新買，持股照防守條件減碼。</span></div>
+      <div class="context-heading"><div><h2>國際市場脈動</h2><p>先看台股方向，再分「尚未持有」和「已經持有」看下一步。</p></div><a href="#quickGuide">直接查個股 ↓</a></div>
+      <details class="context-judgment-key"><summary>偏多、中性偏保守、偏空，差在哪裡？</summary><p>偏多時，只看符合條件的股票。中性偏保守時，先不追價。偏空時，暫停新買，檢查持股的減碼條件。</p></details>
       <div class="context-easy-direction context-easy-mixed"><div class="context-easy-title"><span>台股大方向</span><strong>中性偏保守</strong></div><p class="context-easy-why"><b>台股現在不適合追買，也沒有足夠證據全面賣出。</b><br>支持與壓力訊號互相抵銷，現在用個股條件決定，不猜大盤。</p><div class="context-easy-actions"><div><b>尚未持有：怎麼做</b><span>先不新增大部位；只挑個股卡顯示「可開始承接」且價格在承接區的股票。</span></div><div><b>已經持有：怎麼做</b><span>先維持；只有個股卡出現「降低部位／優先降低風險」才賣或減碼。</span></div></div><div class="context-signal-balance"><span><b>支持台股：</b>美股上升、市場不緊張</span><span><b>壓力台股：</b>半導體下跌、殖利率上升、外資期貨偏空</span></div><small>這是國際環境的總結方向；個股實際買賣仍照個股卡的「可開始承接／降低部位／優先降低風險」執行。</small></div>
       <div class="context-quick-panels" aria-label="國際市場三個先看方向">
         <article class="context-quick-panel context-quick-mixed"><div class="context-quick-head"><b>1｜市場氣氛</b><span>本次觀測可用</span></div><strong>S&amp;P +3.3%｜VIX 14.82</strong><p>S&amp;P 500 7,431（近5日 +3.3%、近20日 +3.5%）｜VIX 14.82（低於20＝不緊張）</p><div class="context-quick-judgment"><b>現在怎麼做</b><span>環境中性：美股 5 筆 +3.3%、VIX 14.82 低檔。新買只挑個股卡「可開始承接」且價格在承接區；持股維持、不追高。</span></div><small>資料日期 2026-12-24 · 美股與VIX只決定進場節奏</small></article>
@@ -809,7 +852,7 @@ td button[data-pattern]{display:flex;margin:4px 0 0}
   </section>
 <section class="section etfi-section" id="etfIncomePlanner" data-contract="ETF_INCOME_PLANNER_V1">
     <h2>ETF 月月配退休規劃 <span class="etfi-badge">完整</span></h2>
-    <p class="section-lead">設定可投入資金，系統依「配息頻率（逐檔以實際除息紀錄確定）、現金殖利率、1／3／5 年含息年化報酬、投入時點與目前大環境」提出研究建議；可採用下方「3 支最佳配置」快速方案，或自行勾選標的與權重。月月領息可用「月配 ETF 直領」或「季配 ETF 錯開月份」兩種方式達成。</p>
+    <p class="section-lead">輸入金額、選配息方式，再看每月預估股息。想換 ETF 或調整比例，請到「本組配置」。試算依過去配息紀錄，實際金額和月份可能改變。</p>
     <div class="etfi-env">
     <div class="etfi-env-head"><b>現在大環境（時空背景參考）</b><span>訊號分歧</span></div>
     <p>環境訊號分歧，持股先維持；新部位只採個股條件與承接區確認</p>
@@ -4024,301 +4067,367 @@ function renderAll(){
 })();</script>
   </section>
 <section class="section nbr-section" id="newsPricingRadar" data-news-pricing-radar="NEWS_PRICING_RADAR_V1" data-news-breakout-radar="NEWS_BREAKOUT_RADAR_V1"><!-- NEWS_PRICING_RADAR_V1 --><!-- NEWS_BREAKOUT_RADAR_V1 -->
-<div class="nbr-head"><h2>📡 消息起漲觀察雷達（觀察層）</h2><p>用新聞找機會，用數據驗證：找出「利多開始被市場定價」的標的。此區不改變中期排名、個股動作或任何硬性門檻。</p></div><div class="nbr-flow"><div class="nbr-flow-step"><b>1. 消息</b><span>官方重大訊息／法說會／庫藏股／處置</span></div><span class="nbr-flow-arrow">→</span><div class="nbr-flow-step"><b>2. 基本面</b><span>營收趨勢、獲利品質與估值</span></div><span class="nbr-flow-arrow">→</span><div class="nbr-flow-step"><b>3. 股價</b><span>量比、前高突破與消息後報酬</span></div><span class="nbr-flow-arrow">→</span><div class="nbr-flow-step"><b>4. 籌碼</b><span>外資、投信、自營與ETF流向</span></div><span class="nbr-flow-arrow">→</span><div class="nbr-flow-step"><b>5. 突破</b><span>均線／MACD／RSI／KD與前高</span></div></div><div class="nbr-stats"><span>研究母體 <b>590</b> 檔</span><span>近20日有可驗證消息 <b>76</b> 檔</span><span>進入觀察 <b>111</b> 檔</span><span>資料不足 <b>0</b> 檔</span><span class="nbr-meta">價量資料日 2026-12-24｜市場資料日 2026-12-24</span></div>
-<div class="nbr-block"><h3>🔥 最值得追蹤（5 檔）</h3><div class="nbr-watch-grid"><div class="nbr-watch-card">
-<div class="nbr-watch-top"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2609.TW/technical-analysis" target="_blank" rel="noreferrer">2609 陽明</a><div class="nbr-watch-stage">起漲階段：② 市場開始注意</div></div><span class="nbr-score is-good">70.7<small>起漲觀察</small></span></div>
-<span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span>
-<div class="nbr-watch-evidence"><b>起漲核心證據</b><ul><li>官方消息強度 17/20（重大訊息｜代子公司環明(上海)國際船務代理有限公司公告租入廈）</li><li>基本面支持（月營收YoY 66.5%、累計YoY 26.9%、營業利益率 18.5%、EPS 7.37營收與獲利同時為正，消息有機會轉為實際獲利。）</li><li>籌碼：法人同步買進</li><li>技術：趨勢明顯轉強</li><li>相對強弱：相對強於大盤</li><li>乖離：尚未過度乖離</li></ul></div>
+<div class="nbr-head"><h2>消息起漲觀察雷達</h2><p>先看公告，再比對股價和成交量。點圖放大日 K，點「查個股」看買賣條件。分數高不代表可以買。</p></div><details class="nbr-method"><summary>怎麼看縮圖和入選條件？</summary><div class="nbr-flow"><div class="nbr-flow-step"><b>1. 消息</b><span>官方重大訊息／法說會／庫藏股／處置</span></div><span class="nbr-flow-arrow">→</span><div class="nbr-flow-step"><b>2. 基本面</b><span>營收趨勢、獲利品質與估值</span></div><span class="nbr-flow-arrow">→</span><div class="nbr-flow-step"><b>3. 股價</b><span>量比、前高突破與消息後報酬</span></div><span class="nbr-flow-arrow">→</span><div class="nbr-flow-step"><b>4. 籌碼</b><span>外資、投信、自營與ETF流向</span></div><span class="nbr-flow-arrow">→</span><div class="nbr-flow-step"><b>5. 突破</b><span>均線／MACD／RSI／KD與前高</span></div></div><p>這裡的量比 1 倍，表示成交量和前 5 日平均一樣。縮圖上方是日 K，下方是 KD。藍線是 K，橘線是 D。型態 00 表示目前沒有明確型態。</p></details><div class="nbr-stats"><span>已檢查 <b>590</b> 檔</span><span>近 20 個交易日有消息 <b>76</b> 檔</span><span>列入觀察 <b>111</b> 檔</span><span>資料不足 <b>0</b> 檔</span><span class="nbr-meta">價量資料日 2026-12-24｜市場資料日 2026-12-24</span></div>
+<div class="nbr-block"><h3>優先追蹤（5 檔）</h3><div class="nbr-watch-grid"><div class="nbr-watch-card">
+<div class="nbr-watch-top"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2609.TW/technical-analysis" target="_blank" rel="noreferrer">2609 陽明</a><div class="nbr-watch-stage">② 市場開始注意</div></div><span class="nbr-score is-good">70.7<small>觀察分數</small></span></div>
+<span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span>
+<div class="nbr-watch-body">
+    <div class="nbr-read">
+      <strong>參考價 60.40 元</strong>
+      <span>前 20 日高點 61.30 元</span>
+      <span>成交量<br><b>前 5 日平均的 0.63 倍</b></span>
+      <span>法人同步買進</span>
+    </div>
+    <div class="nbr-chart" data-es-preview="2609"></div>
+  </div>
+  <div class="nbr-event"><b>消息</b> 2026-12-24 重大訊息｜代子公司環明(上海)國際船務代理有限公司公告租入廈門辦公室</div>
+<div class="nbr-watch-foot">
+<details class="nbr-watch-evidence"><summary>入選原因</summary><ul><li>官方消息強度 17/20（重大訊息｜代子公司環明(上海)國際船務代理有限公司公告租入廈）</li><li>基本面支持（月營收年增率 66.5%、累計年增率 26.9%、營業利益率 18.5%、每股盈餘 7.37營收與獲利同時為正，消息有機會轉為實際獲利。）</li><li>籌碼：法人同步買進</li><li>技術：趨勢明顯轉強</li><li>相對強弱：相對強於大盤</li><li>股價未明顯高於均線</li></ul></details>
+<button type="button" class="nbr-lookup" data-quick-code="2609" aria-label="到 04 查 2609 陽明">查個股 ↓</button>
+</div>
 </div><div class="nbr-watch-card">
-<div class="nbr-watch-top"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4536.TW/technical-analysis" target="_blank" rel="noreferrer">4536 拓凱</a><div class="nbr-watch-stage">起漲階段：② 市場開始注意</div></div><span class="nbr-score is-mid">67<small>初步訊號</small></span></div>
-<span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span>
-<div class="nbr-watch-evidence"><b>起漲核心證據</b><ul><li>官方消息強度 17/20（重大訊息｜公告本公司背書保證金額達第25條第一項第四款標準）</li><li>基本面支持（月營收YoY 27.4%、累計YoY 7.2%、營業利益率 16%、EPS 9.74營收與獲利同時為正，消息有機會轉為實際獲利。）</li><li>籌碼：法人同步買進</li><li>相對強弱：相對強於大盤</li><li>乖離：尚未過度乖離</li></ul></div>
+<div class="nbr-watch-top"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4536.TW/technical-analysis" target="_blank" rel="noreferrer">4536 拓凱</a><div class="nbr-watch-stage">② 市場開始注意</div></div><span class="nbr-score is-mid">67<small>觀察分數</small></span></div>
+<span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span>
+<div class="nbr-watch-body">
+    <div class="nbr-read">
+      <strong>參考價 142.50 元</strong>
+      <span>前 20 日高點 143.50 元</span>
+      <span>成交量<br><b>前 5 日平均的 0.47 倍</b></span>
+      <span>法人同步買進</span>
+    </div>
+    <div class="nbr-chart" data-es-preview="4536"></div>
+  </div>
+  <div class="nbr-event"><b>消息</b> 2026-12-24 重大訊息｜公告本公司背書保證金額達第25條第一項第四款標準</div>
+<div class="nbr-watch-foot">
+<details class="nbr-watch-evidence"><summary>入選原因</summary><ul><li>官方消息強度 17/20（重大訊息｜公告本公司背書保證金額達第25條第一項第四款標準）</li><li>基本面支持（月營收年增率 27.4%、累計年增率 7.2%、營業利益率 16%、每股盈餘 9.74營收與獲利同時為正，消息有機會轉為實際獲利。）</li><li>籌碼：法人同步買進</li><li>相對強弱：相對強於大盤</li><li>股價未明顯高於均線</li></ul></details>
+<button type="button" class="nbr-lookup" data-quick-code="4536" aria-label="到 04 查 4536 拓凱">查個股 ↓</button>
+</div>
 </div><div class="nbr-watch-card">
-<div class="nbr-watch-top"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3703.TW/technical-analysis" target="_blank" rel="noreferrer">3703 欣陸</a><div class="nbr-watch-stage">起漲階段：⑥ 回測不破</div></div><span class="nbr-score is-mid">66.4<small>初步訊號</small></span></div>
-<span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span>
-<div class="nbr-watch-evidence"><b>起漲核心證據</b><ul><li>官方消息強度 17/20（重大訊息｜公告本公司增加持有被控股公司家數）</li><li>基本面支持（月營收YoY 61%、累計YoY 12.9%、營業利益率 8.7%、EPS 1.87營收與獲利同時為正，消息有機會轉為實際獲利。）</li><li>籌碼：法人同步買進</li><li>技術：趨勢明顯轉強</li><li>相對強弱：相對強於大盤</li><li>乖離：尚未過度乖離</li></ul></div>
+<div class="nbr-watch-top"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3703.TW/technical-analysis" target="_blank" rel="noreferrer">3703 欣陸</a><div class="nbr-watch-stage">⑥ 回測不破</div></div><span class="nbr-score is-mid">66.4<small>觀察分數</small></span></div>
+<span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span>
+<div class="nbr-watch-body">
+    <div class="nbr-read">
+      <strong>參考價 22.75 元</strong>
+      <span>前 20 日高點 23.35 元</span>
+      <span>成交量<br><b>前 5 日平均的 0.33 倍</b></span>
+      <span>法人同步買進</span>
+    </div>
+    <div class="nbr-chart" data-es-preview="3703"></div>
+  </div>
+  <div class="nbr-event"><b>消息</b> 2026-12-24 重大訊息｜公告本公司增加持有被控股公司家數</div>
+<div class="nbr-watch-foot">
+<details class="nbr-watch-evidence"><summary>入選原因</summary><ul><li>官方消息強度 17/20（重大訊息｜公告本公司增加持有被控股公司家數）</li><li>基本面支持（月營收年增率 61%、累計年增率 12.9%、營業利益率 8.7%、每股盈餘 1.87營收與獲利同時為正，消息有機會轉為實際獲利。）</li><li>籌碼：法人同步買進</li><li>技術：趨勢明顯轉強</li><li>相對強弱：相對強於大盤</li><li>股價未明顯高於均線</li></ul></details>
+<button type="button" class="nbr-lookup" data-quick-code="3703" aria-label="到 04 查 3703 欣陸">查個股 ↓</button>
+</div>
 </div><div class="nbr-watch-card">
-<div class="nbr-watch-top"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2645.TW/technical-analysis" target="_blank" rel="noreferrer">2645 長榮航太</a><div class="nbr-watch-stage">起漲階段：② 市場開始注意</div></div><span class="nbr-score is-mid">66.4<small>初步訊號</small></span></div>
-<span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span>
-<div class="nbr-watch-evidence"><b>起漲核心證據</b><ul><li>官方消息強度 17/20（重大訊息｜本公司線上學習系統發生資安事件）</li><li>基本面支持（月營收YoY 0.9%、累計YoY 12.6%、營業利益率 21%、EPS 7.15營收與獲利同時為正，消息有機會轉為實際獲利。）</li><li>籌碼：法人同步買進</li><li>技術：趨勢明顯轉強</li><li>相對強弱：相對強於大盤</li><li>乖離：尚未過度乖離</li></ul></div>
+<div class="nbr-watch-top"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2645.TW/technical-analysis" target="_blank" rel="noreferrer">2645 長榮航太</a><div class="nbr-watch-stage">② 市場開始注意</div></div><span class="nbr-score is-mid">66.4<small>觀察分數</small></span></div>
+<span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span>
+<div class="nbr-watch-body">
+    <div class="nbr-read">
+      <strong>參考價 173.00 元</strong>
+      <span>前 20 日高點 184.00 元</span>
+      <span>成交量<br><b>前 5 日平均的 0.61 倍</b></span>
+      <span>法人同步買進</span>
+    </div>
+    <div class="nbr-chart" data-es-preview="2645"></div>
+  </div>
+  <div class="nbr-event"><b>消息</b> 2026-12-24 重大訊息｜本公司線上學習系統發生資安事件</div>
+<div class="nbr-watch-foot">
+<details class="nbr-watch-evidence"><summary>入選原因</summary><ul><li>官方消息強度 17/20（重大訊息｜本公司線上學習系統發生資安事件）</li><li>基本面支持（月營收年增率 0.9%、累計年增率 12.6%、營業利益率 21%、每股盈餘 7.15營收與獲利同時為正，消息有機會轉為實際獲利。）</li><li>籌碼：法人同步買進</li><li>技術：趨勢明顯轉強</li><li>相對強弱：相對強於大盤</li><li>股價未明顯高於均線</li></ul></details>
+<button type="button" class="nbr-lookup" data-quick-code="2645" aria-label="到 04 查 2645 長榮航太">查個股 ↓</button>
+</div>
 </div><div class="nbr-watch-card">
-<div class="nbr-watch-top"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2634.TW/technical-analysis" target="_blank" rel="noreferrer">2634 漢翔</a><div class="nbr-watch-stage">起漲階段：② 市場開始注意</div></div><span class="nbr-score is-mid">65.6<small>初步訊號</small></span></div>
-<span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span>
-<div class="nbr-watch-evidence"><b>起漲核心證據</b><ul><li>官方消息強度 17/20（重大訊息｜本公司與國防部簽訂飛機暨發動機之零附件購修合約）</li><li>基本面支持（月營收YoY 35.2%、累計YoY 9.8%、營業利益率 9.6%、EPS 1.97營收與獲利同時為正，消息有機會轉為實際獲利。）</li><li>籌碼：法人同步買進</li><li>技術：趨勢明顯轉強</li><li>相對強弱：相對強於大盤</li><li>乖離：尚未過度乖離</li></ul></div>
+<div class="nbr-watch-top"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2634.TW/technical-analysis" target="_blank" rel="noreferrer">2634 漢翔</a><div class="nbr-watch-stage">② 市場開始注意</div></div><span class="nbr-score is-mid">65.6<small>觀察分數</small></span></div>
+<span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span>
+<div class="nbr-watch-body">
+    <div class="nbr-read">
+      <strong>參考價 56.10 元</strong>
+      <span>前 20 日高點 60.00 元</span>
+      <span>成交量<br><b>前 5 日平均的 0.63 倍</b></span>
+      <span>法人同步買進</span>
+    </div>
+    <div class="nbr-chart" data-es-preview="2634"></div>
+  </div>
+  <div class="nbr-event"><b>消息</b> 2026-12-24 重大訊息｜本公司與國防部簽訂飛機暨發動機之零附件購修合約</div>
+<div class="nbr-watch-foot">
+<details class="nbr-watch-evidence"><summary>入選原因</summary><ul><li>官方消息強度 17/20（重大訊息｜本公司與國防部簽訂飛機暨發動機之零附件購修合約）</li><li>基本面支持（月營收年增率 35.2%、累計年增率 9.8%、營業利益率 9.6%、每股盈餘 1.97營收與獲利同時為正，消息有機會轉為實際獲利。）</li><li>籌碼：法人同步買進</li><li>技術：趨勢明顯轉強</li><li>相對強弱：相對強於大盤</li><li>股價未明顯高於均線</li></ul></details>
+<button type="button" class="nbr-lookup" data-quick-code="2634" aria-label="到 04 查 2634 漢翔">查個股 ↓</button>
+</div>
 </div></div></div>
 <div class="nbr-block"><h3>完整觀察排名（前 20 名）</h3>
-<div class="nbr-table-wrap"><table class="nbr-table"><thead><tr><th>消息起漲分數</th><th>股票</th><th>分類／起漲階段</th><th>最近可驗證消息</th><th>量比（5日）</th><th>前高突破</th><th>法人動向</th><th>乖離</th></tr></thead><tbody><tr>
-<td><span class="nbr-score is-strong">83.1<small>起漲訊號強</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6472.TW/technical-analysis" target="_blank" rel="noreferrer">6472 保瑞</a><div class="nbr-rank">B 級</div></td>
-<td><span class="nbr-class nbr-class-EXCLUDE">排除｜股價過度乖離</span><div class="nbr-stage">③ 量能增加</div></td>
+<div class="nbr-table-wrap"><table class="nbr-table"><thead><tr><th>觀察分數</th><th>股票</th><th>觀察分類／階段</th><th>最近可驗證消息</th><th>量比（5日）</th><th>前高突破</th><th>法人動向</th><th>偏離均線程度</th></tr></thead><tbody><tr>
+<td><span class="nbr-score is-strong">83.1<small>高分觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6472.TW/technical-analysis" target="_blank" rel="noreferrer">6472 保瑞</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="6472"></div></details></td>
+<td><span class="nbr-class nbr-class-EXCLUDE">排除｜股價離均線太遠</span><div class="nbr-stage">③ 量能增加</div></td>
 <td>2026-12-24｜消息出現、市場尚未明確反應</td>
 <td>2.37倍｜爆量（逾2倍）</td>
 <td>逼近20日前高（-2%內）</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-high">高度乖離（不宜追高）</span></td>
 </tr><tr>
-<td><span class="nbr-score is-good">79.2<small>起漲觀察</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2316.TW/technical-analysis" target="_blank" rel="noreferrer">2316 楠梓電</a><div class="nbr-rank">B 級</div></td>
-<td><span class="nbr-class nbr-class-EXCLUDE">排除｜股價過度乖離</span><div class="nbr-stage">⑤ 籌碼進場</div></td>
+<td><span class="nbr-score is-good">79.2<small>持續觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2316.TW/technical-analysis" target="_blank" rel="noreferrer">2316 楠梓電</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="2316"></div></details></td>
+<td><span class="nbr-class nbr-class-EXCLUDE">排除｜股價離均線太遠</span><div class="nbr-stage">⑤ 籌碼進場</div></td>
 <td>2026-12-24｜股價已大幅反應、量能未同步確認</td>
 <td>0.94倍｜量能持平</td>
 <td>突破20日前高</td>
 <td>法人偏多但未同步</td>
 <td><span class="nbr-over nbr-over-high">高度乖離（不宜追高）</span></td>
 </tr><tr>
-<td><span class="nbr-score is-good">78.9<small>起漲觀察</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3702.TW/technical-analysis" target="_blank" rel="noreferrer">3702 大聯大</a><div class="nbr-rank">B 級</div></td>
-<td><span class="nbr-class nbr-class-C">C級｜消息有利、股價尚未確認</span><div class="nbr-stage">④ 股價突破</div></td>
-<td>2026-12-24｜已被市場定價（帶量上行）</td>
+<td><span class="nbr-score is-good">78.9<small>持續觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3702.TW/technical-analysis" target="_blank" rel="noreferrer">3702 大聯大</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="3702"></div></details></td>
+<td><span class="nbr-class nbr-class-C">C級｜股價反應待確認</span><div class="nbr-stage">④ 股價突破</div></td>
+<td>2026-12-24｜消息後價漲、量增</td>
 <td>1.36倍｜溫和放量</td>
 <td>突破20日前高</td>
 <td>法人方向不一致</td>
 <td><span class="nbr-over nbr-over-mid">中度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-good">72.7<small>起漲觀察</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/5288.TW/technical-analysis" target="_blank" rel="noreferrer">5288 豐祥-KY</a><div class="nbr-rank">D 級</div></td>
-<td><span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-good">72.7<small>持續觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/5288.TW/technical-analysis" target="_blank" rel="noreferrer">5288 豐祥-KY</a><div class="nbr-rank">個股評級 D 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="5288"></div></details></td>
+<td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-12-24｜消息出現、市場尚未明確反應</td>
 <td>0.95倍｜量能持平</td>
 <td>逼近20日前高（-2%內）</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-mid">中度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-good">70.7<small>起漲觀察</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2609.TW/technical-analysis" target="_blank" rel="noreferrer">2609 陽明</a><div class="nbr-rank">A 級</div></td>
-<td><span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-good">70.7<small>持續觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2609.TW/technical-analysis" target="_blank" rel="noreferrer">2609 陽明</a><div class="nbr-rank">個股評級 A 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="2609"></div></details></td>
+<td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-12-24｜消息出現、市場尚未明確反應</td>
 <td>0.63倍｜量能萎縮</td>
 <td>逼近20日前高（-2%內）</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">68.8<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4441.TW/technical-analysis" target="_blank" rel="noreferrer">4441 振大環球</a><div class="nbr-rank">D 級</div></td>
-<td><span class="nbr-class nbr-class-C">C級｜消息有利、股價尚未確認</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-mid">68.8<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4441.TW/technical-analysis" target="_blank" rel="noreferrer">4441 振大環球</a><div class="nbr-rank">個股評級 D 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="4441"></div></details></td>
+<td><span class="nbr-class nbr-class-C">C級｜股價反應待確認</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-12-02｜市場已開始反應</td>
 <td>1.45倍｜溫和放量</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">67.1<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/9933.TW/technical-analysis" target="_blank" rel="noreferrer">9933 中鼎</a><div class="nbr-rank">B 級</div></td>
-<td><span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-mid">67.1<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/9933.TW/technical-analysis" target="_blank" rel="noreferrer">9933 中鼎</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="9933"></div></details></td>
+<td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-12-24｜消息出現、市場尚未明確反應</td>
 <td>0.45倍｜量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-mid">中度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">67<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4536.TW/technical-analysis" target="_blank" rel="noreferrer">4536 拓凱</a><div class="nbr-rank">D 級</div></td>
-<td><span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-mid">67<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4536.TW/technical-analysis" target="_blank" rel="noreferrer">4536 拓凱</a><div class="nbr-rank">個股評級 D 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="4536"></div></details></td>
+<td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-12-24｜消息出現、市場尚未明確反應</td>
 <td>0.47倍｜量能萎縮</td>
 <td>逼近20日前高（-2%內）</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">66.4<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4749.TWO/technical-analysis" target="_blank" rel="noreferrer">4749 新應材</a><div class="nbr-rank">B 級</div></td>
-<td><span class="nbr-class nbr-class-C">C級｜消息有利、股價尚未確認</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-mid">66.4<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4749.TWO/technical-analysis" target="_blank" rel="noreferrer">4749 新應材</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="4749"></div></details></td>
+<td><span class="nbr-class nbr-class-C">C級｜股價反應待確認</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-11-30｜股價已大幅反應、量能未同步確認</td>
 <td>0.96倍｜量能持平</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">66.4<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3703.TW/technical-analysis" target="_blank" rel="noreferrer">3703 欣陸</a><div class="nbr-rank">D 級</div></td>
-<td><span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span><div class="nbr-stage">⑥ 回測不破</div></td>
+<td><span class="nbr-score is-mid">66.4<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3703.TW/technical-analysis" target="_blank" rel="noreferrer">3703 欣陸</a><div class="nbr-rank">個股評級 D 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="3703"></div></details></td>
+<td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">⑥ 回測不破</div></td>
 <td>2026-12-24｜消息出現、市場尚未明確反應</td>
 <td>0.33倍｜量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">66.4<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2645.TW/technical-analysis" target="_blank" rel="noreferrer">2645 長榮航太</a><div class="nbr-rank">C 級</div></td>
-<td><span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-mid">66.4<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2645.TW/technical-analysis" target="_blank" rel="noreferrer">2645 長榮航太</a><div class="nbr-rank">個股評級 C 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="2645"></div></details></td>
+<td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-12-24｜消息出現、市場尚未明確反應</td>
 <td>0.61倍｜量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">66.1<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6446.TW/technical-analysis" target="_blank" rel="noreferrer">6446 藥華藥</a><div class="nbr-rank">B 級</div></td>
-<td><span class="nbr-class nbr-class-OBSERVE">量價觀察｜無近期可驗證消息</span><div class="nbr-stage">③ 量能增加</div></td>
+<td><span class="nbr-score is-mid">66.1<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6446.TW/technical-analysis" target="_blank" rel="noreferrer">6446 藥華藥</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="6446"></div></details></td>
+<td><span class="nbr-class nbr-class-OBSERVE">只看量價｜近期缺少已確認消息</span><div class="nbr-stage">③ 量能增加</div></td>
 <td>無近期可驗證消息</td>
 <td>1.64倍｜明顯放量</td>
 <td>逼近20日前高（-2%內）</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-mid">中度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">65.6<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2634.TW/technical-analysis" target="_blank" rel="noreferrer">2634 漢翔</a><div class="nbr-rank">C 級</div></td>
-<td><span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-mid">65.6<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2634.TW/technical-analysis" target="_blank" rel="noreferrer">2634 漢翔</a><div class="nbr-rank">個股評級 C 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="2634"></div></details></td>
+<td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-12-24｜消息出現、市場尚未明確反應</td>
 <td>0.63倍｜量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">65.3<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6902.TW/technical-analysis" target="_blank" rel="noreferrer">6902 GOGOLOOK</a><div class="nbr-rank">B 級</div></td>
-<td><span class="nbr-class nbr-class-C">C級｜消息有利、股價尚未確認</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-mid">65.3<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6902.TW/technical-analysis" target="_blank" rel="noreferrer">6902 GOGOLOOK</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="6902"></div></details></td>
+<td><span class="nbr-class nbr-class-C">C級｜股價反應待確認</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-11-27｜股價已大幅反應、量能未同步確認</td>
 <td>1.02倍｜量能持平</td>
 <td>仍在20日前高下方</td>
 <td>法人方向不一致</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">63.3<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3260.TWO/technical-analysis" target="_blank" rel="noreferrer">3260 威剛</a><div class="nbr-rank">B 級</div></td>
-<td><span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-mid">63.3<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3260.TWO/technical-analysis" target="_blank" rel="noreferrer">3260 威剛</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="3260"></div></details></td>
+<td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-12-22｜消息出現、市場尚未明確反應</td>
 <td>0.72倍｜量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人方向不一致</td>
 <td><span class="nbr-over nbr-over-mid">中度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">63.1<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6944.TW/technical-analysis" target="_blank" rel="noreferrer">6944 兆聯實業</a><div class="nbr-rank">B 級</div></td>
-<td><span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-mid">63.1<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6944.TW/technical-analysis" target="_blank" rel="noreferrer">6944 兆聯實業</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="6944"></div></details></td>
+<td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-12-24｜市場已開始反應</td>
 <td>0.43倍｜量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人方向不一致</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">62.5<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/9802.TW/technical-analysis" target="_blank" rel="noreferrer">9802 鈺齊-KY</a><div class="nbr-rank">B 級</div></td>
-<td><span class="nbr-class nbr-class-EXCLUDE">排除｜股價過度乖離</span><div class="nbr-stage">⑤ 籌碼進場</div></td>
+<td><span class="nbr-score is-mid">62.5<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/9802.TW/technical-analysis" target="_blank" rel="noreferrer">9802 鈺齊-KY</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="9802"></div></details></td>
+<td><span class="nbr-class nbr-class-EXCLUDE">排除｜股價離均線太遠</span><div class="nbr-stage">⑤ 籌碼進場</div></td>
 <td>無近期可驗證消息</td>
 <td>3.88倍｜爆量（逾2倍）</td>
 <td>創60日新高</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-high">高度乖離（不宜追高）</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">62.4<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2301.TW/technical-analysis" target="_blank" rel="noreferrer">2301 光寶科</a><div class="nbr-rank">B 級</div></td>
-<td><span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-mid">62.4<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2301.TW/technical-analysis" target="_blank" rel="noreferrer">2301 光寶科</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="2301"></div></details></td>
+<td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-12-24｜市場已開始反應</td>
 <td>1.19倍｜量能持平</td>
 <td>仍在20日前高下方</td>
 <td>法人偏多但未同步</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">62.1<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2412.TW/technical-analysis" target="_blank" rel="noreferrer">2412 中華電</a><div class="nbr-rank">B 級</div></td>
-<td><span class="nbr-class nbr-class-B">B級｜利多確認、等待突破</span><div class="nbr-stage">⑥ 回測不破</div></td>
+<td><span class="nbr-score is-mid">62.1<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2412.TW/technical-analysis" target="_blank" rel="noreferrer">2412 中華電</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="2412"></div></details></td>
+<td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">⑥ 回測不破</div></td>
 <td>2026-12-24｜消息出現、市場尚未明確反應</td>
 <td>0.50倍｜量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
 </tr><tr>
-<td><span class="nbr-score is-mid">62<small>初步訊號</small></span></td>
-<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6279.TWO/technical-analysis" target="_blank" rel="noreferrer">6279 胡連</a><div class="nbr-rank">D 級</div></td>
-<td><span class="nbr-class nbr-class-C">C級｜消息有利、股價尚未確認</span><div class="nbr-stage">② 市場開始注意</div></td>
+<td><span class="nbr-score is-mid">62<small>初步觀察</small></span></td>
+<td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6279.TWO/technical-analysis" target="_blank" rel="noreferrer">6279 胡連</a><div class="nbr-rank">個股評級 D 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="6279"></div></details></td>
+<td><span class="nbr-class nbr-class-C">C級｜股價反應待確認</span><div class="nbr-stage">② 市場開始注意</div></td>
 <td>2026-11-27｜股價已大幅反應、量能未同步確認</td>
 <td>1.14倍｜量能持平</td>
 <td>逼近20日前高（-2%內）</td>
 <td>法人偏多但未同步</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
 </tr></tbody></table></div></div>
-<div class="nbr-block"><h3>明細與每檔 10 項分析</h3><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6472.TW/technical-analysis" target="_blank" rel="noreferrer">6472 保瑞</a>｜消息起漲分數 83.1｜排除｜股價過度乖離｜③ 量能增加</summary>
+<div class="nbr-block"><h3>前 8 名詳細分析</h3><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6472.TW/technical-analysis" target="_blank" rel="noreferrer">6472 保瑞</a>｜觀察分數 83.1｜<span class="nbr-class nbr-class-EXCLUDE">排除｜股價離均線太遠</span>｜③ 量能增加</summary>
 <div class="nbr-detail-body">
 <div class="nbr-comp"><span>消息強度 17/20</span><span>基本面 15.6/20</span><span>股價反應 12/20</span><span>資金確認 15/15</span><span>技術突破 13.5/15</span><span>相對強弱 10/10</span></div>
 <div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-24｜重大訊息｜代重要子公司保盛藥業股份有限公司公告處分不動產
-(補充說明115年9月7日及115年9月24日公告-其他明事項)</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為公司重大訊息；消息強度 17/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 38%、累計YoY 12.6%、營業利益率 15.2%、EPS 9.37。營收與獲利同時為正，消息有機會轉為實際獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>消息出現、市場尚未明確反應</span></li><li><b>5. 股價是否同步轉強？</b><span>逼近20日前高（-2%內）；相對大盤 相對強於大盤（20日 36.05 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）2.37 倍，爆量（逾2倍）。</span></li><li><b>7. 法人是否進場？</b><span>法人同步買進（3 項偏多、0 項偏空，共 5 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 330.4；60日EMA約 350.48。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 382、60日前高 445.5。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 330.4 且法人轉弱；或出現利多不漲、爆量長上影、高度乖離（不宜追高）。</span></li></ul></div>
+(補充說明115年9月7日及115年9月24日公告-其他明事項)</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為公司重大訊息；消息強度 17/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 38%、累計YoY 12.6%、營業利益率 15.2%、EPS 9.37。營收與獲利同時為正，消息有機會轉為實際獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>消息出現、市場尚未明確反應</span></li><li><b>5. 股價是否同步轉強？</b><span>逼近20日前高（-2%內）；相對大盤 相對強於大盤（20日 36.05 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）2.37 倍，爆量（逾2倍）。</span></li><li><b>7. 法人是否進場？</b><span>法人同步買進（3 項偏多、0 項偏空，共 5 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 330.4；60日EMA約 350.48。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 382、60日前高 445.5。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 330.4 且法人轉弱；或出現消息後未上漲、爆量長上影、高度乖離（不宜追高）。</span></li></ul></div>
 <div><b>量比（5日）</b>2.37倍（5日均量 1,565,390、20日均量 1,142,837）｜爆量（逾2倍）</div>
 <div><b>前高突破</b>逼近20日前高（-2%內）｜20日前高 382.00、60日前高 445.50</div>
 <div><b>最新K線</b>上影線占全幅 67%（長上影，留意賣壓）</div>
 <div><b>相關消息與公告</b><ul><li><a href="https://mops.twse.com.tw/mops/web/t05sr01_1?co_id=6472&amp;year=115&amp;month=12#20261224170030" target="_blank" rel="noreferrer">公司重大訊息｜2026-12-24</a> <div class="nbr-cat-title">重大訊息｜代重要子公司保盛藥業股份有限公司公告處分不動產
 (補充說明115年9月7日及115年9月24日公告-其他明事項)</div></li><li><a href="https://finance.yahoo.com/healthcare/articles/upsher-smith-launches-two-strengths-155100222.html" target="_blank" rel="noreferrer">新聞（待確認）｜Mon, 09 No</a> <span class="nbr-pending">待確認</span><div class="nbr-cat-title">UPSHER-SMITH LAUNCHES TWO STRENGTHS OF BRIMONIDINE TARTRATE OPHTHALMIC SOLUTION</div></li><li><a href="https://finance.yahoo.com/healthcare/articles/upsher-smith-launches-fluvoxamine-maleate-164500303.html" target="_blank" rel="noreferrer">新聞（待確認）｜Wed, 30 Se</a> <span class="nbr-pending">待確認</span><div class="nbr-cat-title">UPSHER-SMITH LAUNCHES FLUVOXAMINE MALEATE EXTENDED-RELEASE CAPSULES</div></li><li><a href="https://finance.yahoo.com/healthcare/articles/upsher-smith-expands-portfolio-launch-140000500.html" target="_blank" rel="noreferrer">新聞（待確認）｜Thu, 20 Au</a> <span class="nbr-pending">待確認</span><div class="nbr-cat-title">UPSHER-SMITH EXPANDS PORTFOLIO WITH LAUNCH OF GLATIRAMER ACETATE INJECTION</div></li></ul></div>
 
-</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2316.TW/technical-analysis" target="_blank" rel="noreferrer">2316 楠梓電</a>｜消息起漲分數 79.2｜排除｜股價過度乖離｜⑤ 籌碼進場</summary>
+</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2316.TW/technical-analysis" target="_blank" rel="noreferrer">2316 楠梓電</a>｜觀察分數 79.2｜<span class="nbr-class nbr-class-EXCLUDE">排除｜股價離均線太遠</span>｜⑤ 籌碼進場</summary>
 <div class="nbr-detail-body">
 <div class="nbr-comp"><span>消息強度 17/20</span><span>基本面 12.7/20</span><span>股價反應 15/20</span><span>資金確認 11/15</span><span>技術突破 13.5/15</span><span>相對強弱 10/10</span></div>
-<div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-24｜重大訊息｜代重要子公司昆山先創電子有限公司公告取得及處分理財產品</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為公司重大訊息；消息強度 17/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 50.8%、累計YoY 39.9%、營業利益率 -6.3%、EPS 13.31。目前證據不足以確認消息可轉為持續獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>股價已大幅反應、量能未同步確認</span></li><li><b>5. 股價是否同步轉強？</b><span>突破20日前高；相對大盤 相對強於大盤（20日 41.2 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）0.94 倍，量能持平。</span></li><li><b>7. 法人是否進場？</b><span>法人偏多但未同步（4 項偏多、2 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 130.11；60日EMA約 134.33。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 154、60日前高 191。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 130.11 且法人轉弱；或出現利多不漲、爆量長上影、高度乖離（不宜追高）。</span></li></ul></div>
+<div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-24｜重大訊息｜代重要子公司昆山先創電子有限公司公告取得及處分理財產品</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為公司重大訊息；消息強度 17/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 50.8%、累計YoY 39.9%、營業利益率 -6.3%、EPS 13.31。目前證據不足以確認消息可轉為持續獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>股價已大幅反應、量能未同步確認</span></li><li><b>5. 股價是否同步轉強？</b><span>突破20日前高；相對大盤 相對強於大盤（20日 41.2 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）0.94 倍，量能持平。</span></li><li><b>7. 法人是否進場？</b><span>法人偏多但未同步（4 項偏多、2 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 130.11；60日EMA約 134.33。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 154、60日前高 191。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 130.11 且法人轉弱；或出現消息後未上漲、爆量長上影、高度乖離（不宜追高）。</span></li></ul></div>
 <div><b>量比（5日）</b>0.94倍（5日均量 8,255,532、20日均量 6,741,997）｜量能持平</div>
 <div><b>前高突破</b>突破20日前高｜20日前高 154.00、60日前高 191.00</div>
 <div><b>最新K線</b>上影線占全幅 0%</div>
 <div><b>相關消息與公告</b><ul><li><a href="https://mops.twse.com.tw/mops/web/t05sr01_1?co_id=2316&amp;year=115&amp;month=12#20261224160531" target="_blank" rel="noreferrer">公司重大訊息｜2026-12-24</a> <div class="nbr-cat-title">重大訊息｜代重要子公司昆山先創電子有限公司公告取得及處分理財產品</div></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/palliser-capital-increases-stake-wus-102400252.html" target="_blank" rel="noreferrer">新聞（待確認）｜Wed, 09 Se</a> <span class="nbr-pending">待確認</span><div class="nbr-cat-title">Palliser Capital Increases Stake in WUS Taiwan to Over 5% Following Constructive</div></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/metrica-partners-publishes-open-letter-053700267.html" target="_blank" rel="noreferrer">新聞（待確認）｜Wed, 10 Ju</a> <span class="nbr-pending">待確認</span><div class="nbr-cat-title">Metrica Partners Publishes Open Letter to the Board of WUS Printed Circuit Co., </div></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/palliser-capital-publishes-presentation-highlighting-080000133.html" target="_blank" rel="noreferrer">新聞（待確認）｜Mon, 15 Ju</a> <span class="nbr-pending">待確認</span><div class="nbr-cat-title">Palliser Capital Publishes Presentation Highlighting Value Opportunity at WUS Ta</div></li></ul></div>
 
-</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3702.TW/technical-analysis" target="_blank" rel="noreferrer">3702 大聯大</a>｜消息起漲分數 78.9｜C級｜消息有利、股價尚未確認｜④ 股價突破</summary>
+</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3702.TW/technical-analysis" target="_blank" rel="noreferrer">3702 大聯大</a>｜觀察分數 78.9｜<span class="nbr-class nbr-class-C">C級｜股價反應待確認</span>｜④ 股價突破</summary>
 <div class="nbr-detail-body">
 <div class="nbr-comp"><span>消息強度 17/20</span><span>基本面 13.4/20</span><span>股價反應 17/20</span><span>資金確認 8/15</span><span>技術突破 13.5/15</span><span>相對強弱 10/10</span></div>
 <div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-24｜重大訊息｜代子公司-世友投資(股)公司公告從事衍生性商品交易達所
-訂個別契約損失金額上限</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為公司重大訊息；消息強度 17/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 87%、累計YoY 74.3%、營業利益率 2.7%、EPS 14.42。營收與獲利同時為正，消息有機會轉為實際獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>已被市場定價（帶量上行）</span></li><li><b>5. 股價是否同步轉強？</b><span>突破20日前高；相對大盤 相對強於大盤（20日 21.34 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）1.36 倍，溫和放量。</span></li><li><b>7. 法人是否進場？</b><span>法人方向不一致（3 項偏多、3 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 84.53；60日EMA約 91.53。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 88.4、60日前高 122。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 84.53 且法人轉弱；或出現利多不漲、爆量長上影、中度乖離。</span></li></ul></div>
+訂個別契約損失金額上限</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為公司重大訊息；消息強度 17/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 87%、累計YoY 74.3%、營業利益率 2.7%、EPS 14.42。營收與獲利同時為正，消息有機會轉為實際獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>消息後價漲、量增</span></li><li><b>5. 股價是否同步轉強？</b><span>突破20日前高；相對大盤 相對強於大盤（20日 21.34 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）1.36 倍，溫和放量。</span></li><li><b>7. 法人是否進場？</b><span>法人方向不一致（3 項偏多、3 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 84.53；60日EMA約 91.53。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 88.4、60日前高 122。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 84.53 且法人轉弱；或出現消息後未上漲、爆量長上影、中度乖離。</span></li></ul></div>
 <div><b>量比（5日）</b>1.36倍（5日均量 32,664,811、20日均量 16,310,319）｜溫和放量</div>
 <div><b>前高突破</b>突破20日前高｜20日前高 88.40、60日前高 122.00</div>
 <div><b>最新K線</b>上影線占全幅 19%</div>
 <div><b>相關消息與公告</b><ul><li><a href="https://mops.twse.com.tw/mops/web/t05sr01_1?co_id=3702&amp;year=115&amp;month=12#20261224172159" target="_blank" rel="noreferrer">公司重大訊息｜2026-12-24</a> <div class="nbr-cat-title">重大訊息｜代子公司-世友投資(股)公司公告從事衍生性商品交易達所
 訂個別契約損失金額上限</div></li></ul></div>
 
-</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/5288.TW/technical-analysis" target="_blank" rel="noreferrer">5288 豐祥-KY</a>｜消息起漲分數 72.7｜B級｜利多確認、等待突破｜② 市場開始注意</summary>
+</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/5288.TW/technical-analysis" target="_blank" rel="noreferrer">5288 豐祥-KY</a>｜觀察分數 72.7｜<span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span>｜② 市場開始注意</summary>
 <div class="nbr-detail-body">
 <div class="nbr-comp"><span>消息強度 15/20</span><span>基本面 15.2/20</span><span>股價反應 6/20</span><span>資金確認 15/15</span><span>技術突破 11.5/15</span><span>相對強弱 10/10</span></div>
-<div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-24｜重大訊息｜本公司受邀參加德信綜合證券舉辦之法人說明會</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為法人說明會；消息強度 15/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 66.3%、累計YoY 40.7%、營業利益率 14.5%、EPS 12.29。營收與獲利同時為正，消息有機會轉為實際獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>消息出現、市場尚未明確反應</span></li><li><b>5. 股價是否同步轉強？</b><span>逼近20日前高（-2%內）；相對大盤 相對強於大盤（20日 18.29 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）0.95 倍，量能持平。</span></li><li><b>7. 法人是否進場？</b><span>法人同步買進（3 項偏多、1 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 169.87；60日EMA約 171.03。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 185.5、60日前高 194。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 169.87 且法人轉弱；或出現利多不漲、爆量長上影、中度乖離。</span></li></ul></div>
+<div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-24｜重大訊息｜本公司受邀參加德信綜合證券舉辦之法人說明會</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為法人說明會；消息強度 15/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 66.3%、累計YoY 40.7%、營業利益率 14.5%、EPS 12.29。營收與獲利同時為正，消息有機會轉為實際獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>消息出現、市場尚未明確反應</span></li><li><b>5. 股價是否同步轉強？</b><span>逼近20日前高（-2%內）；相對大盤 相對強於大盤（20日 18.29 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）0.95 倍，量能持平。</span></li><li><b>7. 法人是否進場？</b><span>法人同步買進（3 項偏多、1 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 169.87；60日EMA約 171.03。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 185.5、60日前高 194。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 169.87 且法人轉弱；或出現消息後未上漲、爆量長上影、中度乖離。</span></li></ul></div>
 <div><b>量比（5日）</b>0.95倍（5日均量 279,207、20日均量 198,307）｜量能持平</div>
 <div><b>前高突破</b>逼近20日前高（-2%內）｜20日前高 185.50、60日前高 194.00</div>
 <div><b>最新K線</b>上影線占全幅 36%</div>
 <div><b>相關消息與公告</b><ul><li><a href="https://mops.twse.com.tw/mops/web/t05sr01_1?co_id=5288&amp;year=115&amp;month=12#20261224140552" target="_blank" rel="noreferrer">法人說明會｜2026-12-24</a> <div class="nbr-cat-title">重大訊息｜本公司受邀參加德信綜合證券舉辦之法人說明會</div></li></ul></div>
 
-</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2609.TW/technical-analysis" target="_blank" rel="noreferrer">2609 陽明</a>｜消息起漲分數 70.7｜B級｜利多確認、等待突破｜② 市場開始注意</summary>
+</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2609.TW/technical-analysis" target="_blank" rel="noreferrer">2609 陽明</a>｜觀察分數 70.7｜<span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span>｜② 市場開始注意</summary>
 <div class="nbr-detail-body">
 <div class="nbr-comp"><span>消息強度 17/20</span><span>基本面 15.2/20</span><span>股價反應 4/20</span><span>資金確認 15/15</span><span>技術突破 11.5/15</span><span>相對強弱 8/10</span></div>
-<div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-24｜重大訊息｜代子公司環明(上海)國際船務代理有限公司公告租入廈門辦公室</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為公司重大訊息；消息強度 17/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 66.5%、累計YoY 26.9%、營業利益率 18.5%、EPS 7.37。營收與獲利同時為正，消息有機會轉為實際獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>消息出現、市場尚未明確反應</span></li><li><b>5. 股價是否同步轉強？</b><span>逼近20日前高（-2%內）；相對大盤 相對強於大盤（20日 7.68 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）0.63 倍，量能萎縮。</span></li><li><b>7. 法人是否進場？</b><span>法人同步買進（5 項偏多、0 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 58.4；60日EMA約 58.35。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 61.3、60日前高 66.5。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 58.4 且法人轉弱；或出現利多不漲、爆量長上影、尚未過度乖離。</span></li></ul></div>
+<div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-24｜重大訊息｜代子公司環明(上海)國際船務代理有限公司公告租入廈門辦公室</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為公司重大訊息；消息強度 17/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 66.5%、累計YoY 26.9%、營業利益率 18.5%、EPS 7.37。營收與獲利同時為正，消息有機會轉為實際獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>消息出現、市場尚未明確反應</span></li><li><b>5. 股價是否同步轉強？</b><span>逼近20日前高（-2%內）；相對大盤 相對強於大盤（20日 7.68 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）0.63 倍，量能萎縮。</span></li><li><b>7. 法人是否進場？</b><span>法人同步買進（5 項偏多、0 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 58.4；60日EMA約 58.35。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 61.3、60日前高 66.5。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 58.4 且法人轉弱；或出現消息後未上漲、爆量長上影。</span></li></ul></div>
 <div><b>量比（5日）</b>0.63倍（5日均量 13,203,281、20日均量 10,857,215）｜量能萎縮</div>
 <div><b>前高突破</b>逼近20日前高（-2%內）｜20日前高 61.30、60日前高 66.50</div>
 <div><b>最新K線</b>上影線占全幅 57%（長上影，留意賣壓）</div>
 <div><b>相關消息與公告</b><ul><li><a href="https://mops.twse.com.tw/mops/web/t05sr01_1?co_id=2609&amp;year=115&amp;month=12#20261224133726" target="_blank" rel="noreferrer">公司重大訊息｜2026-12-24</a> <div class="nbr-cat-title">重大訊息｜代子公司環明(上海)國際船務代理有限公司公告租入青島辦公室</div></li><li><a href="https://mops.twse.com.tw/mops/web/t05sr01_1?co_id=2609&amp;year=115&amp;month=12#20261224133746" target="_blank" rel="noreferrer">公司重大訊息｜2026-12-24</a> <div class="nbr-cat-title">重大訊息｜代子公司環明(上海)國際船務代理有限公司公告租入中山辦公室</div></li><li><a href="https://mops.twse.com.tw/mops/web/t05sr01_1?co_id=2609&amp;year=115&amp;month=12#20261224133805" target="_blank" rel="noreferrer">公司重大訊息｜2026-12-24</a> <div class="nbr-cat-title">重大訊息｜代子公司環明(上海)國際船務代理有限公司公告租入上海辦公室</div></li><li><a href="https://mops.twse.com.tw/mops/web/t05sr01_1?co_id=2609&amp;year=115&amp;month=12#20261224133822" target="_blank" rel="noreferrer">公司重大訊息｜2026-12-24</a> <div class="nbr-cat-title">重大訊息｜代子公司環明(上海)國際船務代理有限公司公告租入廈門辦公室</div></li></ul></div>
 
-</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4441.TW/technical-analysis" target="_blank" rel="noreferrer">4441 振大環球</a>｜消息起漲分數 68.8｜C級｜消息有利、股價尚未確認｜② 市場開始注意</summary>
+</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4441.TW/technical-analysis" target="_blank" rel="noreferrer">4441 振大環球</a>｜觀察分數 68.8｜<span class="nbr-class nbr-class-C">C級｜股價反應待確認</span>｜② 市場開始注意</summary>
 <div class="nbr-detail-body">
 <div class="nbr-comp"><span>消息強度 8.4/20</span><span>基本面 12.4/20</span><span>股價反應 8/20</span><span>資金確認 15/15</span><span>技術突破 15/15</span><span>相對強弱 10/10</span></div>
-<div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-02｜庫藏股：振大環球 轉讓股份予員工</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為庫藏股；消息強度 8.4/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY -15.9%、累計YoY 6.4%、營業利益率 19.7%、EPS 16.06。目前證據不足以確認消息可轉為持續獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>市場已開始反應</span></li><li><b>5. 股價是否同步轉強？</b><span>仍在20日前高下方；相對大盤 相對強於大盤（20日 8.02 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）1.45 倍，溫和放量。</span></li><li><b>7. 法人是否進場？</b><span>法人同步買進（3 項偏多、0 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 177.72；60日EMA約 175.34。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 190.5、60日前高 190.5。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 177.72 且法人轉弱；或出現利多不漲、爆量長上影、尚未過度乖離。</span></li></ul></div>
+<div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-02｜庫藏股：振大環球 轉讓股份予員工</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為庫藏股；消息強度 8.4/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY -15.9%、累計YoY 6.4%、營業利益率 19.7%、EPS 16.06。目前證據不足以確認消息可轉為持續獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>市場已開始反應</span></li><li><b>5. 股價是否同步轉強？</b><span>仍在20日前高下方；相對大盤 相對強於大盤（20日 8.02 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）1.45 倍，溫和放量。</span></li><li><b>7. 法人是否進場？</b><span>法人同步買進（3 項偏多、0 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 177.72；60日EMA約 175.34。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 190.5、60日前高 190.5。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 177.72 且法人轉弱；或出現消息後未上漲、爆量長上影。</span></li></ul></div>
 <div><b>量比（5日）</b>1.45倍（5日均量 38,037、20日均量 110,246）｜溫和放量</div>
 <div><b>前高突破</b>仍在20日前高下方｜20日前高 190.50、60日前高 190.50</div>
 <div><b>最新K線</b>上影線占全幅 25%</div>
 <div><b>相關消息與公告</b><ul><li><a href="https://mops.twse.com.tw/mops/web/t05sr01_1?co_id=4441" target="_blank" rel="noreferrer">庫藏股｜2026-12-02</a> <div class="nbr-cat-title">庫藏股：振大環球 轉讓股份予員工</div></li></ul></div>
 
-</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/9933.TW/technical-analysis" target="_blank" rel="noreferrer">9933 中鼎</a>｜消息起漲分數 67.1｜B級｜利多確認、等待突破｜② 市場開始注意</summary>
+</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/9933.TW/technical-analysis" target="_blank" rel="noreferrer">9933 中鼎</a>｜觀察分數 67.1｜<span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span>｜② 市場開始注意</summary>
 <div class="nbr-detail-body">
 <div class="nbr-comp"><span>消息強度 17/20</span><span>基本面 9.1/20</span><span>股價反應 1/20</span><span>資金確認 15/15</span><span>技術突破 15/15</span><span>相對強弱 10/10</span></div>
 <div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-24｜重大訊息｜公告本公司新增背書保證金額達新臺幣三千萬元以上且
-逾最近期財務報表淨值百分之五以上者之相關資料。</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為公司重大訊息；消息強度 17/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 20.8%、累計YoY -4.4%、營業利益率 10.8%、EPS 4.86。營收與獲利同時為正，消息有機會轉為實際獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>消息出現、市場尚未明確反應</span></li><li><b>5. 股價是否同步轉強？</b><span>仍在20日前高下方；相對大盤 相對強於大盤（20日 6.77 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）0.45 倍，量能萎縮。</span></li><li><b>7. 法人是否進場？</b><span>法人同步買進（4 項偏多、1 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 56.84；60日EMA約 52.07。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 64.2、60日前高 64.2。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 56.84 且法人轉弱；或出現利多不漲、爆量長上影、中度乖離。</span></li></ul></div>
+逾最近期財務報表淨值百分之五以上者之相關資料。</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為公司重大訊息；消息強度 17/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 20.8%、累計YoY -4.4%、營業利益率 10.8%、EPS 4.86。營收與獲利同時為正，消息有機會轉為實際獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>消息出現、市場尚未明確反應</span></li><li><b>5. 股價是否同步轉強？</b><span>仍在20日前高下方；相對大盤 相對強於大盤（20日 6.77 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）0.45 倍，量能萎縮。</span></li><li><b>7. 法人是否進場？</b><span>法人同步買進（4 項偏多、1 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 56.84；60日EMA約 52.07。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 64.2、60日前高 64.2。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 56.84 且法人轉弱；或出現消息後未上漲、爆量長上影、中度乖離。</span></li></ul></div>
 <div><b>量比（5日）</b>0.45倍（5日均量 7,610,118、20日均量 11,772,278）｜量能萎縮</div>
 <div><b>前高突破</b>仍在20日前高下方｜20日前高 64.20、60日前高 64.20</div>
 <div><b>最新K線</b>上影線占全幅 35%</div>
 <div><b>相關消息與公告</b><ul><li><a href="https://mops.twse.com.tw/mops/web/t05sr01_1?co_id=9933&amp;year=115&amp;month=12#20261224085918" target="_blank" rel="noreferrer">公司重大訊息｜2026-12-24</a> <div class="nbr-cat-title">重大訊息｜澄清媒體有關本公司之報導</div></li><li><a href="https://mops.twse.com.tw/mops/web/t05sr01_1?co_id=9933&amp;year=115&amp;month=12#20261224163503" target="_blank" rel="noreferrer">公司重大訊息｜2026-12-24</a> <div class="nbr-cat-title">重大訊息｜公告本公司新增背書保證金額達新臺幣三千萬元以上且
 逾最近期財務報表淨值百分之五以上者之相關資料。</div></li><li><a href="https://finance.yahoo.com/sectors/energy/articles/ctci-ranked-no-1-sustainability-061200879.html" target="_blank" rel="noreferrer">新聞（待確認）｜Mon, 04 Ma</a> <span class="nbr-pending">待確認</span><div class="nbr-cat-title">CTCI Ranked No. 1 in Sustainability Among Global Construction &amp;amp; Engineering </div></li></ul></div>
 
-</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4536.TW/technical-analysis" target="_blank" rel="noreferrer">4536 拓凱</a>｜消息起漲分數 67｜B級｜利多確認、等待突破｜② 市場開始注意</summary>
+</div></details><details class="nbr-detail"><summary><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4536.TW/technical-analysis" target="_blank" rel="noreferrer">4536 拓凱</a>｜觀察分數 67｜<span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span>｜② 市場開始注意</summary>
 <div class="nbr-detail-body">
 <div class="nbr-comp"><span>消息強度 17/20</span><span>基本面 14.5/20</span><span>股價反應 3/20</span><span>資金確認 15/15</span><span>技術突破 7.5/15</span><span>相對強弱 10/10</span></div>
-<div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-24｜重大訊息｜公告本公司背書保證金額達第25條第一項第四款標準</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為公司重大訊息；消息強度 17/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 27.4%、累計YoY 7.2%、營業利益率 16%、EPS 9.74。營收與獲利同時為正，消息有機會轉為實際獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>消息出現、市場尚未明確反應</span></li><li><b>5. 股價是否同步轉強？</b><span>逼近20日前高（-2%內）；相對大盤 相對強於大盤（20日 9.17 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）0.47 倍，量能萎縮。</span></li><li><b>7. 法人是否進場？</b><span>法人同步買進（3 項偏多、0 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 137.17；60日EMA約 143.32。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 143.5、60日前高 164.5。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 137.17 且法人轉弱；或出現利多不漲、爆量長上影、尚未過度乖離。</span></li></ul></div>
+<div class="nbr-analysis"><b>每檔 10 項分析</b><ul><li><b>1. 發生了什麼消息？</b><span>2026-12-24｜重大訊息｜公告本公司背書保證金額達第25條第一項第四款標準</span></li><li><b>2. 消息為什麼重要？</b><span>歸類為公司重大訊息；消息強度 17/20。</span></li><li><b>3. 是否可能影響營收或獲利？</b><span>月營收YoY 27.4%、累計YoY 7.2%、營業利益率 16%、EPS 9.74。營收與獲利同時為正，消息有機會轉為實際獲利。</span></li><li><b>4. 市場是否已經反映？</b><span>消息出現、市場尚未明確反應</span></li><li><b>5. 股價是否同步轉強？</b><span>逼近20日前高（-2%內）；相對大盤 相對強於大盤（20日 9.17 個百分點）。</span></li><li><b>6. 成交量是否確認？</b><span>量比（5日）0.47 倍，量能萎縮。</span></li><li><b>7. 法人是否進場？</b><span>法人同步買進（3 項偏多、0 項偏空，共 6 項可比）。</span></li><li><b>8. 關鍵支撐在哪裡？</b><span>20日EMA約 137.17；60日EMA約 143.32。</span></li><li><b>9. 關鍵突破位置在哪裡？</b><span>20日前高 143.5、60日前高 164.5。</span></li><li><b>10. 什麼情況代表消息起漲失敗？</b><span>收盤跌破20日EMA約 137.17 且法人轉弱；或出現消息後未上漲、爆量長上影。</span></li></ul></div>
 <div><b>量比（5日）</b>0.47倍（5日均量 86,423、20日均量 93,970）｜量能萎縮</div>
 <div><b>前高突破</b>逼近20日前高（-2%內）｜20日前高 143.50、60日前高 164.50</div>
 <div><b>最新K線</b>上影線占全幅 0%</div>
 <div><b>相關消息與公告</b><ul><li><a href="https://mops.twse.com.tw/mops/web/t05sr01_1?co_id=4536&amp;year=115&amp;month=12#20261224151549" target="_blank" rel="noreferrer">公司重大訊息｜2026-12-24</a> <div class="nbr-cat-title">重大訊息｜公告本公司背書保證金額達第25條第一項第四款標準</div></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/santen-pharmaceutical-tse-4536-stock-211334771.html" target="_blank" rel="noreferrer">新聞（待確認）｜Mon, 14 De</a> <span class="nbr-pending">待確認</span><div class="nbr-cat-title">Santen Pharmaceutical (TSE:4536) Stock Looks Reasonable At Today’s Price</div></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/santen-pharmaceutical-tse-4536-earned-031714777.html" target="_blank" rel="noreferrer">新聞（待確認）｜Wed, 11 No</a> <span class="nbr-pending">待確認</span><div class="nbr-cat-title">Has Santen Pharmaceutical (TSE:4536) Earned Its 56% Rise And Buyback Support?</div></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/santen-pharmaceutical-tse-4536-stock-002055243.html" target="_blank" rel="noreferrer">新聞（待確認）｜Mon, 19 Oc</a> <span class="nbr-pending">待確認</span><div class="nbr-cat-title">Santen Pharmaceutical (TSE:4536) Stock Could Be Undervalued On Current Earnings</div></li></ul></div>
 
 </div></details></div>
-<div class="nbr-note">觀察層：以「消息強度／基本面驗證／股價反應／資金確認／技術突破／相對強弱」六構面與量比、前高突破、起漲階段交叉檢核；不寫入 HORIZON_SCORE_V2、不改變排名、個股動作或硬性門檻，缺資料不補造。｜消息起漲分數只由六構面觀察計算，未寫入正式排名；不是買進建議。</div>
+<div class="nbr-note">觀察分數看消息、營運、股價、資金、技術和相對表現。資料不足會標示，這裡的分數不影響正式排名。</div>
 </section>
 <div class="quick-gate ">主動ETF當日資料 27/27｜依個股條件判斷新部位｜<a href="#sourceAudit">查看來源與補強狀態</a></div>
-<section class="section" id="quickGuide"><div class="context-heading"><div><h2>個股快速操作</h2><p>先選「未持有／已持有」，每張卡直接告訴你現在買、維持或減碼，以及差在哪裡。</p></div><a href="#positionSection">我的追蹤 ↓</a></div><p class="quick-action-key"><b>操作讀法：</b>「可開始承接」＝價格在承接區，可以分批買；「等待確認」＝現在不買（卡上會寫明是價格沒回承接區還是 ETF 沒轉增）；「不建立部位」＝未通過進場門檻；「正常持有」＝維持；「降低部位／優先降低風險」＝減碼。</p><div class="quick-controls"><input id="quickSearch" type="search" placeholder="輸入股票代號或名稱" aria-label="快速搜尋股票"><select id="quickMode" aria-label="目前持有狀態"><option value="entry">尚未持有</option><option value="holding">已經持有</option></select><select id="quickAction" aria-label="快速操作篩選"><option value="">全部動作</option></select><span id="quickCount" role="status" aria-live="polite"></span></div><div class="quick-quote-toolbar" data-contract="LIVE_QUOTE_REFRESH_V1"><span id="liveQuoteStatus" role="status" aria-live="polite">首次載入後立即查詢；之後每20秒更新目前顯示的股票卡。</span><button type="button" id="refreshLiveQuotes">立即更新報價</button></div><p class="quick-data-note" id="quickDataNote"></p><div class="quick-grid" id="quickRows"></div><button type="button" id="quickMore">再顯示12檔</button><p class="quick-footnote">即時報價只更新卡片價格、未實現損益與價差，不重算正式報告的分數、排名、進場資格或持股動作。承接區是「分批買進」的參考價格區間，不是保證成交或自動委託；價格高於區間就等回到區間，跌破區間就等站回。</p></section>
-<details class="source-audit" id="sourceAudit"><summary>臺股資料完整性與各項限制</summary>
+<section class="section" id="quickGuide"><div class="context-heading"><div><h2>個股快速操作</h2><p>輸入代號或名稱，選擇是否持有。先看卡片上的動作，再看還要等什麼。</p></div><a href="#positionSection">我的追蹤 ↓</a></div><p class="quick-action-key"><b>尚未持有</b>　「可開始承接」才考慮分批買，其餘先等。<br><b>已經持有</b>　「正常持有」先續抱，「降低部位」或「優先降低風險」看減碼條件。</p><div class="quick-controls"><input id="quickSearch" type="search" placeholder="輸入股票代號或名稱" aria-label="快速搜尋股票"><select id="quickMode" aria-label="目前持有狀態"><option value="entry">尚未持有</option><option value="holding">已經持有</option></select><select id="quickAction" aria-label="快速操作篩選"><option value="">全部動作</option></select><span id="quickCount" role="status" aria-live="polite"></span></div><div class="quick-quote-toolbar" data-contract="LIVE_QUOTE_REFRESH_V1"><span id="liveQuoteStatus" role="status" aria-live="polite">首次載入後立即查詢；之後每20秒更新目前顯示的股票卡。</span><button type="button" id="refreshLiveQuotes">立即更新報價</button></div><p class="quick-data-note" id="quickDataNote"></p><div class="quick-grid" id="quickRows"></div><button type="button" id="quickMore">再顯示12檔</button><p class="quick-footnote">即時報價只更新卡片價格、未實現損益與價差，不重算正式報告的分數、排名、進場資格或持股動作。承接區是「分批買進」的參考價格區間，不是保證成交或自動委託；價格高於區間就等回到區間，跌破區間就等站回。</p></section>
+<details class="source-audit" id="sourceAudit"><summary>臺股資料更新與缺漏</summary>
+<p class="section-lead">先比對股價和 ETF 持股的日期，再看缺了哪些資料。兩者若不同日，請分開判讀。</p>
 
 <div class="warning warning-scope"><b>ETF 持股範圍提醒：</b>來源快照另含 1 筆無法由當日 TWSE／TPEX 官方市場清單辨識的數字代碼（其中可能是海外 ETF 持有的海外股票）；本報告保留在來源稽核計數中，但不納入臺股上市／上櫃排名、不補造價格或評分。</div>
-<div class="quote-phase-banner is-close" id="quotePhaseBanner"><b>收盤資料已確認</b><span>本次價格與技術訊號使用 2026-12-24 13:30:00 的收盤狀態；持倉門檻仍須依下一交易日收盤確認，不以單一價位機械式下單。</span></div>
-<div class="warning warning-history"><b>外資持股歷史完整性：</b>本次由證交所取得 11 個有效交易日；至少 11 日才計算並發布 10 日持股變化。</div>
-<div class="warning warning-active"><b>主動ETF當日完整性：</b>27/27 檔（100.0%）。完整，可使用主動ETF訊號判定新建部位。</div>
+<div class="quote-phase-banner is-close" id="quotePhaseBanner"><b>收盤資料已確認</b><span>股價和技術指標以 2026-12-24 13:30:00 收盤為準。持股是否達到調整條件，要等下一個交易日收盤再確認。</span></div>
+<div class="warning warning-history"><b>外資持股紀錄：</b>證交所提供 11 個交易日的資料。至少要有 11 日，才能比較 10 日前後的差別。</div>
+<div class="warning warning-active"><b>主動式 ETF 更新進度：</b>27/27 檔（100.0%）。完整，可用來判斷能否新買。</div>
 <div class="warning warning-stale"><b>ETF持股日期覆蓋：</b>92/121 檔標示為本次日期；29 檔仍為 2026-12-23。為避免漏掉其臺股持有，本報告保留於研究母體；受影響個股會依「ETF資料落後曝險」降低資料健康度，ETF流向不可解讀為全體ETF同日完整訊號。<details><summary>查看 29 檔日期落後ETF</summary><p>00988A 主動統一全球創新（2026-12-23）、00990A 主動元大AI新經濟（2026-12-23）、00893 國泰智能電動車（2026-12-23）、00409A 主動復華全球50（2026-12-23）、009828 中信台日韓PCB（2026-12-23）、009826 貝萊德世界股票（2026-12-23）、00997A 主動群益美國增長（2026-12-23）、00941 中信上游半導體（2026-12-23）、00965 元大航太防衛科技（2026-12-23）、00876 元大全球5G（2026-12-23）、00412A 主動安聯亞半導體（2026-12-23）、00895 富邦未來車（2026-12-23）、00910 第一金太空衛星（2026-12-23）、00861 元大全球未來通訊（2026-12-23）、00762 元大全球AI（2026-12-23）、00411A 主動統一前沿科技（2026-12-23）、009827 玉山未來全球算力（2026-12-23）、00960 野村全球航運龍頭（2026-12-23）、00964 中信亞太高股息（2026-12-23）、00737 國泰AI機器人（2026-12-23）、00903 富邦元宇宙（2026-12-23）、00986A 主動台新龍頭成長（2026-12-23）、00420A 主動野村亞洲科技（2026-12-23）、00920 富邦ESG綠色電力（2026-12-23）、00851 台新全球AI（2026-12-23）、00423A 主動聯博全球高息（2026-12-23）、009835 貝萊德世界礦業（2026-12-23）、00425A 主動聯博未來龍頭（2026-12-23）、00736 國泰新興市場（2026-12-23）</p></details></div>
-<div class="warning warning-financial" id="financialCoverageBanner"><b>季報申報過渡期：</b>官方最新申報季為 2026Q3；本次 590 檔使用本次官方端點資料、0 檔明確沿用先前已驗證官方快照（同季或前一季）、0 檔改由個股其他可驗證條件判讀。個股評分明細會標示實際季別與來源狀態，不把歷史資料冒充本次新取得資料。</div>
+<div class="warning warning-financial" id="financialCoverageBanner"><b>季報申報過渡期：</b>官方最新申報季為 2026Q3；590 檔採用本次官方資料，0 檔沿用已核對的同季或前一季資料，0 檔改看其他可查證的條件。個股評分明細會標示實際季別與來源狀態，不把歷史資料冒充本次新取得資料。</div>
 <div class="warning warning-boundary"><b>資料邊界：</b>研究母體是 121 檔 ETF 所持有且可辨識的 590 檔上市／上櫃普通股，已涵蓋本次 ETF 持股資料中的 590 檔可辨識四碼普通股（上市 477 檔／上櫃 113 檔）。ETF持股母體來自B級籌碼小宇快照（2026-12-24 23:13），證交所／櫃買中心官方清單只確認市場別，尚未逐檔與投信官方持股清單對帳。主動ETF是否可用於新建部位，僅以上方「主動ETF當日完整性」的明確 27/27 門檻判定；其餘ETF的實際持股日期與落後曝險見上方日期覆蓋說明。上櫃股票的上市專屬官方欄位若無資料會保留缺漏，不以中性值補造。ETF 20日只作背景、10日看延續、5日看轉折。法人買賣超最新窗來源為 TWSE T86 direct + TPEX official current snapshot，官方未滿20日時才以B級歷史補齊；外資持股存量仍與買賣超流量分開。宏觀、信用交易與集保是獨立覆蓋，不重複灌入100分。評分是研究優先排序，不是保證報酬或個人化投資建議。</div>
 
 </details>
@@ -4360,7 +4469,7 @@ function renderAll(){
 </details>
 <section class="section position-board" id="positionSection" aria-labelledby="positionBoardTitle">
    <div class="position-board-head">
-     <div><p class="position-board-kicker">PORTFOLIO ACTION BOARD</p><h2 id="positionBoardTitle">持股決策總覽</h2><p>依序看：目前狀態、今天動作、下一次確認、改變條件。中期排名不是單獨買賣理由。可拖曳左側股票區塊調整順序。</p></div>
+     <div><p class="position-board-kicker">PORTFOLIO ACTION BOARD</p><h2 id="positionBoardTitle">持股決策總覽</h2><p>先看「今天動作」，再看什麼情況要調整。拖曳股票可調整順序。</p></div>
     <nav class="position-view-switch" aria-label="持股決策檢視"><span class="is-active" aria-current="page">我已持有</span><a href="#fullRankingSection">我尚未持有</a></nav>
   </div>
   <div class="position-board-body">
@@ -4370,19 +4479,19 @@ function renderAll(){
       <div class="position-summary-card is-hold"><b id="positionSummaryHoldCount">0</b><strong>正常／保護持有</strong><small id="positionSummaryHoldCodes">目前無標的</small></div>
       <div class="position-summary-card is-add"><b id="positionSummaryAddCount">0</b><strong>符合加碼條件</strong><small id="positionSummaryAddCodes">目前無標的</small></div>
     </div>
-    <div class="position-priority-note"><b>最高優先</b><span>若出現重大風險、基本面破壞或趨勢惡化，直接覆蓋加碼訊號；先處理減碼與出脫，再看其他標的。</span></div>
+    <div class="position-priority-note"><b>最高優先</b><span>有重大風險、公司營運或走勢變差時，先看減碼或賣出的條件，暫不加碼。</span></div>
     <div class="position-list-head" aria-hidden="true"><span>股票與現況</span><span>目前狀態／今天動作</span><span>下一步與條件</span><span>主要原因</span></div>
     <div class="position-card-list" id="positionRows"></div>
     <div class="position-board-footer">
       <div class="position-actions"><button class="position-action-button" id="exportPositions" type="button" title="下載布局追蹤JSON備份">&#8595; 下載追蹤備份</button><button class="position-action-button" id="importPositions" type="button" title="從JSON備份匯入布局追蹤">&#8593; 匯入追蹤備份</button><input id="importPositionsFile" type="file" accept="application/json,.json" hidden><span class="position-backup-status" id="positionBackupStatus" role="status" aria-live="polite"></span></div>
-      <p class="position-board-disclaimer"><b>閱讀順序：</b>先看「目前狀態」與「今天動作」，再看「下一次確認」與「改變條件」。價位以交易跳動單位呈現觀察區，不是保證成交或自動停損指令。</p>
+      <p class="position-board-disclaimer"><b>何時再看？</b> 看「下一次確認」和「改變條件」。卡片上的價位是觀察範圍，不會自動下單或停損。</p>
     </div>
   </div>
 </section>
 
 <section class="section"><h2>篩選覆蓋</h2><div class="summary-grid"><div><b>590／590</b><span>本次納入普通股／ETF持股可辨識母體</span></div><div><b>455</b><span>具官方外資持股趨勢</span></div><div><b>2</b><span>A級：通過初步布局門檻</span></div><div><b>259</b><span>D級：硬性條件排除</span></div></div></section>
 
-  <section class="section" id="top30Section"><h2>買點掃描與前30名</h2><div id="earlyBoard" data-contract="ENTRY_OPPORTUNITIES_V2"></div><h3>前30名與主要風險</h3><p class="section-lead">排名只使用「中期研究分數」；短期分數回答時機，長期分數是方法覆蓋85%的初篩，資料健康度則獨立顯示。點擊分數可查看明細；點選 #、短期、中期或長期表頭可切換由小到大／由大到小排序。</p><div class="table-scroll-tools"><button class="scroll-button" id="top30ScrollLeft" type="button" title="向左捲動" aria-label="前30名表格向左捲動">&#8592;</button><div class="top-scroll" id="top30TopScroll" aria-label="前30名表格水平捲軸"><div class="top-scroll-sizer" id="top30TopScrollSizer"></div></div><button class="scroll-button" id="top30ScrollRight" type="button" title="向右捲動" aria-label="前30名表格向右捲動">&#8594;</button></div><div class="table-wrap top30-table-wrap" id="top30TableWrap"><table class="top30-table" id="top30Table"><thead><tr><th><button class="table-sort-button" type="button" data-table-sort="rank" aria-label="#排序"># <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>股票</th><th>型態 · 12-24 收盤</th><th>追蹤</th><th>建立新部位</th><th>已經持有</th><th><button class="table-sort-button" type="button" data-table-sort="short" aria-label="短期時機排序">短期時機 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="medium" aria-label="中期研究／排名排序">中期研究／排名 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="long" aria-label="長期初篩排序">長期初篩 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>資料健康</th><th>營收YoY</th><th>PE</th><th>ETF 5日</th><th>主動ETF 5日</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信買賣超5日</th><th>RSI</th><th>K／D</th><th>最先注意風險</th></tr></thead><tbody>
+  <section class="section" id="top30Section"><h2>買點掃描與前30名</h2><p class="section-lead">先看「符合買點」，再看「接近買點」還缺什麼。點縮圖可放大。</p><div id="earlyBoard" data-contract="ENTRY_OPPORTUNITIES_V2"></div><h3>前30名與主要風險</h3><p class="section-lead">依中期分數排名。點分數看原因，點欄名切換排序。排名高也要確認買點。</p><div class="table-scroll-tools"><button class="scroll-button" id="top30ScrollLeft" type="button" title="向左捲動" aria-label="前30名表格向左捲動">&#8592;</button><div class="top-scroll" id="top30TopScroll" aria-label="前30名表格水平捲軸"><div class="top-scroll-sizer" id="top30TopScrollSizer"></div></div><button class="scroll-button" id="top30ScrollRight" type="button" title="向右捲動" aria-label="前30名表格向右捲動">&#8594;</button></div><div class="table-wrap top30-table-wrap" id="top30TableWrap"><table class="top30-table" id="top30Table"><thead><tr><th><button class="table-sort-button" type="button" data-table-sort="rank" aria-label="#排序"># <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>股票</th><th>型態 · 12-24 收盤</th><th>追蹤</th><th>建立新部位</th><th>已經持有</th><th><button class="table-sort-button" type="button" data-table-sort="short" aria-label="短期時機排序">短期時機 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="medium" aria-label="中期研究／排名排序">中期研究／排名 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="long" aria-label="長期初篩排序">長期初篩 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>資料健康</th><th>營收YoY</th><th>PE</th><th>ETF 5日</th><th>主動ETF 5日</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信買賣超5日</th><th>RSI</th><th>K／D</th><th>最先注意風險</th></tr></thead><tbody>
     <tr><td>1</td><td><div class="es-stock-cell"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2609.TW/technical-analysis" target="_blank" rel="noreferrer" title="開啟 陽明 Yahoo技術分析"><b>2609</b> 陽明</a><button type="button" data-pattern="2609" aria-label="查看 2609 日 K 型態">日 K</button></div><span data-es-preview="2609"></span></div></td><td data-es-top="2609"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="2609" aria-label="追蹤 2609 陽明"></td><td data-pg-entry="2609">可開始承接</td><td class="state-add">符合加碼條件</td><td><a class="score-link" href="#score-2609" data-score-code="2609" data-score-tab="short" title="開啟短期評分明細">77</a></td><td><a class="score-link" href="#score-2609" data-score-code="2609" title="查看 陽明 的三時間尺度評分、判斷資料與來源">79</a></td><td><a class="score-link" href="#score-2609" data-score-code="2609" data-score-tab="long" title="開啟長期評分明細">79</a></td><td>100% 可用</td><td>+66.5%</td><td>7.5</td><td>+11,900</td><td>0</td><td>+4,606</td><td>+13,474</td><td>+4,501</td><td>+11,912</td><td>57.9</td><td>84.7／77.6</td><td>—</td></tr>
     <tr><td>2</td><td><div class="es-stock-cell"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2006.TW/technical-analysis" target="_blank" rel="noreferrer" title="開啟 東和鋼鐵 Yahoo技術分析"><b>2006</b> 東和鋼鐵</a><button type="button" data-pattern="2006" aria-label="查看 2006 日 K 型態">日 K</button></div><span data-es-preview="2006"></span></div></td><td data-es-top="2006"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="2006" aria-label="追蹤 2006 東和鋼鐵"></td><td data-pg-entry="2006">可開始承接</td><td class="state-add">符合加碼條件</td><td><a class="score-link" href="#score-2006" data-score-code="2006" data-score-tab="short" title="開啟短期評分明細">72</a></td><td><a class="score-link" href="#score-2006" data-score-code="2006" title="查看 東和鋼鐵 的三時間尺度評分、判斷資料與來源">69</a></td><td><a class="score-link" href="#score-2006" data-score-code="2006" data-score-tab="long" title="開啟長期評分明細">59</a></td><td>100% 可用</td><td>+34.3%</td><td>10.6</td><td>+139</td><td>0</td><td>+2,628</td><td>+1,449</td><td>+2,621</td><td>+1,096</td><td>58.8</td><td>59.1／56.5</td><td>ETF加碼金額或跨基金共識尚未同時成立</td></tr>
     <tr><td>3</td><td><div class="es-stock-cell"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2605.TW/technical-analysis" target="_blank" rel="noreferrer" title="開啟 新興 Yahoo技術分析"><b>2605</b> 新興</a><button type="button" data-pattern="2605" aria-label="查看 2605 日 K 型態">日 K</button></div><span data-es-preview="2605"></span></div></td><td data-es-top="2605"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="2605" aria-label="追蹤 2605 新興"></td><td data-pg-entry="2605">等待確認</td><td class="state-protect">保護持有</td><td><a class="score-link" href="#score-2605" data-score-code="2605" data-score-tab="short" title="開啟短期評分明細">68</a></td><td><a class="score-link" href="#score-2605" data-score-code="2605" title="查看 新興 的三時間尺度評分、判斷資料與來源">83</a></td><td><a class="score-link" href="#score-2605" data-score-code="2605" data-score-tab="long" title="開啟長期評分明細">88</a></td><td>100% 完整</td><td>+78.0%</td><td>5.6</td><td>0</td><td>0</td><td>-501</td><td>-1,215</td><td>-501</td><td>0</td><td>56.2</td><td>84.0／69.6</td><td>外資持股5/10日下降，且外資5日賣超</td></tr>
@@ -4414,14 +4523,14 @@ function renderAll(){
     <tr><td>29</td><td><div class="es-stock-cell"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/5536.TWO/technical-analysis" target="_blank" rel="noreferrer" title="開啟 聖暉* Yahoo技術分析"><b>5536</b> 聖暉*</a><button type="button" data-pattern="5536" aria-label="查看 5536 日 K 型態">日 K</button></div><span data-es-preview="5536"></span></div></td><td data-es-top="5536"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="5536" aria-label="追蹤 5536 聖暉*"></td><td data-pg-entry="5536">等待確認</td><td class="state-hold">正常持有</td><td><a class="score-link" href="#score-5536" data-score-code="5536" data-score-tab="short" title="開啟短期評分明細">69</a></td><td><a class="score-link" href="#score-5536" data-score-code="5536" title="查看 聖暉* 的三時間尺度評分、判斷資料與來源">70</a></td><td><a class="score-link" href="#score-5536" data-score-code="5536" data-score-tab="long" title="開啟長期評分明細">59</a></td><td>100% 可用／部分可比</td><td>+134.1%</td><td>15.9</td><td>+435</td><td>+209</td><td>—</td><td>—</td><td>+27</td><td>+46</td><td>52.9</td><td>77.2／69.5</td><td>外資持股尚未完成5／10日可比核對或期間有非市場異動；此項不給分，不解讀為轉弱</td></tr>
     <tr><td>30</td><td><div class="es-stock-cell"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3030.TW/technical-analysis" target="_blank" rel="noreferrer" title="開啟 德律 Yahoo技術分析"><b>3030</b> 德律</a><button type="button" data-pattern="3030" aria-label="查看 3030 日 K 型態">日 K</button></div><span data-es-preview="3030"></span></div></td><td data-es-top="3030"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="3030" aria-label="追蹤 3030 德律"></td><td data-pg-entry="3030">等待確認</td><td class="state-hold">正常持有</td><td><a class="score-link" href="#score-3030" data-score-code="3030" data-score-tab="short" title="開啟短期評分明細">65</a></td><td><a class="score-link" href="#score-3030" data-score-code="3030" title="查看 德律 的三時間尺度評分、判斷資料與來源">70</a></td><td><a class="score-link" href="#score-3030" data-score-code="3030" data-score-tab="long" title="開啟長期評分明細">74</a></td><td>100% 完整</td><td>+31.8%</td><td>15.5</td><td>+58</td><td>0</td><td>+220</td><td>+395</td><td>+89</td><td>+60</td><td>49.0</td><td>72.3／64.3</td><td>ETF加碼金額或跨基金共識尚未同時成立</td></tr></tbody></table></div></section>
 
- <section class="section" id="fullRankingSection"><h2>完整 590 檔 ETF持有普通股排名</h2><div class="filters"><input id="search" type="search" placeholder="搜尋代號或名稱"><select id="earlyFilter" aria-label="篩選日 K 型態"><option value="">全部型態</option><option value="list">07 買點與候選</option><option value="ready">只看符合買點</option><option value="pattern">純型態轉強</option><option value="up">支撐上行／反彈</option><option value="above">突破／壓力上方</option><option value="pull">回落／測支撐</option><option value="weak">跌破／支撐下方</option><option value="risk">漲幅已大／回穿</option></select><select id="bucket"><option value="">全部新部位動作</option><option value="A">可開始承接</option><option value="B">等待確認</option><option value="C">暫不承接</option><option value="D">不建立部位</option></select><select id="sector"><option value="">全部產業</option><option>其他</option><option>半導體</option><option>原物料</option><option>工業</option><option>建材營造</option><option>數位雲端</option><option>文化創意業</option><option>民生消費</option><option>紡織纖維</option><option>綠能環保</option><option>金融</option><option>電子科技</option></select><label class="position-toggle"><input id="positionOnly" type="checkbox"> <span>只看我的布局追蹤</span></label></div><div class="table-scroll-tools"><button class="scroll-button" id="scrollLeft" type="button" title="向左捲動" aria-label="向左捲動">&#8592;</button><div class="top-scroll" id="fullTopScroll" aria-label="表格水平捲軸"><div class="top-scroll-sizer" id="fullTopScrollSizer"></div></div><button class="scroll-button" id="scrollRight" type="button" title="向右捲動" aria-label="向右捲動">&#8594;</button></div><div class="table-wrap full-table-wrap" id="fullTableWrap"><table class="full-table" id="fullTable"><thead><tr><th><button class="table-sort-button" type="button" data-table-sort="rank" aria-label="#排序"># <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>股票</th><th>型態 · 12-24 收盤</th><th>追蹤</th><th>產業</th><th>建立新部位</th><th>已經持有</th><th><button class="table-sort-button" type="button" data-table-sort="short" aria-label="短期時機排序">短期時機 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="medium" aria-label="中期研究／排名排序">中期研究／排名 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="long" aria-label="長期初篩排序">長期初篩 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>資料健康</th><th>即時/收盤</th><th>營收YoY</th><th>累計YoY</th><th>PE</th><th>ETF 5日</th><th>ETF 10日</th><th>主動5日</th><th>外資持股比</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信5日</th><th>投信10日</th><th>RSI</th><th>K／D</th><th>距20EMA</th><th>主要風險</th></tr></thead><tbody id="fullRows"></tbody></table></div><p class="small">中期研究分數決定排名；短期與長期分數提供不同時間尺度，不可互相替代。點選 # 或三個時間尺度表頭可排序顯示，但不改變研究排名、分數或投資動作。外資持股比率高低本身不是買賣訊號，重點是持股存量、法人買賣流量與ETF方向是否一致。</p></section>
+ <section class="section" id="fullRankingSection"><h2>股票排名（590 檔）</h2><p class="section-lead">輸入代號或名稱，也可選「只看符合買點」。左右滑看更多欄，點縮圖看日 K，點分數看原因。</p><div class="filters"><input aria-label="搜尋股票代號或名稱" id="search" type="search" placeholder="搜尋代號或名稱"><select id="earlyFilter" aria-label="篩選日 K 型態"><option value="">全部型態</option><option value="list">07 買點與候選</option><option value="ready">只看符合買點</option><option value="pattern">純型態轉強</option><option value="up">支撐上行／反彈</option><option value="above">突破／壓力上方</option><option value="pull">回落／測支撐</option><option value="weak">跌破／支撐下方</option><option value="risk">漲幅已大／回穿</option></select><select id="bucket"><option value="">全部新部位動作</option><option value="A">可開始承接</option><option value="B">等待確認</option><option value="C">暫不承接</option><option value="D">不建立部位</option></select><select id="sector"><option value="">全部產業</option><option>其他</option><option>半導體</option><option>原物料</option><option>工業</option><option>建材營造</option><option>數位雲端</option><option>文化創意業</option><option>民生消費</option><option>紡織纖維</option><option>綠能環保</option><option>金融</option><option>電子科技</option></select><label class="position-toggle"><input id="positionOnly" type="checkbox"> <span>只看我的布局追蹤</span></label></div><div class="table-scroll-tools"><button class="scroll-button" id="scrollLeft" type="button" title="向左捲動" aria-label="向左捲動">&#8592;</button><div class="top-scroll" id="fullTopScroll" aria-label="表格水平捲軸"><div class="top-scroll-sizer" id="fullTopScrollSizer"></div></div><button class="scroll-button" id="scrollRight" type="button" title="向右捲動" aria-label="向右捲動">&#8594;</button></div><div class="table-wrap full-table-wrap" id="fullTableWrap"><table class="full-table" id="fullTable"><thead><tr><th><button class="table-sort-button" type="button" data-table-sort="rank" aria-label="#排序"># <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>股票</th><th>型態 · 12-24 收盤</th><th>追蹤</th><th>產業</th><th>建立新部位</th><th>已經持有</th><th><button class="table-sort-button" type="button" data-table-sort="short" aria-label="短期時機排序">短期時機 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="medium" aria-label="中期研究／排名排序">中期研究／排名 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="long" aria-label="長期初篩排序">長期初篩 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>資料健康</th><th>即時/收盤</th><th>營收YoY</th><th>累計YoY</th><th>PE</th><th>ETF 5日</th><th>ETF 10日</th><th>主動5日</th><th>外資持股比</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信5日</th><th>投信10日</th><th>RSI</th><th>K／D</th><th>距20EMA</th><th>主要風險</th></tr></thead><tbody id="fullRows"></tbody></table></div><p class="small">點「#」、短期、中期或長期可換順序，原名次依中期分數計算。看外資時，還要對照近期買賣與 ETF 持股變化。</p></section>
 
-<section class="section" id="horizonFramework"><h2>三時間尺度評分架構</h2><p class="section-lead">三個分數回答不同問題，不能互相替代；畫面以整數顯示，底層保留一位小數供稽核。只有中期研究分數用於排名，資料健康度不加分、不扣分，只作獨立品質門檻。</p><div class="framework-wrap"><table class="framework-table"><thead><tr><th>用途</th><th>實際權重</th><th>回答的問題</th><th>限制與使用方式</th></tr></thead><tbody>
+<section class="section" id="horizonFramework"><h2>短、中、長期分數怎麼看？</h2><p class="section-lead">短期看現在的時機，中期決定研究排名，長期初步看公司品質與價格。資料完整度另外檢查，不計分。</p><div class="framework-wrap"><table class="framework-table"><thead><tr><th>用途</th><th>實際權重</th><th>回答的問題</th><th>限制與使用方式</th></tr></thead><tbody>
 <tr><td><b>短期時機（100分）</b></td><td><ul><li>技術與時機 30%</li><li>ETF／法人短期流向 25%</li><li>事件催化 15%</li><li>風險與流動性 15%</li><li>基本面護欄 15%</li></ul></td><td>現在是不是相對合理的觀察、等待或分批時機？</td><td>不預測單日漲跌；盤中訊號一律等收盤確認。事件項不再重複放入營收成長。</td></tr>
 <tr><td><b>中期研究（100分，排名主軸）</b></td><td><ul><li>盈餘與營收趨勢 25%</li><li>企業營運品質 20%</li><li>技術趨勢 20%</li><li>估值 15%</li><li>ETF／法人籌碼 10%</li><li>事件、風險與流動性 10%</li></ul></td><td>未來數週至數月，哪一些股票最值得優先深入研究？</td><td>本益比只在估值計分；營收只在趨勢構面計分；仍須先通過資料、流動性、趨勢與法人等硬門檻。</td></tr>
-<tr><td><b>長期初篩（正規化100分）</b></td><td><ul><li>企業營運品質 25%</li><li>財務韌性 20%</li><li>成長耐久性 15%</li><li>估值 25%</li><li>資本配置品質 15%：尚未計分</li></ul></td><td>哪些公司具備較值得長期研究的品質與價格條件？</td><td>目前方法覆蓋85%，再正規化為100分以便比較；因尚缺完整自由現金流、ROIC與資本配置紀律，只能稱「初篩」，不可單獨形成長期買賣動作。</td></tr>
+<tr><td><b>長期初篩（換算成 100 分）</b></td><td><ul><li>企業營運品質 25%</li><li>財務韌性 20%</li><li>成長耐久性 15%</li><li>估值 25%</li><li>資本配置品質 15%：尚未計分</li></ul></td><td>哪些公司具備較值得長期研究的品質與價格條件？</td><td>目前已計分的項目占 85%，再按比例換算成 100 分。自由現金流、投入資本報酬率（ROIC）與資金運用資料還不完整，只能初篩，不能單靠它決定買賣。</td></tr>
 <tr><td><b>資料健康度（獨立）</b></td><td>ETF歷史、月營收、季報、估值、技術、法人、外資持股及資料落後程度</td><td>這筆研究是否有足夠資料可採用？</td><td>不進入任何投資分數，也不乘上分數係數；低於65%不得進入A級新部位候選。</td></tr>
-</tbody></table></div><p class="framework-note">反重複計分：本益比不再與盈餘殖利率重複；營收不再同時灌入基本面與催化；資料健康度不再出現在風險分數、總分乘數與硬門檻三個位置。高分若觸發硬性風險，仍會降級或排除。</p></section>
+</tbody></table></div><p class="framework-note">本益比和盈餘殖利率只算一次，營收也只算一次。即使分數高，遇到重大風險仍會降級或排除。</p></section>
 
 <section class="section method"><article><h3>多時間窗判讀原則</h3><p>ETF採20／10／5／3／1日多時間窗，主動與被動ETF分開。外資檢查官方持股存量與買賣超流量；投信則檢查1／5／10／20日買賣超、連續買賣天數與估算金額。法人買賣超直接取自證交所 T86，不再把次級整理來源當主要證據。技術面使用5、20、60日EMA、RSI、MACD、標準KD、乖離與趨勢斜率。</p></article><article><h3>新增風險覆蓋與時機檢查</h3><ul><li>融資快速增加且短線漲幅過大，列為擁擠風險。</li><li>借券賣出量與借券賣出餘額升高，列為壓力警示；借券本身不等於已賣出。</li><li>集保持股分級13–15占比只描述大額級距集中，不直接推論特定主力。</li><li>官方重大訊息若出現停止交易、財報延遲、訴訟、重大損失等高風險關鍵字，須先查原文。</li><li>宏觀與產業相對強弱屬覆蓋層，不直接改個股分數。</li></ul></article></section>
 
@@ -5117,7 +5226,7 @@ function renderPositionSummary(items){
  function renderPositions(){
    ensurePositionOrder();
    const tracked=Object.values(positions).map(p=>({p,r:rows.find(row=>row.code===String(p.code))})).sort((a,b)=>Number(a.p.positionOrder)-Number(b.p.positionOrder));
-  if(!tracked.length){renderPositionSummary([]);positionRows.innerHTML='<div class="position-empty"><b>尚未標記任何布局部位。</b><br>請在前三名、前30名或完整排名中勾選「追蹤」；系統會保存成本價與起始排名，之後套用最新判斷。</div>';return}
+  if(!tracked.length){renderPositionSummary([]);positionRows.innerHTML='<div class="position-empty"><b>還沒有追蹤的股票。</b><br>到 <a href="#fullRankingSection">08 完整排名</a> 搜尋股票，勾選「追蹤」就能在這裡看持股動作。</div>';return}
   const items=tracked.map(item=>({...item,view:item.r?positionDecisionMeta(item.p,item.r):null}));
   renderPositionSummary(items);
   positionRows.innerHTML=items.map(({p,r,view})=>{
@@ -5452,7 +5561,7 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     const fund=snapshot.funds?.[code];
     const s=fund?detector.analyze(chartBars(snapshot,code)):signals[code];
     if(!fund && (!s || !snapshot.charts?.[code])) return '<small class="es-no-chart">缺日 K</small>';
-    const name=!s?'型態資料不足':s.id?patternLabel(s):'00｜近 20 日區間';
+    const name=!s?'型態資料不足':s.id?patternLabel(s):'00｜無明確型態';
     const label=esc(code+' '+patternLabel(s)+' · '+(fund?date+' ETF 收盤（Yahoo 歷史、同日優先採交易所收盤）':detail(s)));
     return `<button type="button" class="es-preview" data-es-code="${esc(code)}" title="${label}" aria-label="${label}，開啟日 K">${showName?`<span class="es-pattern">${esc(name)}</span>`:''}${thumbnail(code)}</button>`;
   }
@@ -5547,7 +5656,7 @@ function startApp(){
   early=earlyView(JSON.parse(document.getElementById('early-snapshot').textContent),rows,reportMeta,guide,e);
   early.drawBoard();
   document.getElementById('earlyFilter').onchange=draw;
-  document.querySelectorAll('[data-es-preview]').forEach(slot=>{slot.innerHTML=early.rankingPreview(slot.dataset.esPreview,slot.classList.contains('es-fund-preview'))});
+  document.querySelectorAll('[data-es-preview]').forEach(slot=>{slot.innerHTML=early.rankingPreview(slot.dataset.esPreview,slot.matches('.es-fund-preview, .nbr-chart'))});
   document.querySelectorAll('[data-es-top]').forEach(cell=>{cell.innerHTML=early.chip(cell.dataset.esTop)});
   installPageJumpNav();if(!scrollersInitialized){syncTop30ScrollWidth=setupTableScroller(top30TableWrap,top30TopScroll,top30TopScrollSizer,top30Table,document.getElementById('top30ScrollLeft'),document.getElementById('top30ScrollRight'));syncFullScrollWidth=setupTableScroller(tableWrap,topScroll,topScrollSizer,fullTable,document.getElementById('scrollLeft'),document.getElementById('scrollRight'));scrollersInitialized=true}renderPositions();draw();syncPositionChecks();const initialScore=location.hash.startsWith('#score-')?decodeURIComponent(location.hash.slice(7)):'';if(initialScore)openScore(initialScore,false)}function bootstrap(){if(appStarted)return;appStarted=true;document.querySelectorAll('[data-pg-entry]').forEach(el=>{
     const row=rows.find(item=>item.code===el.dataset.pgEntry);
@@ -5795,6 +5904,15 @@ function installQuickGuide(rows, reportMeta, positionDecisionMeta, e, n, showSco
   search.addEventListener('input', () => { limit = 12; drawQuick(); window.clearTimeout(quoteRefreshDebounce); quoteRefreshDebounce = window.setTimeout(refreshLiveQuotes, 500); });
   filter.addEventListener('change', () => { limit = 12; drawQuick(); refreshLiveQuotes(); });
   mode.addEventListener('change', () => { limit = 12; refreshOptions(); drawQuick(); refreshLiveQuotes(); });
+  document.querySelectorAll('.nbr-lookup[data-quick-code]').forEach(button => {
+    button.addEventListener('click', () => {
+      filter.value = '';
+      search.value = button.dataset.quickCode;
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+      document.getElementById('quickGuide').scrollIntoView({block:'start'});
+      search.focus({preventScroll:true});
+    });
+  });
   more.addEventListener('click', () => { limit += 12; drawQuick(); refreshLiveQuotes(); });
   quoteButton.addEventListener('click', refreshLiveQuotes);
   host.addEventListener('click', event => { const button = event.target.closest('[data-quick-detail]'); if (button) showScoreDetail(button.dataset.quickDetail); });

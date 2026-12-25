@@ -194,7 +194,7 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     const fund=snapshot.funds?.[code];
     const s=fund?detector.analyze(chartBars(snapshot,code)):signals[code];
     if(!fund && (!s || !snapshot.charts?.[code])) return '<small class="es-no-chart">缺日 K</small>';
-    const name=!s?'型態資料不足':s.id?patternLabel(s):'00｜近 20 日區間';
+    const name=!s?'型態資料不足':s.id?patternLabel(s):'00｜無明確型態';
     const label=esc(code+' '+patternLabel(s)+' · '+(fund?date+' ETF 收盤（Yahoo 歷史、同日優先採交易所收盤）':detail(s)));
     return `<button type="button" class="es-preview" data-es-code="${esc(code)}" title="${label}" aria-label="${label}，開啟日 K">${showName?`<span class="es-pattern">${esc(name)}</span>`:''}${thumbnail(code)}</button>`;
   }
