@@ -160,3 +160,18 @@ async function checkFundPreview(){
   console.log('FUND_PREVIEW_DATE_PASS');
 }
 checkFundPreview().catch(err=>{console.error(err);process.exitCode=1});
+
+const {volumeMeaning,closeZone}=require('../early-ui');
+const zone={low:2120,high:2145};
+assert.deepEqual([2119,2120,2130,2145,2146].map(p=>closeZone(p,zone).key),['low','in','in','in','high']);
+assert.match(closeZone(2120,zone).label,/下緣/);
+assert.match(closeZone(2145,zone).label,/上緣/);
+assert.equal(closeZone(null,zone),null);
+const thin={price:2120,trail:[2065,2120],state:'rise',ratio:.4172};
+assert.match(volumeMeaning(thin).amount,/少約 58%/);
+assert.match(volumeMeaning(thin).read,/待確認/);
+assert.match(volumeMeaning({...thin,price:2000,ratio:1.2}).read,/下跌伴隨放量/);
+assert.match(volumeMeaning({...thin,price:2065}).read,/收平/);
+assert.match(volumeMeaning({...thin,ratio:NaN}).read,/無法/);
+assert.match(volumeMeaning({...thin,ratio:2.21}).amount,/多約 121%/);
+console.log('VOLUME_ZONE_PASS');

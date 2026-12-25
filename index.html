@@ -641,10 +641,10 @@ td button[data-pattern]{display:flex;margin:4px 0 0}
 }
 
 .es-grid .es-report-price{grid-column:1/-1;grid-row:3;font-size:13px;color:#375c54;padding:3px 8px}
-.es-grid .es-plan{grid-column:1/-1;grid-row:4;display:flex;flex-wrap:wrap;gap:3px 18px;padding:5px 8px;background:#f3f7f5;color:#39584e;font-size:13px;line-height:1.55}
+.es-grid .es-plan{grid-column:1/-1;grid-row:5;display:flex;flex-wrap:wrap;gap:3px 18px;padding:5px 8px;background:#f3f7f5;color:#39584e;font-size:13px;line-height:1.55}
 .es-plan b,#pp-plan b{color:#126349;margin-right:4px}
 .es-plan span+span b,#pp-plan div+div>b{color:#884b22}
-.es-grid .es-item [data-es-live]:not([hidden]){grid-row:5}
+.es-grid .es-item [data-es-live]:not([hidden]){grid-row:6}
 
 #earlyBoard .es-update,#earlyBoard .es-latest{display:inline-block;font-weight:700;padding:7px 12px;border-radius:6px;border:1px solid #176244;text-decoration:none;color:#14543c;background:white}
 #earlyBoard .es-update{color:white;background:#146043}
@@ -703,6 +703,34 @@ td button[data-pattern]{display:flex;margin:4px 0 0}
 .es-fund-preview .es-no-chart{display:none}
 @media(max-width:760px){
  .etfi-row .es-fund-preview:has(.es-preview){float:none;margin:8px auto}
+}
+
+.es-location{display:inline-block;font-size:13px;font-weight:700;padding:4px 7px;border-radius:5px;line-height:1.35;white-space:normal}
+.es-location[data-zone=in]{background:#dceefd;color:#104d7e}
+.es-location[data-zone=high]{background:#f7ebd7;color:#7a4600}
+.es-location[data-zone=low]{background:#fbe5e1;color:#982f25}
+.es-chip .es-location{margin-top:5px;font-size:12px}
+.es-chip .es-volume{white-space:normal;max-width:15em;line-height:1.42}
+.es-grid .es-item .es-action strong{display:inline-block;background:#fff0d2;color:#864700;border-radius:5px;padding:4px 8px;font-size:14px}
+.es-grid .es-item[data-ready=true] .es-action strong{background:#096644;color:#fff}
+.es-grid .es-item .es-action small{color:#76460b;font-weight:600}
+.es-grid .es-last small+small{margin-top:0;font-weight:600}
+.es-reading{grid-column:1/-1;grid-row:4;font-size:13px;line-height:1.5;padding:3px 8px;color:#1a4539}
+.es-reading b{margin-right:4px}
+.es-reading span{color:#466258}
+@container(max-width:700px){
+ .es-grid .es-item .es-zone{grid-column:1;grid-row:2}
+ .es-grid .es-item .es-action{grid-column:2/4;grid-row:2}
+ .es-grid .es-action small{display:inline;margin-left:5px}
+ .es-reading,.es-grid .es-plan{padding:5px 4px}
+ .es-reading span{display:block}
+}
+
+.quick-card .quick-live-comparison[data-zone=in]{background:#e4f2ff;color:#104d7e;border-left-color:#2175b7}
+.quick-card .quick-live-comparison[data-zone=high]{background:#fff4dd;color:#784506;border-left-color:#b97813}
+.quick-card .quick-live-comparison[data-zone=low]{background:#fcece9;color:#942e22;border-left-color:#b34538}
+@container(max-width:700px){
+ .es-grid .es-item .es-location{font-size:12px;padding:4px 5px}
 }
 
 </style>
@@ -5298,6 +5326,30 @@ function volumeCue(s) {
     s.price>prev?'上漲':s.price<prev?'下跌':'平盤';
   return band+direction;
 }
+function volumeMeaning(s) {
+  const v=s.ratio, prev=s.trail?.at(-2);
+  if(!Number.isFinite(v)||v<=0||!Number.isFinite(prev)||!Number.isFinite(s.price))
+    return {amount:'成交量資料不足',read:'暫無法判讀量價'};
+  const pct=Math.abs(v-1)*100;
+  const delta=v<=.005?'少約 99% 以上':(v<1?'少約 ':'多約 ')+Math.round(pct)+'%';
+  const amount=pct<.5?'成交量接近前 20 日均量':'成交量比前 20 日均量'+delta;
+  const up=s.price>prev, down=s.price<prev, heavy=v>=1.2, light=v<.8;
+  let read;
+  if(s.state==='lost'||s.state==='below')read=heavy?'帶量跌破支撐，留意下跌風險':'收盤低於支撐，留意能否站回';
+  else if(s.state==='failed')read='突破後回落，漲勢尚未站穩';
+  else if(s.state==='break')read=heavy?'突破有成交量配合，留意能否守穩':'已突破，但成交量尚未達確認門檻';
+  else if(up)read=light?'股價上漲，但成交偏少，漲勢待確認':heavy?'上漲有量配合，仍要確認買點':'股價上漲，成交量未明顯增加';
+  else if(down)read=heavy?'下跌伴隨放量，留意支撐是否跌破':light?'股價下跌，量縮不代表止跌':'股價下跌，留意支撐能否守住';
+  else read=heavy?'成交放大但收平，方向未明':'股價收平，方向未明';
+  return {amount,read};
+}
+function closeZone(p,z) {
+  if(!z || ![p,z.low,z.high].every(Number.isFinite) || p<=0 || z.low<=0 || z.high<z.low) return null;
+  if(p>z.high)return {key:'high',label:'↑ 高於承接區'};
+  if(p<z.low)return {key:'low',label:'↓ 低於承接區'};
+  const edge=z.low===z.high?'':p===z.low?'・下緣':p===z.high?'・上緣':'';
+  return {key:'in',label:edge?'● 承接區'+edge.slice(1):'● 在承接區內'};
+}
 function stochasticPoints(valid, period = 9) {
   let k = 50;
   let d = 50;
@@ -5340,6 +5392,7 @@ function earlyView(snapshot,rows,meta,guide,esc) {
   }
   const detector=pricePatterns();
   const previews=new Map();
+  const zones=new Map(rows.map(row=>[row.code,row.addZone]));
   function thumbnail(code) {
     if(previews.has(code)) return previews.get(code);
     const bars=chartBars(snapshot,code);
@@ -5404,15 +5457,17 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     return `<button type="button" class="es-preview" data-es-code="${esc(code)}" title="${label}" aria-label="${label}，開啟日 K">${showName?`<span class="es-pattern">${esc(name)}</span>`:''}${thumbnail(code)}</button>`;
   }
   function detail(s) {
-    return `${date} 收盤 ${fmt(s.price)}｜${s.name}｜${s.asOf} 支撐 ${fmt(s.support)}、壓力 ${fmt(s.resistance)}｜${volumeCue(s)} ${volumeText(s.ratio)} 倍（前 20 日均量）`;
+    return `${date} 收盤 ${fmt(s.price)}｜${s.name}｜${s.asOf} 支撐 ${fmt(s.support)}、壓力 ${fmt(s.resistance)}｜${volumeMeaning(s).read}｜${volumeMeaning(s).amount}（量比 ${volumeText(s.ratio)} 倍）`;
   }
   function chip(code,card=false) {
     const s=signals[code];
     if(!s)return '<small>型態資料不足</small>';
     const label=labels[s.state];
     const title=esc(detail(s));
+    const vol=volumeMeaning(s);
+    const pos=closeZone(s.price,zones.get(code));
     return `<button type="button" data-es-code="${esc(code)}" class="es-chip" data-stage="${esc(s.state)}" title="${title}" aria-label="${esc(code)} ${label} ${title}，開啟日 K">
-      ${card?thumbnail(code):''}<strong>${label}</strong><small>撐 ${fmt(s.support)} · 壓 ${fmt(s.resistance)}</small><small>${volumeCue(s)} · ${esc(volumeText(s.ratio))} 倍</small>${card?`<small>${date.slice(5)} 收盤 · ${esc(s.id?patternLabel(s):'00｜近 20 日區間')}</small><b data-es-live hidden></b>`:''}</button>`;
+      ${card?thumbnail(code):''}<strong>${label}</strong><small>撐 ${fmt(s.support)} · 壓 ${fmt(s.resistance)}</small><small class="es-volume">${vol.read}</small><small class="es-volume">${vol.amount}</small>${pos?`<span class="es-location" data-zone="${pos.key}">收盤 ${pos.label}</span>`:''}${card?`<small>${date.slice(5)} 收盤 · ${esc(s.id?patternLabel(s):'00｜近 20 日區間')}</small><b data-es-live hidden></b>`:''}</button>`;
   }
   function drawBoard() {
     const board=document.getElementById('earlyBoard'), total=Object.keys(signals).length;
@@ -5423,15 +5478,19 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     const {ready,readyTotal,waiting,qualified,above,stale}=view;
     const cards=(list,offset)=>list.map(({row,s,hint,ok},i)=>{
       const code=row.code,z=row.addZone;
+      const pos=closeZone(s.price,z), vol=volumeMeaning(s);
+      const action=historical?'歷史紀錄':ok?'✓ 符合買點，分批評估':
+        pos.key==='high'?'不追高，等回落':pos.key==='low'?'先觀望，等站回':'先觀望';
       const why=ok?'新買、價格及型態均符合':row.rejectionReasons?.[0]||hint;
       return `<button type="button" class="es-item" data-es-code="${esc(code)}" data-ready="${ok && !historical}" title="${esc(detail(s))}｜${esc(why)}，開啟日 K">
         <span class="es-index">${String(offset+i+1).padStart(2,'0')}</span>
         <span class="es-stock"><strong>${esc(code)} ${esc(row.name)}</strong><small>${labels[s.state]}</small><small>${esc(patternLabel(s))}</small></span>
         ${thumbnail(code)}
-        <span class="es-last"><strong>收 ${fmt(s.price)}</strong><small>${volumeCue(s)} ${esc(volumeText(s.ratio))} 倍</small></span>
-        <span class="es-zone"><strong>${s.price>=z.low && s.price<=z.high?"收盤在承接區":esc(zoneGap(s.price,z))}</strong><small>承接 ${fmt(z.low)}–${fmt(z.high)}</small></span>
+        <span class="es-last"><strong>收 ${fmt(s.price)}</strong><small>承接區</small><small>${fmt(z.low)}–${fmt(z.high)}</small></span>
+        <span class="es-zone"><span class="es-location" data-zone="${pos.key}">${pos.label}</span>${pos.key==='in'?'':`<small>${esc(zoneGap(s.price,z))}</small>`}</span>
         ${row.liveDate && row.livePrice>0 && row.liveDate>date ? `<span class="es-report-price">報告價 ${esc(row.liveDate.slice(5))} ${esc(row.liveTime||'')}　<b>${fmt(row.livePrice)} 元</b> · ${row.livePrice<z.low?'低於承接區':row.livePrice>z.high?'高於承接區':'在承接區內'}</span>`:''}
-        <span class="es-action">${historical?"歷史紀錄":esc(hint)}</span>
+        <span class="es-action"><strong>${action}</strong>${historical||ok?'':`<small>${esc(hint)}</small>`}</span>
+        <span class="es-reading"><b>量價</b> ${vol.read}。<span>${vol.amount}。</span></span>
         ${historical?'':`<span class="es-plan"><span><b>買進觀察</b> ${!s.id?'守住 '+fmt(s.support)+' 等轉強，上緣 '+fmt(s.resistance):s.state==='break'||s.state==='above'?'回測 '+fmt(s.resistance)+' 守穩':'守住支撐，放量突破 '+fmt(s.resistance)}</span>
           <span><b>賣出觀察</b> 收盤跌破 ${fmt(s.support)} 未收復，評估減碼</span></span>`}
         <b data-es-live hidden></b></button>`;
@@ -5444,14 +5503,14 @@ function earlyView(snapshot,rows,meta,guide,esc) {
       <button type="button" class="es-update" aria-expanded="false" aria-controls="es-update-info">如何更新全部個股</button>
       <a class="es-latest" href="https://fricachai.github.io/pro_ranking/">查看最新版</a>
       <details><summary>怎麼選？量怎麼看？</summary>
-      <p><b>先看價格，再看量。</b> 量比是收盤日成交量除以前 20 個交易日均量。2.21 倍就是比平均多 121%。放量突破表示有成交量配合，放量下跌要留意賣壓。量縮上漲則等後續確認。量比不作為排名加分。</p>
+      <p><b>成交量能幫你看出漲跌是否有量配合。</b>例如量比 0.42 倍，表示當天成交量只有前 20 個交易日平均的 42%，少了約 58%。若股價上漲但量縮，漲勢仍待確認。下跌放量時，留意支撐能否守住。單看成交量無法決定買賣。</p>
       <p>本站用低於 0.8 倍表示量縮，0.8 至未滿 1.2 倍為量平，1.2 倍起為放量，3 倍起為大量。以上是顯示門檻，未經勝率回測。</p>
       <p><b>符合買點</b> 須通過原系統 A 級與資料健康門檻，報告參考價、收盤價均在承接區內，且 16 型出現支撐反彈、逼近壓力或當日帶量突破。近 5 日曾測試支撐並守住、當天收紅上漲，突破量至少 1.2 倍，排除漲幅過大。</p>
       <p><b>接近買點</b> 限 A 或 B 級、守住支撐且距承接區不超過 4%。排除已跌破、回穿、漲幅過大、重大風險及減碼訊號。也可用 20 日區間觀察，尚未確認型態。距承接區百分比越小越前面，區內為零。同距離依序看 A 級、型態轉強、具名型態與原排名。提示只列其中一項待確認條件。</p>
       <p>差額是收盤到承接區最近邊界的距離，百分比以收盤為分母。盤中另以最新成交價計算，不變更收盤資格。縮圖與點開的日 K 使用同一份 Yahoo 行情。下圖的 K（藍）與 D（橘）採 9、3、3 參數，與上圖逐日對齊，兩條虛線分別標示 80 和 20。紅線為壓力、藍線為支撐，點線延伸事件日價位。</p></details></div>
       <div class="es-help" id="es-update-info" hidden>週一至週五 09:15、每天 18:00 自動更新。手動更新請在已設定的 Windows 電腦桌面雙擊「更新全部個股」，即可直接啟動同一排程。抓取、驗證及發布需要數分鐘，請稍後點「查看最新版」核對報告時間。</div>
       ${historical?`<div class="es-expired" role="status">報告已過期，請先更新。下列為 ${esc(date)} 收盤的歷史名單，暫停今日買點判斷。</div>`:''}
-      <div class="es-help">先列符合買點，再依收盤距承接區的百分比由小到大排列。報告價與盤中成交另列。</div>
+      <div class="es-help">${historical?'僅供回顧當時的價格位置與量價，請先更新報告。':'<b>藍色「在承接區」</b>表示收盤價已到觀察範圍，仍有下跌風險。<b>橘色「先觀望」</b>表示條件未齊，<b>綠色「符合買點」</b>才可評估分批。'}</div>
       <div class="es-group es-qualified"><strong>${historical?'當時':'✓ '}符合買點　${ready.length} 檔</strong><span>${historical?'僅供歷史對照':ready.length?(readyTotal>10?'共 '+readyTotal+' 檔，列前 10 檔':'可評估分批 · 下單前再核對現價'):explain}</span></div>
       ${ready.length?`<div class="es-grid" id="es-ready">${cards(ready,0)}</div>`:''}
       ${waiting.length || historical?`<div class="es-group es-watch"><strong>${historical?'當時':'◷ '}接近買點　${waiting.length} 檔</strong><span>${historical?'請更新後再確認價格與型態':'尚未符合 · 價格入區後仍須確認新買資格與型態'}</span></div>
@@ -5580,7 +5639,7 @@ function installQuickGuide(rows, reportMeta, positionDecisionMeta, e, n, showSco
         return `開始分批的條件：${gates.join('、')}；若價格跌破 20 日 EMA（約 ${n(r.technical?.ema20, 2)}）或 ETF／外資持股轉弱，就取消下一批。`;
       })();
       const plan = holding ? `${r.holdingPlan} ${stockFlowText(r)}` : canEnter ? `操作方式：${entryActionText}；${stockFlowText(r)}` : `目前不買。${entryBlockers(r)}；${stockFlowText(r)}`;
-      return '<article class="quick-card" data-quick-code="' + e(r.code) + '"><div class="quick-card-head"><a class="stock-link quick-stock-link" href="' + stockUrl(r) + '" target="_blank" rel="noreferrer" aria-label="開啟 ' + e(r.code + ' ' + r.name) + ' Yahoo奇摩股市技術分析"><b>' + e(r.code + ' ' + r.name) + '</b></a>' + patternButton(e(r.code)) + '<span>報告分類｜' + e(label) + '</span></div><strong class="quick-action" title="依報告快照計算；即時報價不改寫分數、排名或持股動作">報告動作｜' + e(action) + '</strong><div class="quick-prices"><div><small>即時價／報告快照</small><b data-live-quote-price="' + e(r.code) + '">' + displayedPrice + '</b><small class="live-quote-stamp" data-live-quote-stamp="' + e(r.code) + '">' + e(quoteStamp(r)) + '</small></div><div><small>' + e(priceLabel) + '</small><b>' + e(priceText) + '</b></div>' + rankingPreview(r.code,true) + '</div><p class="quick-live-comparison" data-live-quote-comparison="' + e(r.code) + '">' + e(quoteComparison(r, displayedCurrent, holding)) + '</p><p class="quick-reason"><b>報告依據：</b>' + e(reason) + '</p><details><summary>改變條件與完整依據</summary><p>' + e(change) + '</p><p>下次確認：' + e(holding ? v.nextCheck : r.nextCheck || '下一交易日收盤') + '</p><p>' + e(plan) + '</p><button type="button" data-quick-detail="' + e(r.code) + '">查看評分與來源</button></details></article>';
+      return '<article class="quick-card" data-quick-code="' + e(r.code) + '"><div class="quick-card-head"><a class="stock-link quick-stock-link" href="' + stockUrl(r) + '" target="_blank" rel="noreferrer" aria-label="開啟 ' + e(r.code + ' ' + r.name) + ' Yahoo奇摩股市技術分析"><b>' + e(r.code + ' ' + r.name) + '</b></a>' + patternButton(e(r.code)) + '<span>報告分類｜' + e(label) + '</span></div><strong class="quick-action" title="依報告快照計算；即時報價不改寫分數、排名或持股動作">報告動作｜' + e(action) + '</strong><div class="quick-prices"><div><small>即時價／報告快照</small><b data-live-quote-price="' + e(r.code) + '">' + displayedPrice + '</b><small class="live-quote-stamp" data-live-quote-stamp="' + e(r.code) + '">' + e(quoteStamp(r)) + '</small></div><div><small>' + e(priceLabel) + '</small><b>' + e(priceText) + '</b></div>' + rankingPreview(r.code,true) + '</div><p class="quick-live-comparison" data-zone="' + (holding?'':closeZone(displayedCurrent,r.addZone)?.key||'') + '" data-live-quote-comparison="' + e(r.code) + '">' + e(quoteComparison(r, displayedCurrent, holding)) + '</p><p class="quick-reason"><b>報告依據：</b>' + e(reason) + '</p><details><summary>改變條件與完整依據</summary><p>' + e(change) + '</p><p>下次確認：' + e(holding ? v.nextCheck : r.nextCheck || '下一交易日收盤') + '</p><p>' + e(plan) + '</p><button type="button" data-quick-detail="' + e(r.code) + '">查看評分與來源</button></details></article>';
     }).join('') || '<p>查無符合條件的股票。</p>';
     more.hidden = selected.length <= limit;
   }
@@ -5648,7 +5707,10 @@ function installQuickGuide(rows, reportMeta, positionDecisionMeta, e, n, showSco
       if (node.dataset.liveQuoteComparison !== code) return;
       const card = node.closest('.quick-card'), holding = mode.value === 'holding';
       const stock = rows.find(item => String(item.code) === code);
-      if (card && stock) node.textContent = quoteComparison(stock, quote.price, holding);
+      if (card && stock) {
+        node.textContent = quoteComparison(stock, quote.price, holding);
+        node.dataset.zone = holding?'':closeZone(quote.price,stock.addZone)?.key||'';
+      }
     });
     document.querySelectorAll('[data-live-pnl]').forEach(node => {
       if (node.dataset.livePnl !== code) return;

@@ -2654,6 +2654,8 @@ ${earlyUi.entryOpportunities.toString()}
 ${earlyUi.zoneGap.toString()}
 ${earlyUi.volumeText.toString()}
 ${earlyUi.volumeCue.toString()}
+${earlyUi.volumeMeaning.toString()}
+${earlyUi.closeZone.toString()}
 ${stochasticPoints.toString()}
 ${earlyUi.chartBars.toString()}
 ${earlyUi.earlyView.toString()}

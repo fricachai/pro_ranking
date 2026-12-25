@@ -966,3 +966,6 @@ OpenCode 必須依結果回報：
 
 ### 2026-12-25 受控更新與 ETF 圖表補充
 47b8aaa、2d6f4cb 兩次 Actions 成功，受控更新 08:45–08:53 published。12/24 收盤 590 檔。Yahoo 部分 ETF 最新一列收盤為空，另有無配息紀錄者原本略過日線。取既有 Yahoo 日線及交易所同日完整 K 棒供縮圖，不用即時價補值。相同報告可用 --render-existing --refresh-fund-previews 只更新 ETF 圖，必須比對既有標的、行情截止日及線上檔案。已驗 590＋102 檔，詳見 design-qa.md。67 檔舊技術摘要價與圖表不同，已標示，未改原摘要計算或決策。短序列有兩組有效 KD 才畫圖。後續接手查正式 main、當次日誌與 Pages，排程下次自動觸發另驗。
+
+## 2026-12-25 白話量價和承接區
+使用者指定小圖旁交代量能對判讀的用途，區分價格入區與買點。檢索 pro_ranking 買點 量價、PowerShell 中文路徑 編碼，採主 SOP 1777–1783 及編碼防錯。以 a1a714d、12/24 快照、early-signals.classify 及 early-ui.entryOpportunities 為準。成交量比前 20 個交易日平均的差異與股價方向分開，無法單獨決定買賣。藍色為區內含邊界，橘色等條件，綠色僅限符合買點。歷史名單無當前動作。更新器不改，純顯示 --render-existing。量價與邊界測試見 Test-EarlySignals.js，瀏覽器驗證見 design-qa.md。未調整投資規則或驗證績效。PROJECT_ARTIFACT_MAINTENANCE=NOT_APPLICABLE。

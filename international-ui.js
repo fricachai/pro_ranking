@@ -256,7 +256,7 @@ function installQuickGuide(rows, reportMeta, positionDecisionMeta, e, n, showSco
         return `開始分批的條件：${gates.join('、')}；若價格跌破 20 日 EMA（約 ${n(r.technical?.ema20, 2)}）或 ETF／外資持股轉弱，就取消下一批。`;
       })();
       const plan = holding ? `${r.holdingPlan} ${stockFlowText(r)}` : canEnter ? `操作方式：${entryActionText}；${stockFlowText(r)}` : `目前不買。${entryBlockers(r)}；${stockFlowText(r)}`;
-      return '<article class="quick-card" data-quick-code="' + e(r.code) + '"><div class="quick-card-head"><a class="stock-link quick-stock-link" href="' + stockUrl(r) + '" target="_blank" rel="noreferrer" aria-label="開啟 ' + e(r.code + ' ' + r.name) + ' Yahoo奇摩股市技術分析"><b>' + e(r.code + ' ' + r.name) + '</b></a>' + patternButton(e(r.code)) + '<span>報告分類｜' + e(label) + '</span></div><strong class="quick-action" title="依報告快照計算；即時報價不改寫分數、排名或持股動作">報告動作｜' + e(action) + '</strong><div class="quick-prices"><div><small>即時價／報告快照</small><b data-live-quote-price="' + e(r.code) + '">' + displayedPrice + '</b><small class="live-quote-stamp" data-live-quote-stamp="' + e(r.code) + '">' + e(quoteStamp(r)) + '</small></div><div><small>' + e(priceLabel) + '</small><b>' + e(priceText) + '</b></div>' + rankingPreview(r.code,true) + '</div><p class="quick-live-comparison" data-live-quote-comparison="' + e(r.code) + '">' + e(quoteComparison(r, displayedCurrent, holding)) + '</p><p class="quick-reason"><b>報告依據：</b>' + e(reason) + '</p><details><summary>改變條件與完整依據</summary><p>' + e(change) + '</p><p>下次確認：' + e(holding ? v.nextCheck : r.nextCheck || '下一交易日收盤') + '</p><p>' + e(plan) + '</p><button type="button" data-quick-detail="' + e(r.code) + '">查看評分與來源</button></details></article>';
+      return '<article class="quick-card" data-quick-code="' + e(r.code) + '"><div class="quick-card-head"><a class="stock-link quick-stock-link" href="' + stockUrl(r) + '" target="_blank" rel="noreferrer" aria-label="開啟 ' + e(r.code + ' ' + r.name) + ' Yahoo奇摩股市技術分析"><b>' + e(r.code + ' ' + r.name) + '</b></a>' + patternButton(e(r.code)) + '<span>報告分類｜' + e(label) + '</span></div><strong class="quick-action" title="依報告快照計算；即時報價不改寫分數、排名或持股動作">報告動作｜' + e(action) + '</strong><div class="quick-prices"><div><small>即時價／報告快照</small><b data-live-quote-price="' + e(r.code) + '">' + displayedPrice + '</b><small class="live-quote-stamp" data-live-quote-stamp="' + e(r.code) + '">' + e(quoteStamp(r)) + '</small></div><div><small>' + e(priceLabel) + '</small><b>' + e(priceText) + '</b></div>' + rankingPreview(r.code,true) + '</div><p class="quick-live-comparison" data-zone="' + (holding?'':closeZone(displayedCurrent,r.addZone)?.key||'') + '" data-live-quote-comparison="' + e(r.code) + '">' + e(quoteComparison(r, displayedCurrent, holding)) + '</p><p class="quick-reason"><b>報告依據：</b>' + e(reason) + '</p><details><summary>改變條件與完整依據</summary><p>' + e(change) + '</p><p>下次確認：' + e(holding ? v.nextCheck : r.nextCheck || '下一交易日收盤') + '</p><p>' + e(plan) + '</p><button type="button" data-quick-detail="' + e(r.code) + '">查看評分與來源</button></details></article>';
     }).join('') || '<p>查無符合條件的股票。</p>';
     more.hidden = selected.length <= limit;
   }
@@ -324,7 +324,10 @@ function installQuickGuide(rows, reportMeta, positionDecisionMeta, e, n, showSco
       if (node.dataset.liveQuoteComparison !== code) return;
       const card = node.closest('.quick-card'), holding = mode.value === 'holding';
       const stock = rows.find(item => String(item.code) === code);
-      if (card && stock) node.textContent = quoteComparison(stock, quote.price, holding);
+      if (card && stock) {
+        node.textContent = quoteComparison(stock, quote.price, holding);
+        node.dataset.zone = holding?'':closeZone(quote.price,stock.addZone)?.key||'';
+      }
     });
     document.querySelectorAll('[data-live-pnl]').forEach(node => {
       if (node.dataset.livePnl !== code) return;
