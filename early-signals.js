@@ -39,17 +39,32 @@ function classify(bars, hit) {
     trail:bars.slice(-10).map(b=>round(b.c))};
 }
 
+function closedBars(series,code,date,now) {
+    const data=series.filter(b=>Number.isFinite(b.timestamp) && Math.abs(b.timestamp)<1e11).map(b=>({
+      stock_id:code,date:new Date(b.timestamp*1000+28800000).toISOString().slice(0,10),
+      open:b.open,max:b.high,min:b.low,close:b.close,Trading_Volume:b.volume
+    })).filter(b=>b.date<=date);
+    return patterns.normalize(data,code,now);
+}
+
+// ETF previews never enter the stock selection or its coverage count.
+function fundCharts(report,byCode,now=Date.now()) {
+  const date=report.meta.marketDate, funds={};
+  for(const {code} of report.etfIncome?.etfs||[]) {
+    const bars=closedBars(byCode.get(code)||[],code,date,now);
+    if(bars.at(-1)?.date!==date || bars.length<26 || !patterns.analyze(bars)) continue;
+    funds[code]=bars.map(b=>[b.date,b.o,b.h,b.l,b.c,b.v]);
+  }
+  return funds;
+}
+
 function scan(report,byCode,now=Date.now()) {
   const date=report.meta.marketDate, signals={}, picks=[];
   const charts={};
   for (const row of report.ranking) {
     if (row.closeDate!==date || !(row.close>0)) continue;
     const series=byCode.get(row.code)||[];
-    const data=series.filter(b=>Number.isFinite(b.timestamp) && Math.abs(b.timestamp)<1e11).map(b=>({
-      stock_id:row.code,date:new Date(b.timestamp*1000+28800000).toISOString().slice(0,10),
-      open:b.open,max:b.high,min:b.low,close:b.close,Trading_Volume:b.volume
-    })).filter(b=>b.date<=date);
-    const bars=patterns.normalize(data,row.code,now);
+    const bars=closedBars(series,row.code,date,now);
     if (bars.at(-1)?.date!==date || Math.abs(bars.at(-1).c-row.close)>.005) continue;
     const s=classify(bars,patterns.analyze(bars));
     if (!s) continue;
@@ -71,4 +86,4 @@ function restore(html,report) {
   const data=JSON.parse(text);
   return data.date===report.meta.marketDate && data.generatedAt===report.meta.generatedAt ? data : null;
 }
-module.exports={classify,scan,restore};
+module.exports={classify,scan,restore,fundCharts};

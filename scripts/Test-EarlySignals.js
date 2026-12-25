@@ -122,3 +122,25 @@ assert.equal(volumeCue({...signal,ratio:1.1989}),'量平上漲');
 assert.equal(volumeText(1.1989),'1.1989');
 assert.equal(volumeCue({...signal,ratio:3}),'大量上漲');
 console.log('ENTRY_OPPORTUNITIES_V2 PASS');
+
+// KD(9,3,3) starts with 50/50, and a missing candle must not shift the date join.
+const {stochasticPoints,alignedKd}=require('../full-professional-stock-screen');
+const {fundCharts}=require('../early-signals');
+const priceRows=Array.from({length:35},(_,i)=>({
+  timestamp:Date.UTC(2026,9,i+1,2)/1000,open:50,high:100,low:1,close:i===9?100:50.5,volume:i===9?0:100
+}));
+assert.equal(stochasticPoints(priceRows.slice(0,8)).length,0);
+const kd=stochasticPoints(priceRows);
+assert.deepEqual([kd[0].k,kd[0].d],[50,50]);
+assert.ok(Math.abs(kd[1].k-200/3)<1e-9 && Math.abs(kd[1].d-500/9)<1e-9);
+assert.equal(stochasticPoints(Array(9).fill({high:1,low:1,close:1}))[0].k,50);
+const marketDate='2026-11-03';
+const barsMap=new Map([['F',priceRows]]);
+const funds=fundCharts({meta:{marketDate},etfIncome:{etfs:[{code:'F'}]}},barsMap,now);
+assert.equal(funds.F.at(-1)[0],marketDate);
+assert.equal(funds.F.length,33);
+assert.equal(chartBars({funds},'F').at(-1).date,marketDate);
+const aligned=alignedKd(funds,barsMap).F;
+assert.equal(aligned[1].k,kd[2].k);
+assert.equal(aligned.at(-1).d,kd.at(-2).d);
+console.log('SAME_DATE_KD_PASS');

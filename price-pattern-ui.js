@@ -264,7 +264,7 @@ function installPatterns(stocks, funds, reportDate){
   query.oninput=()=>query.setCustomValidity('');
   document.addEventListener('click',ev=>{
     const button=ev.target.closest('[data-pattern],[data-es-code]');
-    if(button) open(button.dataset.pattern||button.dataset.esCode,false,button.matches('.es-item,.es-preview') || !!button.closest('.es-stock-cell'));
+    if(button) open(button.dataset.pattern||button.dataset.esCode,false,button.matches('[data-es-code]') || !!button.closest('.es-stock-cell,.quick-card,.position-card,.pick,#scoreDialog,.etfi-row'));
   });
   $('close').onclick=()=>dialog.close();
   dialog.onclose=()=>{request?.abort();request=null;bars=null};

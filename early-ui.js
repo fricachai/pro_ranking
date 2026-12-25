@@ -81,7 +81,7 @@ function zoneGap(p,z) {
 }
 
 function chartBars(snapshot,code) {
-  const series=snapshot.charts?.[code];
+  const series=snapshot.charts?.[code]??snapshot.funds?.[code];
   // Older reports stored named fields for the scan candidates only.
   if(!Array.isArray(series?.[0])) return series;
   return series.map(([date,o,h,l,c,v])=>({date,o,h,l,c,v}));
@@ -137,24 +137,37 @@ function earlyView(snapshot,rows,meta,guide,esc) {
       const tail=hit.end<bars.length-1 ? `<path d="M${x(hit.end)} ${endY}H124" stroke="${color}" stroke-dasharray="1 2"/>` : '';
       return `<line x1="${x(hit.start)}" y1="${y(line(hit.start))}" x2="${x(hit.end)}" y2="${endY}" stroke="${color}" stroke-width="2" stroke-dasharray="5 2"/>${tail}`;
     }
-    const svg=`<svg class="es-spark" viewBox="0 0 128 66" aria-hidden="true">${candles}${boundary(hit.up,'#bb362f')}${boundary(hit.down,'#245fb3')}</svg>`;
+    const price=`<svg class="es-spark" viewBox="0 0 128 66" aria-hidden="true">${candles}${boundary(hit.up,'#bb362f')}${boundary(hit.down,'#245fb3')}</svg>`;
+    const period=9;
+    const points=snapshot.alignedKd?.[code]??stochasticPoints(bars.map(b=>({high:b.h,low:b.l,close:b.c})),period);
+    const last=points.at(-1);
+    const kdY=v=>(46-v*.4).toFixed(2);
+    function curve(key){
+      const path=points.slice(Math.max(0,start-period+1)).map((p,i)=>
+        `${i?'L':'M'}${x(Math.max(start,period-1)+i)} ${kdY(p[key])}`).join('');
+      return `<path class="es-${key}" d="${path}" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/>`;
+    }
+    const kd=points.length<2 || points.some(p=>!p)?'<span>KD 資料不足</span>':`<span class="es-osc">
+      <svg class="es-kd" viewBox="0 0 128 52" aria-hidden="true">
+        ${[80,20].map(v=>`<line x1="0" x2="128" y1="${kdY(v)}" y2="${kdY(v)}" stroke="#81958e" stroke-dasharray="4 3" stroke-width="1.3"/>`).join('')}
+        ${curve('d')}${curve('k')}
+      </svg><span class="es-upper">80</span><span class="es-lower">20</span></span>
+      <span class="es-values"><span class="es-k">K ${last.k.toFixed(1)}</span><span class="es-d">D ${last.d.toFixed(1)}</span></span>`;
+    const range=`${series[0].date} 至 ${series.at(-1).date}，${series.length} 個交易日`;
+    const short=d=>d.slice(5).replace('-','/');
+    const summary=last?`，KD（9,3,3）K ${last.k.toFixed(1)}、D ${last.d.toFixed(1)}，虛線 80、20`:'，KD 資料不足';
+    const label=esc(range+summary);
+    const svg=`<span class="es-pair" role="img" aria-label="${label}" title="${label}" data-days="${series.length}">
+      ${price}${kd}<span class="es-dates">${short(series[0].date)}–${short(series.at(-1).date)}</span></span>`;
     previews.set(code,svg);
     return svg;
   }
-  function rankingPreview(code) {
-    const s=signals[code];
-    if(!s || !snapshot.charts?.[code]) return '<small class="es-no-chart">缺日 K</small>';
-    const label=esc(code+' '+patternLabel(s)+' · '+detail(s));
-    return `<button type="button" class="es-preview" data-es-code="${esc(code)}" title="${label}" aria-label="${label}，開啟日 K">${thumbnail(code)}</button>`;
-  }
-  function spark(s) {
-    const min=Math.min(...s.trail,s.support), max=Math.max(...s.trail,s.resistance);
-    const y=v=>(31-27*(v-min)/(max-min||1)).toFixed(1);
-    return `<svg class="es-spark" aria-hidden="true" viewBox="0 0 87 35">
-      <path stroke="#bc453a" stroke-dasharray="4 2" d="M1 ${y(s.resistance)}H86"/>
-      <path stroke="#2463b7" stroke-dasharray="4 2" d="M1 ${y(s.support)}H86"/>
-      <polyline fill="none" stroke="#164c42" stroke-width="2" points="${s.trail.map((p,i)=>i*9+2+','+y(p)).join(' ')}"/>
-      <circle cx="83" cy="${y(s.price)}" r="3" fill="#164c42"/></svg>`;
+  function rankingPreview(code,showName=false) {
+    const fund=snapshot.funds?.[code] && detector.analyze(chartBars(snapshot,code));
+    const s=signals[code] || fund;
+    if(!fund && (!s || !snapshot.charts?.[code])) return '<small class="es-no-chart">缺日 K</small>';
+    const label=esc(code+' '+patternLabel(s)+' · '+(fund?date+' ETF 收盤':detail(s)));
+    return `<button type="button" class="es-preview" data-es-code="${esc(code)}" title="${label}" aria-label="${label}，開啟日 K">${showName?`<span class="es-pattern">${esc(s.id?patternLabel(s):'00｜近 20 日區間')}</span>`:''}${thumbnail(code)}</button>`;
   }
   function detail(s) {
     return `${date} 收盤 ${fmt(s.price)}｜${s.name}｜${s.asOf} 支撐 ${fmt(s.support)}、壓力 ${fmt(s.resistance)}｜${volumeCue(s)} ${volumeText(s.ratio)} 倍（前 20 日均量）`;
@@ -165,7 +178,7 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     const label=labels[s.state];
     const title=esc(detail(s));
     return `<button type="button" data-es-code="${esc(code)}" class="es-chip" data-stage="${esc(s.state)}" title="${title}" aria-label="${esc(code)} ${label} ${title}，開啟日 K">
-      <strong>${label}</strong>${card?spark(s):''}<small>撐 ${fmt(s.support)} · 壓 ${fmt(s.resistance)}</small><small>${volumeCue(s)} · ${esc(volumeText(s.ratio))} 倍</small>${card?`<small>${date.slice(5)} 收盤 · ${esc(s.name)}</small><b data-es-live hidden></b>`:''}</button>`;
+      ${card?thumbnail(code):''}<strong>${label}</strong><small>撐 ${fmt(s.support)} · 壓 ${fmt(s.resistance)}</small><small>${volumeCue(s)} · ${esc(volumeText(s.ratio))} 倍</small>${card?`<small>${date.slice(5)} 收盤 · ${esc(s.id?patternLabel(s):'00｜近 20 日區間')}</small><b data-es-live hidden></b>`:''}</button>`;
   }
   function drawBoard() {
     const board=document.getElementById('earlyBoard'), total=Object.keys(signals).length;
@@ -201,7 +214,7 @@ function earlyView(snapshot,rows,meta,guide,esc) {
       <p>本站用低於 0.8 倍表示量縮，0.8 至未滿 1.2 倍為量平，1.2 倍起為放量，3 倍起為大量。以上是顯示門檻，未經勝率回測。</p>
       <p><b>符合買點</b> 須通過原系統 A 級與資料健康門檻，報告參考價、收盤價均在承接區內，且 16 型出現支撐反彈、逼近壓力或當日帶量突破。近 5 日曾測試支撐並守住、當天收紅上漲，突破量至少 1.2 倍，排除漲幅過大。</p>
       <p><b>接近買點</b> 限 A 或 B 級、守住支撐且距承接區不超過 4%。排除已跌破、回穿、漲幅過大、重大風險及減碼訊號。也可用 20 日區間觀察，尚未確認型態。距承接區百分比越小越前面，區內為零。同距離依序看 A 級、型態轉強、具名型態與原排名。提示只列其中一項待確認條件。</p>
-      <p>差額是收盤到承接區最近邊界的距離，百分比以收盤為分母。盤中另以最新成交價計算，不變更收盤資格。縮圖與點開的日 K 使用同一份 Yahoo 行情。紅線為壓力、藍線為支撐，點線延伸事件日價位。</p></details></div>
+      <p>差額是收盤到承接區最近邊界的距離，百分比以收盤為分母。盤中另以最新成交價計算，不變更收盤資格。縮圖與點開的日 K 使用同一份 Yahoo 行情。下圖的 K（藍）與 D（橘）採 9、3、3 參數，與上圖逐日對齊，兩條虛線分別標示 80 和 20。紅線為壓力、藍線為支撐，點線延伸事件日價位。</p></details></div>
       <div class="es-help" id="es-update-info" hidden>週一至週五 09:15、每天 18:00 自動更新。手動更新請在已設定的 Windows 電腦桌面雙擊「更新全部個股」，即可直接啟動同一排程。抓取、驗證及發布需要數分鐘，請稍後點「查看最新版」核對報告時間。</div>
       ${historical?`<div class="es-expired" role="status">報告已過期，請先更新。下列為 ${esc(date)} 收盤的歷史名單，暫停今日買點判斷。</div>`:''}
       <div class="es-help">先列符合買點，再依收盤距承接區的百分比由小到大排列。報告價與盤中成交另列。</div>

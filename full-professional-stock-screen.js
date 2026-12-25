@@ -439,9 +439,8 @@ function rsi(values, period = 14) {
   return 100 - 100 / (1 + gain / loss);
 }
 
-function stochasticKd(rows, period = 9) {
-  const valid = rows.filter(row => Number.isFinite(row.high) && Number.isFinite(row.low) && Number.isFinite(row.close));
-  if (valid.length < period + 2) return null;
+// Smooth the full series before trimming either chart to the detected pattern.
+function stochasticPoints(valid, period = 9) {
   let k = 50;
   let d = 50;
   const points = [];
@@ -454,6 +453,29 @@ function stochasticKd(rows, period = 9) {
     d = (2 * d + k) / 3;
     points.push({ k, d, j: 3 * k - 2 * d, rsv });
   }
+  return points;
+}
+
+// A valid HLC may lack the open or volume required for a chart candle.
+// Preserve the report's smoothing history in that case, then join by Taipei date.
+function alignedKd(charts, byCode) {
+  const overrides = {};
+  for (const [code,bars] of Object.entries(charts)) {
+    const raw = byCode.get(code);
+    if (!raw || raw.length === bars.length) continue;
+    const points = stochasticPoints(raw);
+    const daily = new Map(points.map(({k,d},i) => [
+      new Date(raw[i+8].timestamp*1000+28800000).toISOString().slice(0,10), {k,d}
+    ]));
+    overrides[code] = bars.slice(8).map(([date]) => daily.get(date));
+  }
+  return overrides;
+}
+
+function stochasticKd(rows, period = 9) {
+  const valid = rows.filter(row => Number.isFinite(row.high) && Number.isFinite(row.low) && Number.isFinite(row.close));
+  if (valid.length < period + 2) return null;
+  const points = stochasticPoints(valid, period);
   const last = points.length - 1;
   let goldenIndex = -1;
   let deathIndex = -1;
@@ -2091,6 +2113,7 @@ function buildHtml(report, snapshot = earlySignals.scan(report,new Map())) {
       <div class="pick-head"><span class="rank">${index + 1}</span><div><h3><a class="stock-link" href="${yahooTechnicalUrl(row.code, row.market)}" target="_blank" rel="noreferrer" title="開啟 ${escapeHtml(row.name)} Yahoo技術分析">${escapeHtml(row.code)} ${escapeHtml(row.name)}</a>${patternButton(escapeHtml(row.code))}</h3><p>${escapeHtml(row.market === 'TPEX' ? '上櫃' : '上市')}｜${escapeHtml(row.industry)}</p></div><strong class="primary-score"><small>中期排名分</small>${scoreLink(row)}</strong></div>
       <div class="decision-strip"><span><small>建立新部位</small><b data-pg-entry="${escapeHtml(row.code)}">${escapeHtml(row.entryAction)}</b></span><span class="state-${escapeHtml(row.holdingState)}"><small>已經持有</small><b>${escapeHtml(row.holdingAction)}</b></span></div>
       ${horizonScoreStripHtml(row)}
+      <div class="es-pick-preview" data-es-preview="${escapeHtml(row.code)}"></div>
       <div class="metrics"><span>${escapeHtml(report.meta.priceLabel || '最新報價')}<b>${fmt(row.livePrice ?? row.close, 2)}</b></span><span>資料健康<b>${fmt(row.dataHealth?.score, 0)}% ${escapeHtml(row.dataHealth?.status || '')}${row.dataHealth?.comparisonStatus === '部分可比' ? '／部分可比' : ''}</b></span><span>本益比<b>${fmt(row.valuation.pe)}</b></span><span>RSI／K／D<b>${fmt(row.technical.rsi14, 0)}／${fmt(row.technical.kdK, 0)}／${fmt(row.technical.kdD, 0)}</b></span></div>
       <label class="position-toggle"><input type="checkbox" data-position-toggle="${escapeHtml(row.code)}"> <span>我已開始布局，持續追蹤</span></label>
       <dl><dt>值得布局的理由</dt><dd>${escapeHtml(row.thesis)}</dd><dt>市場可能已經反映的部分</dt><dd>${escapeHtml(row.pricedIn)}</dd><dt>市場可能低估的地方</dt><dd>${escapeHtml(row.possibleUnderestimate)}</dd><dt>最先要注意的風險</dt><dd>${escapeHtml(row.rejectionReasons[0] || '目前未觸發硬性風險，但仍不適合一次買足。')}</dd><dt>尚未持有怎麼做</dt><dd>${escapeHtml(row.entryPlan)}</dd><dt>已經持有怎麼做</dt><dd>${escapeHtml(row.holdingPlan)}</dd></dl>
@@ -2385,7 +2408,7 @@ ${staleEtfNotice}
 </main>
 ${patternFile('price-pattern-dialog.html')}
 <script type="application/json" id="early-snapshot">${signalJson}</script>
-<dialog class="score-dialog" id="scoreDialog" aria-labelledby="scoreDialogTitle"><div class="score-dialog-shell"><header class="score-dialog-head"><div><h2 id="scoreDialogTitle">股票評分明細</h2><p id="scoreDialogSub">短／中／長期分數、資料健康度、判斷數據與來源</p></div><button class="score-close" id="scoreClose" type="button" title="關閉評分明細" aria-label="關閉評分明細">&times;</button></header><div class="score-dialog-body" id="scoreDialogBody"></div></div></dialog>
+<dialog class="score-dialog" id="scoreDialog" aria-labelledby="scoreDialogTitle"><div class="score-dialog-shell"><header class="score-dialog-head"><div><h2 id="scoreDialogTitle">股票評分明細</h2><p id="scoreDialogSub">短／中／長期分數、資料健康度、判斷數據與來源</p></div><div id="scorePreview"></div><button class="score-close" id="scoreClose" type="button" title="關閉評分明細" aria-label="關閉評分明細">&times;</button></header><div class="score-dialog-body" id="scoreDialogBody"></div></div></dialog>
 </div>
 <script>
 const patternButton=${patternButton.toString()};
@@ -2578,7 +2601,8 @@ function renderPositionSummary(items){
    scoreDialogTitle.textContent=r.code+' '+r.name+'｜三時間尺度評分';scoreDialogSub.textContent=r.industry+' · 中期排名第 '+r.rank;
    scoreDialogBody.innerHTML='<div class="score-dates"><span>ETF '+e(reportMeta.etfDate)+'</span><span>法人買賣超 '+e(reportMeta.institutionalDate)+'</span><span>外資持股 '+e(reportMeta.foreignHoldingDate)+'</span><span>價量／估值 '+e(reportMeta.marketDate)+'</span></div><div class="score-summary"><div><span>短期時機</span><b>'+n(h.short&&h.short.score,0)+'</b></div><div class="is-primary"><span>中期研究／排名主軸</span><b>'+n(h.medium&&h.medium.score,0)+'</b></div><div><span>長期初篩</span><b>'+n(h.long&&h.long.score,0)+'</b></div><div><span>資料健康</span><b>'+n(health.score,0)+'% '+e(health.status||'')+(health.comparisonStatus==='部分可比'?'／部分可比':'')+'</b></div></div>'+healthNotice+'<div class="decision-strip"><span><small>尚未持有</small><b>'+reportEntryText(r)+'</b></span><span class="state-'+e(r.holdingState)+'"><small>已經持有</small><b>'+e(r.holdingAction)+'</b></span></div><div class="score-judgment"><b>今天動作：</b>'+e(r.todayAction||'依持股決策總覽確認')+'<br><b>下一次確認：</b>'+e(r.nextCheck||'每個交易日收盤後')+'</div><label class="position-toggle"><input type="checkbox" data-position-toggle="'+e(r.code)+'"> <span>我已開始布局，持續追蹤</span></label><div class="score-tabs" role="tablist" aria-label="時間尺度評分明細"><button type="button" role="tab" data-score-tab="short" aria-selected="false">短期時機</button><button type="button" role="tab" data-score-tab="medium" aria-selected="true" class="is-active">中期研究／排名主軸</button><button type="button" role="tab" data-score-tab="long" aria-selected="false">長期初篩</button></div><div id="scoreTabPanel" role="tabpanel"></div><div class="cross-horizon-reading"><b>跨時間尺度解讀（研究解讀，不覆蓋今天動作）</b><p>'+e(crossHorizonReading(h))+'</p></div>'+eventsHtml+'<div class="score-judgment"><b>已持有部位：</b>'+e(r.holdingPlan)+'<br><b>最先注意的風險：</b>'+e(risks)+'</div><p class="score-formula">三個頁籤只切換既有分數的解釋內容，不改變排名、建立新部位、已持有動作、今天動作或硬性門檻。資料健康度只判斷研究是否可採用，不進入任何分數或乘數。</p>';
    scoreTab(initialTab);
-  scoreDialogTitle.innerHTML='<a class="stock-link" href="'+stockUrl(r.code,r.market)+'" target="_blank" rel="noreferrer" aria-label="開啟 '+e(r.code)+' '+e(r.name)+' Yahoo奇摩股市技術分析">'+e(r.code)+' '+e(r.name)+'</a>'+patternButton(e(r.code))+'｜三時間尺度評分';
+  scoreDialogTitle.innerHTML='<a class="stock-link" href="'+stockUrl(r.code,r.market)+'" target="_blank" rel="noreferrer" aria-label="開啟 '+e(r.code)+' '+e(r.name)+' Yahoo奇摩股市技術分析">'+e(r.code)+' '+e(r.name)+'</a>'+patternButton(e(r.code))+'<span class="es-score-label">三時間尺度評分</span>';
+  document.getElementById('scorePreview').innerHTML=early.rankingPreview(r.code);
   syncPositionChecks();if(!scoreDialog.open)scoreDialog.showModal();if(updateHash&&history.replaceState)history.replaceState(null,'','#score-'+encodeURIComponent(r.code));
 }
 function setupTableScroller(wrap,scroll,sizer,table,leftButton,rightButton){let syncing=false;const syncWidth=()=>{sizer.style.width=table.scrollWidth+'px';scroll.scrollLeft=wrap.scrollLeft};scroll.addEventListener('scroll',()=>{if(syncing)return;syncing=true;wrap.scrollLeft=scroll.scrollLeft;requestAnimationFrame(()=>{syncing=false})});wrap.addEventListener('scroll',()=>{if(syncing)return;syncing=true;scroll.scrollLeft=wrap.scrollLeft;requestAnimationFrame(()=>{syncing=false})});leftButton.addEventListener('click',()=>wrap.scrollBy({left:-Math.max(320,wrap.clientWidth*.75),behavior:'smooth'}));rightButton.addEventListener('click',()=>wrap.scrollBy({left:Math.max(320,wrap.clientWidth*.75),behavior:'smooth'}));window.addEventListener('resize',syncWidth);requestAnimationFrame(syncWidth);return syncWidth}
@@ -2630,6 +2654,7 @@ ${earlyUi.entryOpportunities.toString()}
 ${earlyUi.zoneGap.toString()}
 ${earlyUi.volumeText.toString()}
 ${earlyUi.volumeCue.toString()}
+${stochasticPoints.toString()}
 ${earlyUi.chartBars.toString()}
 ${earlyUi.earlyView.toString()}
 let early;
@@ -2637,12 +2662,12 @@ function startApp(){
   early=earlyView(JSON.parse(document.getElementById('early-snapshot').textContent),rows,reportMeta,guide,e);
   early.drawBoard();
   document.getElementById('earlyFilter').onchange=draw;
-  document.querySelectorAll('[data-es-preview]').forEach(slot=>{slot.innerHTML=early.rankingPreview(slot.dataset.esPreview)});
+  document.querySelectorAll('[data-es-preview]').forEach(slot=>{slot.innerHTML=early.rankingPreview(slot.dataset.esPreview,slot.classList.contains('es-fund-preview'))});
   document.querySelectorAll('[data-es-top]').forEach(cell=>{cell.innerHTML=early.chip(cell.dataset.esTop)});
   installPageJumpNav();if(!scrollersInitialized){syncTop30ScrollWidth=setupTableScroller(top30TableWrap,top30TopScroll,top30TopScrollSizer,top30Table,document.getElementById('top30ScrollLeft'),document.getElementById('top30ScrollRight'));syncFullScrollWidth=setupTableScroller(tableWrap,topScroll,topScrollSizer,fullTable,document.getElementById('scrollLeft'),document.getElementById('scrollRight'));scrollersInitialized=true}renderPositions();draw();syncPositionChecks();const initialScore=location.hash.startsWith('#score-')?decodeURIComponent(location.hash.slice(7)):'';if(initialScore)openScore(initialScore,false)}function bootstrap(){if(appStarted)return;appStarted=true;document.querySelectorAll('[data-pg-entry]').forEach(el=>{
     const row=rows.find(item=>item.code===el.dataset.pgEntry);
     if(row){el.innerHTML=reportEntryText(row);el.title='報告新買條件：'+row.entryAction+'。'+guide.entry(row,reportMeta).why}
-  });installPatterns(rows,${patternFunds},reportMeta.etfDate);startApp();installQuickGuide(rows,reportMeta,positionDecisionMeta,e,n,openScore)}function handleLoginSubmit(event){event.preventDefault();const username=loginUsername.value.trim();const password=loginPassword.value;const authorized=AUTH_ACCOUNTS.some(account=>username===account.username&&password===account.password);if(!authorized){setLoginStatus('帳號或密碼錯誤。','error');loginPassword.value='';loginPassword.focus();return}persistAuth(rememberLogin.checked);setLoginStatus('登入成功。');setGateLocked(false);bootstrap()}function handleLogout(){clearAuth();setGateLocked(true);setLoginStatus('請輸入帳號與密碼。');loginPassword.value='';loginUsername.focus()}
+  });installPatterns(rows,${patternFunds},reportMeta.etfDate);startApp();installQuickGuide(rows,reportMeta,positionDecisionMeta,e,n,openScore,early.rankingPreview)}function handleLoginSubmit(event){event.preventDefault();const username=loginUsername.value.trim();const password=loginPassword.value;const authorized=AUTH_ACCOUNTS.some(account=>username===account.username&&password===account.password);if(!authorized){setLoginStatus('帳號或密碼錯誤。','error');loginPassword.value='';loginPassword.focus();return}persistAuth(rememberLogin.checked);setLoginStatus('登入成功。');setGateLocked(false);bootstrap()}function handleLogout(){clearAuth();setGateLocked(true);setLoginStatus('請輸入帳號與密碼。');loginPassword.value='';loginUsername.focus()}
  [search,bucket,sector,positionOnly].forEach(el=>el.addEventListener('input',draw));exportPositionsButton.addEventListener('click',exportPositions);importPositionsButton.addEventListener('click',()=>{importPositionsFile.value='';importPositionsFile.click()});importPositionsFile.addEventListener('change',()=>{const file=importPositionsFile.files&&importPositionsFile.files[0];if(file)importPositionsBackup(file)});document.addEventListener('change',event=>{const toggle=event.target.closest('[data-position-toggle]');if(toggle){setPosition(toggle.dataset.positionToggle,toggle.checked);return}const cost=event.target.closest('[data-position-cost]');if(cost&&positions[cost.dataset.positionCost]){const value=Number(cost.value);if(Number.isFinite(value)&&value>0){positions[cost.dataset.positionCost].entryPrice=value;savePositions();renderPositions()}}});document.addEventListener('click',event=>{const sort=event.target.closest('[data-table-sort]');if(sort){event.preventDefault();setTableSort(sort.dataset.tableSort);return}const tab=event.target.closest('[data-score-tab]');if(tab&&document.getElementById('scoreTabPanel')){event.preventDefault();if(tab.dataset.scoreCode){openScore(tab.dataset.scoreCode,true,tab.dataset.scoreTab||'medium')}else scoreTab(tab.dataset.scoreTab||'medium');return}const link=event.target.closest('[data-score-code]');if(!link)return;event.preventDefault();openScore(link.dataset.scoreCode,true,link.dataset.scoreTab||'medium')});document.getElementById('scoreClose').addEventListener('click',()=>scoreDialog.close());scoreDialog.addEventListener('click',event=>{if(event.target===scoreDialog)scoreDialog.close()});scoreDialog.addEventListener('close',()=>{if(location.hash.startsWith('#score-'))history.replaceState(null,'',location.pathname+location.search)});loginForm.addEventListener('submit',handleLoginSubmit);logoutButton.addEventListener('click',handleLogout);if(hasStoredAuth()){setGateLocked(false);bootstrap()}else{setGateLocked(true);setLoginStatus('請輸入帳號與密碼。');loginUsername.focus()}
 ${internationalUi.installQuickGuide.toString()}
 </script></body></html>`;
@@ -2795,8 +2820,9 @@ async function main() {
     () => fetchMacroOverlay(twseDailyRows, twseSecuritiesRows),
     'macro overlay sources'
   );
+  const fundDaily = new Map();
   const etfIncomePromise = startRequiredTask(
-    () => etfIncomePlanner.computeEtfIncomeData(etfIncomePlanner.buildCandidateUniverse(data.etfs)),
+    () => etfIncomePlanner.computeEtfIncomeData(etfIncomePlanner.buildCandidateUniverse(data.etfs), {onDaily:(code,bars)=>fundDaily.set(code,bars)}),
     'ETF income planner (B-level Yahoo dividend/performance)'
   );
   const details = await mapLimit(stockEntries, 16, async ([code], index) => {
@@ -3258,7 +3284,10 @@ async function main() {
   const htmlPath = path.join(OUT_DIR, `full-professional-screen-${dateSlug}.html`);
   fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2), 'utf8');
   fs.writeFileSync(csvPath, buildCsv(ranking), 'utf8');
-  const html = buildHtml(report,earlySignals.scan(report,ohlcByCode));
+  const snapshot = earlySignals.scan(report,ohlcByCode);
+  snapshot.funds = earlySignals.fundCharts(report,fundDaily);
+  snapshot.alignedKd = alignedKd(snapshot.charts,ohlcByCode);
+  const html = buildHtml(report,snapshot);
   fs.writeFileSync(htmlPath, html, 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'latest.json'), JSON.stringify(report, null, 2), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'latest.html'), html, 'utf8');
@@ -3284,7 +3313,9 @@ async function renderExistingReport() {
   if (process.argv.includes('--refresh-patterns')) {
     const series = await mapLimit(report.ranking, 8, r=>fetchYahooOhlc(r.code,r.market));
     const byCode = new Map(report.ranking.map((r,i)=>[r.code,Array.isArray(series[i])?series[i]:[]]));
-    snapshot = earlySignals.scan(report,byCode);
+    snapshot = {...earlySignals.scan(report,byCode), funds:snapshot?.funds};
+    for (const [code,bars] of byCode) byCode.set(code,barsThroughClose(bars,snapshot.date));
+    snapshot.alignedKd = alignedKd(snapshot.charts,byCode);
     if (Object.keys(snapshot.signals).length < report.ranking.length*.95)
       throw new Error('日 K 有效覆蓋率未達 95%，保留既有頁面');
   }
@@ -3342,6 +3373,8 @@ if (require.main === module) {
 
 module.exports = {
   barsThroughClose,
+  stochasticPoints,
+  alignedKd,
   buildHtml,
   fetchMacroOverlay,
   positionDecision,

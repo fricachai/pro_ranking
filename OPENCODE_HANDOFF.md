@@ -959,3 +959,7 @@ OpenCode 必須依結果回報：
 
 ## 2026-12-23 前 30 名與完整排名股票欄縮圖
 搜尋 pro_ranking 股票欄 縮圖，讀專案 SOP 表格與手機介面防踩坑及事件日固定線說明。保留固定欄、水平捲動與原 Yahoo 連結。依使用者截圖，股票欄右側共用 07 的縮圖，點圖或同欄日 K 先讀同一行情。早期僅 07 候選資料不適用，重繪舊版須 --render-existing --refresh-patterns。以 9057d9e 的 12/22 報告重抓行情，588/588 日 K，signals 與 picks 逐一比對一致。Edge 390、1050、1440 實測 30 與 588 張、搜尋、排序、07 篩選、固定欄、兩表日 K 與光洋科 03、81.58、74.35。Node EarlySignals、PricePatterns、PriceGuide、PositionDecisionRules 通過。發布後同步 pro_ranking-update。
+
+## 2026-12-25 全站日 K 與 KD 縮圖
+檢索 pro_ranking 形態 縮圖、PowerShell 中文路徑 編碼。讀專案 SOP 12/23 同源日 K、排程發布及中文編碼防錯。以 b4b70b9、當次截圖與使用者決策為準。04 右側、06 日 K 下方、07／08、評分與精選共用同期間曲線和 80、20。01 單值圖保留，02 重新產生時取既有 ETF 行情，不補假 K 棒。保留評分、名次與部位規則。沿用正式 KD 平滑，完整產生時遇 HLC 與有效 K 棒數量不同，按日期配對。舊快照缺完整歷史，不能冒充最新報告。
+本機 UI 測試見 design-qa.md，來源與檢核見 scripts/Test-EarlySignals.js。12/23 失敗推送已保留獨立分支，排程 main 回到遠端基準。發布後以受控更新器完整抓取，核對 Actions、兩個網址、日期與圖表。未執行交易績效測試。PROJECT_ARTIFACT_MAINTENANCE=NOT_APPLICABLE。

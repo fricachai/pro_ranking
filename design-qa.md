@@ -468,3 +468,16 @@ Final result: passed
 - Automated checks: `node --check full-professional-stock-screen.js`、`Test-PositionDecisionRules.js`（POSITION_DECISION_RULES_PASS）、`Test-InternationalContext.js`（INTERNATIONAL_CONTEXT_TESTS=PASS）、`Test-OpenCodeHandoff.ps1 -SkipOpenCode -SkipLive -AllowDirty`（HANDOFF_READY=true）。
 
 Final result: passed
+
+## 2026-12-25 日 K 型態與 KD 縮圖
+
+| 來源畫面 | 實作與實測 |
+|---|---|
+| 04 承接區右側留白 | 右側顯示實際日 K、原型態線、下方同期間 K/D 與 80、20 虛線。窄卡左欄上下排列價格。 |
+| 06 原有短折線 | 日 K 控制列下改用共用圖，保留支撐、壓力、量價、狀態與追蹤控制。 |
+| 07、08 固定股票欄與掃描 | 共用交易日座標，保留代號、Yahoo 連結與原排序。 |
+| 02 與評分視窗 | ETF 有完整日線才加圖，測試資料獨立。評分視窗手機標題曾被縮圖拆開，改成獨立欄後複查。 |
+
+Edge 本機隔離測試 360、390×844、1050、1440、1880 寬。12/22 快照 588 檔、前 30 與 7 張掃描卡，檢查 SVG 的寬度、上下位置、點數、數值、刻度虛線及無頁面水平溢出。搜尋、篩選、排序、模擬追蹤、開關明細、40／80／120 日切換通過。390、1050、1440 的 ETF 模擬日線與評分視窗測試通過。主控台錯誤與警告均 0。未使用個人帳號或持股。歷史快照僅含有效 K 棒，新完整更新另依日期對齊報告的高低收序列，實際資料覆蓋以當次更新為準。
+
+Final result: passed

@@ -277,7 +277,7 @@ async function computeEtfIncomeData(etfCodes, options = {}) {
       let timing = null;
       if (records.length) {
         try {
-          const ind = await fetchDailyIndicators(code, market);
+          const ind = await fetchDailyIndicators(code, market, options.onDaily);
           timing = buildTiming({
             price,
             upcomingExDate: upcomingExDate ? upcomingExDate.exDate.slice(0, 10) : null
@@ -382,7 +382,7 @@ function planAllocation(etfs, allocations, totalCapital) {
 
 /* 抓取 1 年日K並計算技術指標（EMA20／EMA60／RSI14／標準KD9,3,3／乖離），
    用真實最高、最低、收盤價，與個股報告同規則。 */
-async function fetchDailyIndicators(code, market = 'TW') {
+async function fetchDailyIndicators(code, market = 'TW', onDaily) {
   const suffix = market === 'TWO' ? 'TWO' : 'TW';
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${code}.${suffix}?range=1y&interval=1d`;
   const text = await fetchText(url);
@@ -390,6 +390,10 @@ async function fetchDailyIndicators(code, market = 'TW') {
   const res = j?.chart?.result && j.chart.result[0];
   if (!res || !res.timestamp || !res.indicators?.quote?.[0]) throw new Error('日K回應結構異常');
   const q = res.indicators.quote[0];
+  // Retain the original, date-aligned OHLCV for the report without a second request.
+  if (onDaily) onDaily(code, res.timestamp.map((timestamp,i)=>({
+    timestamp, open:q.open?.[i], high:q.high?.[i], low:q.low?.[i], close:q.close?.[i], volume:q.volume?.[i]
+  })));
   const closes = [], highs = [], lows = [];
   for (let i = 0; i < res.timestamp.length; i++) {
     if (Number.isFinite(q.close[i])) closes.push(q.close[i]);
@@ -696,6 +700,7 @@ function etfRowHtml(x) {
       <div class="etfi-title"><b>${e(x.code)} ${e(x.name)}</b><button type="button" data-pattern="${e(x.code)}" aria-label="查看 ${e(x.code)} 日 K 型態">日 K</button>${freqMark}<span class="etfi-cat">${e(x.category)}${x.market === 'TWO' ? '·上櫃' : ''}</span></div>
       <div class="etfi-price">現價 <b>${n(x.price, 2)}</b><small>${e(x.lastExDate ? '最近除息 ' + x.lastExDate : '')}${e(x.upcomingExDate ? '｜即將除息 ' + x.upcomingExDate : '')}</small></div>
     </div>
+    <div class="es-fund-preview" data-es-preview="${e(x.code)}"></div>
     <div class="etfi-metrics">
       <span class="etfi-metric"><small>近12個月每單位配息</small><b>${n(x.cashPerUnit12m, 3)} 元</b></span>
       <span class="etfi-metric"><small>現金殖利率（近12月）</small>${yieldHtml}</span>
