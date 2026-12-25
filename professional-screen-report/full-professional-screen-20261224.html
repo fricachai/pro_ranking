@@ -4,14 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
 <title>ETF持有普通股多因子研究報告</title>
 <style>
-:root{--ink:#16221c;--muted:#5d6a63;--line:#d9e0db;--paper:#f3f7f4;--white:#fff;--green:#14603f;--green-deep:#0d3f2b;--green-soft:#eaf3ee;--gold:#c9a85b;--gold-soft:#fbf4e2;--red:#a13b32;--amber:#96670f;--blue:#255f85;--radius:10px;--radius-lg:16px;--shadow:0 6px 20px rgba(18,37,29,.08);--shadow-hover:0 12px 28px rgba(18,37,29,.15);--ring:0 0 0 3px rgba(201,168,91,.4)}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:0}a{color:var(--blue)}.stock-link{color:#174f73;text-decoration:none}.stock-link:hover,.stock-link:focus-visible{text-decoration:underline;text-underline-offset:3px}.pick h3 .stock-link::after{content:' ↗';font-size:.72em;font-weight:600}header{background:linear-gradient(135deg,#0d3f2b 0%,#14603f 55%,#1b7a52 100%);color:#fff;padding:36px max(24px,calc((100vw - 1240px)/2)) 32px;border-bottom:5px solid #c9a85b;position:relative;overflow:hidden}header::after{content:'';position:absolute;inset:0;background:radial-gradient(900px 280px at 85% -40%,rgba(201,168,91,.28),transparent 62%);pointer-events:none}header h1{font-size:clamp(28px,4vw,44px);margin:0 0 10px;letter-spacing:0;position:relative}header p{margin:5px 0;color:#d8e6df;line-height:1.6;position:relative}.header-row{position:relative;z-index:1}.header-status{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(4px);color:#eef6f1;font-size:12.5px;line-height:1.5}.freeze-details{position:relative;z-index:1;margin-top:14px}.freeze-details>summary{color:#cfe2d8;font-size:12.5px;cursor:pointer}.freeze{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:14px}.freeze b{color:#fff}main{max-width:1240px;margin:auto;padding:26px 24px 70px}.warning{border-left:5px solid var(--amber);background:#fff8e6;padding:16px 18px;margin-bottom:24px;line-height:1.7}.quote-phase-banner{display:flex;gap:12px;align-items:flex-start;margin-bottom:24px;padding:15px 18px;border:1px solid #b8c9c0;border-left:6px solid var(--green);background:#f1f7f4;line-height:1.65}.quote-phase-banner.is-intraday{border-left-color:var(--amber);background:#fff8e7}.quote-phase-banner b{flex:0 0 auto}.section{margin:30px 0}.section h2{font-size:23px;margin:0 0 8px}.section-lead{color:var(--muted);margin:0 0 18px;line-height:1.65}.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pick{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:18px;min-width:0}.pick-head{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px}.pick-head .rank{width:32px;height:32px;display:grid;place-items:center;background:#c9a85b;color:#12251d;font-weight:800}.pick h3{font-size:20px;margin:0}.pick h3+p{font-size:13px;color:var(--muted);margin:4px 0 0}.pick-head .primary-score{display:grid;gap:2px;text-align:right;color:var(--green)}.pick-head .primary-score small{color:var(--muted);font-size:10px;font-weight:700}.pick-head .primary-score .score-link{font-size:25px}.horizon-score-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;border:1px solid var(--line);border-radius:5px;background:#fff;overflow:hidden}.horizon-score-strip span{padding:9px 10px;text-align:center}.horizon-score-strip span+span{border-left:1px solid var(--line)}.horizon-score-strip .is-primary{background:#edf7f1}.horizon-score-strip small,.horizon-score-strip em{display:block;color:var(--muted);font-size:10px;font-style:normal}.horizon-score-strip b{display:block;margin-top:2px;font-size:20px}.horizon-score-strip em{margin-top:2px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}.metrics span{font-size:11px;color:var(--muted);border-right:1px solid var(--line)}.metrics span:last-child{border:0}.metrics b{display:block;color:var(--ink);font-size:15px;margin-top:3px}.pick dl{margin:0}.pick dt{font-size:12px;text-transform:uppercase;color:var(--green);font-weight:800;margin-top:12px}.pick dd{margin:3px 0 0;line-height:1.58;font-size:14px}.flow{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.flow span{font-size:12px;background:#eef3f0;padding:5px 7px;border-radius:3px}.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff}.summary-grid div{padding:16px;border-right:1px solid var(--line)}.summary-grid div:last-child{border:0}.summary-grid b{display:block;font-size:25px;color:var(--green);margin-bottom:4px}.summary-grid span{font-size:13px;color:var(--muted)}.table-wrap{overflow:auto;border:1px solid var(--line);background:#fff}table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;white-space:nowrap}th,td{padding:10px 11px;border-bottom:1px solid #e7ebe8;text-align:right}th{position:sticky;top:0;background:#edf2ef;color:#35433d;z-index:1}th:nth-child(2),td:nth-child(2),th:last-child,td:last-child{text-align:left}tr:hover td{background:#f7faf8}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.filters input,.filters select{height:38px;border:1px solid #bfc9c3;background:#fff;padding:0 10px;font:inherit;border-radius:3px}.filters input{min-width:240px}.table-scroll-tools{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:8px;padding:7px 0;background:var(--paper)}.scroll-button{width:38px;height:38px;border:1px solid #aebbb4;background:#fff;color:var(--ink);font:700 20px/1 sans-serif;border-radius:4px;cursor:pointer}.scroll-button:hover,.scroll-button:focus-visible{background:#e9f0ec;border-color:var(--green)}.top-scroll{height:18px;overflow-x:auto;overflow-y:hidden;border:1px solid #c9d2cd;background:#fff}.top-scroll-sizer{height:1px}.top-scroll,.full-table-wrap{scrollbar-color:#71857a #edf2ef;scrollbar-width:auto}.top-scroll::-webkit-scrollbar,.full-table-wrap::-webkit-scrollbar{height:14px;width:12px}.top-scroll::-webkit-scrollbar-track,.full-table-wrap::-webkit-scrollbar-track{background:#edf2ef}.top-scroll::-webkit-scrollbar-thumb,.full-table-wrap::-webkit-scrollbar-thumb{background:#71857a;border:3px solid #edf2ef;border-radius:7px}.full-table-wrap{max-height:72vh;overscroll-behavior:contain}.full-table{min-width:1880px}.full-table th:nth-child(1),.full-table td:nth-child(1){position:sticky;left:0;min-width:54px;width:54px;background:#fff;z-index:3}.full-table th:nth-child(2),.full-table td:nth-child(2){position:sticky;left:54px;min-width:178px;background:#fff;z-index:3;box-shadow:5px 0 7px -7px #425048}.full-table thead th:nth-child(1),.full-table thead th:nth-child(2){background:#edf2ef;z-index:6}.full-table tbody tr:hover td:nth-child(1),.full-table tbody tr:hover td:nth-child(2){background:#f7faf8}.method{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}.method article{background:#fff;border-top:3px solid var(--green);padding:18px}.method h3{margin:0 0 10px;font-size:17px}.method p,.method li{line-height:1.7;color:#3f4b46}.weights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.weights span{background:#eef3f0;padding:10px}.weights b{display:block;font-size:19px}.sources{columns:2;line-height:1.8}.small{font-size:12px;color:var(--muted)}.tag-A{color:var(--green);font-weight:700}.tag-B{color:var(--amber);font-weight:700}.tag-C,.tag-D{color:var(--red);font-weight:700}@media(max-width:950px){.picks{grid-template-columns:1fr}.summary-grid{grid-template-columns:repeat(2,1fr)}.method{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){main{padding:18px 12px 50px}header{padding:26px 16px}.quote-phase-banner{display:block}.summary-grid{grid-template-columns:1fr}.summary-grid div{border-right:0;border-bottom:1px solid var(--line)}.filters input{min-width:100%}.sources{columns:1}.full-table th:nth-child(2),.full-table td:nth-child(2){min-width:145px}.table-scroll-tools{grid-template-columns:36px minmax(0,1fr) 36px}.scroll-button{width:36px;height:36px}}
+:root{--ink:#16221c;--muted:#5d6a63;--line:#d9e0db;--paper:#f3f7f4;--white:#fff;--green:#14603f;--green-deep:#0d3f2b;--green-soft:#eaf3ee;--gold:#c9a85b;--gold-soft:#fbf4e2;--red:#a13b32;--amber:#96670f;--blue:#255f85;--radius:10px;--radius-lg:16px;--shadow:0 6px 20px rgba(18,37,29,.08);--shadow-hover:0 12px 28px rgba(18,37,29,.15);--ring:0 0 0 3px rgba(201,168,91,.4)}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:0}a{color:var(--blue)}.stock-link{color:#174f73;text-decoration:none}.stock-link:hover,.stock-link:focus-visible{text-decoration:underline;text-underline-offset:3px}.pick h3 .stock-link::after{content:' ↗';font-size:.72em;font-weight:600}header{background:linear-gradient(135deg,#0d3f2b 0%,#14603f 55%,#1b7a52 100%);color:#fff;padding:36px max(24px,calc((100vw - 1240px)/2)) 32px;border-bottom:5px solid #c9a85b;position:relative;overflow:hidden}header::after{content:'';position:absolute;inset:0;background:radial-gradient(900px 280px at 85% -40%,rgba(201,168,91,.28),transparent 62%);pointer-events:none}header h1{font-size:clamp(28px,4vw,44px);margin:0 0 10px;letter-spacing:0;position:relative}header p{margin:5px 0;color:#d8e6df;line-height:1.6;position:relative}.header-row{position:relative;z-index:1}.header-status{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(4px);color:#eef6f1;font-size:12.5px;line-height:1.5}.freeze-details{position:relative;z-index:1;margin-top:14px}.freeze-details>summary{color:#cfe2d8;font-size:12.5px;cursor:pointer}.freeze{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:14px}.freeze b{color:#fff}main{max-width:1240px;margin:auto;padding:26px 24px 70px}.warning{border-left:5px solid var(--amber);background:#fff8e6;padding:16px 18px;margin-bottom:24px;line-height:1.7}.quote-phase-banner{display:flex;gap:12px;align-items:flex-start;margin-bottom:24px;padding:15px 18px;border:1px solid #b8c9c0;border-left:6px solid var(--green);background:#f1f7f4;line-height:1.65}.quote-phase-banner.is-intraday{border-left-color:var(--amber);background:#fff8e7}.quote-phase-banner b{flex:0 0 auto}.section{margin:30px 0}.section h2{font-size:23px;margin:0 0 8px}.section-lead{color:var(--muted);margin:0 0 18px;line-height:1.65}.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pick{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:18px;min-width:0}.pick-head{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px}.pick-head .rank{width:32px;height:32px;display:grid;place-items:center;background:#c9a85b;color:#12251d;font-weight:800}.pick h3{font-size:20px;margin:0}.pick h3+p{font-size:13px;color:var(--muted);margin:4px 0 0}.pick-head .primary-score{display:grid;gap:2px;text-align:right;color:var(--green)}.pick-head .primary-score small{color:var(--muted);font-size:10px;font-weight:700}.pick-head .primary-score .score-link{font-size:25px}.horizon-score-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;border:1px solid var(--line);border-radius:5px;background:#fff;overflow:hidden}.horizon-score-strip span{padding:9px 10px;text-align:center}.horizon-score-strip span+span{border-left:1px solid var(--line)}.horizon-score-strip .is-primary{background:#edf7f1}.horizon-score-strip small,.horizon-score-strip em{display:block;color:var(--muted);font-size:10px;font-style:normal}.horizon-score-strip b{display:block;margin-top:2px;font-size:20px}.horizon-score-strip em{margin-top:2px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}.metrics span{font-size:11px;color:var(--muted);border-right:1px solid var(--line)}.metrics span:last-child{border:0}.metrics b{display:block;color:var(--ink);font-size:15px;margin-top:3px}.pick dl{margin:0}.pick dt{font-size:12px;text-transform:uppercase;color:var(--green);font-weight:800;margin-top:12px}.pick dd{margin:3px 0 0;line-height:1.58;font-size:14px}.flow{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.flow span{font-size:12px;background:#eef3f0;padding:5px 7px;border-radius:3px}.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff}.summary-grid div{padding:16px;border-right:1px solid var(--line)}.summary-grid div:last-child{border:0}.summary-grid b{display:block;font-size:25px;color:var(--green);margin-bottom:4px}.summary-grid span{font-size:13px;color:var(--muted)}.table-wrap{overflow:auto;border:1px solid var(--line);background:#fff}table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;white-space:nowrap}th,td{padding:10px 11px;border-bottom:1px solid #e7ebe8;text-align:right}th{position:sticky;top:0;background:#edf2ef;color:#35433d;z-index:1}th:nth-child(2),td:nth-child(2),th:last-child,td:last-child{text-align:left}tr:hover td{background:#f7faf8}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.filters input,.filters select{height:38px;border:1px solid #bfc9c3;background:#fff;padding:0 10px;font:inherit;border-radius:3px}.filters input{min-width:240px}.table-scroll-tools{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:38px minmax(0,1fr) 38px auto;align-items:center;gap:6px;padding:7px 0;background:var(--paper)}.scroll-button{width:38px;height:38px;border:1px solid #aebbb4;background:#fff;color:var(--ink);font:700 20px/1 sans-serif;border-radius:4px;cursor:pointer}.scroll-button:hover,.scroll-button:focus-visible{background:#e9f0ec;border-color:var(--green)}.top-scroll{height:18px;overflow-x:auto;overflow-y:hidden;border:1px solid #c9d2cd;background:#fff}.top-scroll-sizer{height:1px}.top-scroll,.full-table-wrap{scrollbar-color:#71857a #edf2ef;scrollbar-width:auto}.top-scroll::-webkit-scrollbar,.full-table-wrap::-webkit-scrollbar{height:14px;width:12px}.top-scroll::-webkit-scrollbar-track,.full-table-wrap::-webkit-scrollbar-track{background:#edf2ef}.top-scroll::-webkit-scrollbar-thumb,.full-table-wrap::-webkit-scrollbar-thumb{background:#71857a;border:3px solid #edf2ef;border-radius:7px}.full-table-wrap{max-height:72vh;overscroll-behavior:contain}.full-table th:nth-child(1),.full-table td:nth-child(1){position:sticky;left:0;min-width:54px;width:54px;background:#fff;z-index:3}.full-table th:nth-child(2),.full-table td:nth-child(2){position:sticky;left:54px;min-width:178px;background:#fff;z-index:3;box-shadow:5px 0 7px -7px #425048}.full-table thead th:nth-child(1),.full-table thead th:nth-child(2){background:#edf2ef;z-index:6}.full-table tbody tr:hover td:nth-child(1),.full-table tbody tr:hover td:nth-child(2){background:#f7faf8}.method{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}.method article{background:#fff;border-top:3px solid var(--green);padding:18px}.method h3{margin:0 0 10px;font-size:17px}.method p,.method li{line-height:1.7;color:#3f4b46}.weights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.weights span{background:#eef3f0;padding:10px}.weights b{display:block;font-size:19px}.sources{columns:2;line-height:1.8}.small{font-size:12px;color:var(--muted)}.tag-A{color:var(--green);font-weight:700}.tag-B{color:var(--amber);font-weight:700}.tag-C,.tag-D{color:var(--red);font-weight:700}@media(max-width:950px){.picks{grid-template-columns:1fr}.summary-grid{grid-template-columns:repeat(2,1fr)}.method{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){main{padding:18px 12px 50px}header{padding:26px 16px}.quote-phase-banner{display:block}.summary-grid{grid-template-columns:1fr}.summary-grid div{border-right:0;border-bottom:1px solid var(--line)}.filters input{min-width:100%}.sources{columns:1}.full-table th:nth-child(2),.full-table td:nth-child(2){min-width:145px}.table-scroll-tools{grid-template-columns:36px minmax(0,1fr) 36px auto}.scroll-button{width:36px;height:36px}}
 </style>
 <style>
 .system-credit{display:inline-block;margin-left:.6em;font-size:.48em;font-weight:600;color:#c9d4ce;vertical-align:.16em;white-space:nowrap}
 @media(max-width:560px){.system-credit{display:block;margin:6px 0 0;font-size:.58em;vertical-align:baseline}}
 .framework-wrap{overflow:auto;border:1px solid var(--line);background:#fff}
 .framework-table{min-width:980px;white-space:normal}
-.framework-table th,.framework-table td{text-align:left;vertical-align:top;line-height:1.55;padding:13px 14px}
+.framework-table th,.framework-table td{text-align:left;vertical-align:top;line-height:1.55;padding:10px 8px}
 .framework-table th{position:static;background:#e7eee9}
 .framework-table td:first-child{font-size:20px;font-weight:800;color:var(--green);white-space:nowrap}
 .framework-table td:nth-child(2){font-weight:700;min-width:150px}
@@ -21,7 +21,7 @@
 @media(max-width:1200px){
  .framework-wrap .framework-table,.framework-table tbody,.framework-table tr{display:block;min-width:0;width:100%}
  .framework-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- .framework-wrap .framework-table td{display:block;min-width:0;white-space:normal;padding:8px 12px;text-align:left}
+ .framework-wrap .framework-table td{display:block;min-width:0;white-space:normal;padding:7px 9px;text-align:left}
  .framework-table td:first-child{background:#e7eee9;font-size:17px}
  .framework-table td:not(:first-child)::before{display:block;color:#215747;font-size:13px;font-weight:700}
  .framework-table td:nth-child(2)::before{content:"看哪些項目"}
@@ -29,10 +29,26 @@
  .framework-table td:nth-child(4)::before{content:"使用限制"}
 }
 .framework-note{color:var(--muted);font-size:12px;margin:10px 0 0;line-height:1.6}
-.full-table{min-width:2300px}
+
 .top30-table-wrap{max-height:60vh;overscroll-behavior:contain;scrollbar-color:#71857a #edf2ef;scrollbar-width:auto}
 .top30-table-wrap::-webkit-scrollbar{height:14px;width:12px}.top30-table-wrap::-webkit-scrollbar-track{background:#edf2ef}.top30-table-wrap::-webkit-scrollbar-thumb{background:#71857a;border:3px solid #edf2ef;border-radius:7px}
-.top30-table{min-width:1900px}
+.risk-jump{font:700 13px/1.35 system-ui,sans-serif;cursor:pointer;border:1px solid #a7c6b4;border-radius:5px;background:#f6fbf7;color:#14533a;padding:7px 10px;min-height:36px}
+.risk-jump:hover,.risk-jump:focus-visible{color:white;background:#14533a}
+:is(.top30-table,.full-table) :is(th,td){padding:7px 5px}
+:is(.top30-table,.full-table) :is(th,td):last-child:not([colspan]){
+ width:240px;min-width:240px;max-width:240px;white-space:normal;overflow-wrap:anywhere;line-height:1.55;text-align:left;padding-right:10px
+}
+@media(max-width:600px){
+ :is(.full-table-wrap,.top30-table-wrap){container-type:inline-size}
+ .table-wrap :is(.top30-table,.full-table) :is(th,td):first-child{left:auto}
+ .table-wrap :is(.top30-table,.full-table) td:first-child{position:static}
+ .table-wrap :is(.top30-table,.full-table) :is(th,td):nth-child(2){min-width:110px;width:110px;left:0}
+ .table-wrap .es-stock-cell{grid-template-columns:100px;gap:3px}
+ .table-wrap .es-stock-cell [data-pattern]{margin:3px 0}
+ :is(.top30-table,.full-table) :is(th,td):last-child:not([colspan]){
+   --risk-width:calc(100cqw - 110px);width:var(--risk-width);min-width:var(--risk-width);max-width:var(--risk-width)
+ }
+}
 .top30-table th:nth-child(1),.top30-table td:nth-child(1){position:sticky;left:0;min-width:54px;width:54px;background:#fff;z-index:3}
 .top30-table th:nth-child(2),.top30-table td:nth-child(2){position:sticky;left:54px;min-width:178px;background:#fff;z-index:3;box-shadow:5px 0 7px -7px #425048}
 .top30-table thead th:nth-child(1),.top30-table thead th:nth-child(2){background:#edf2ef;z-index:6}
@@ -44,14 +60,15 @@
 .position-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.position-action-button{height:38px;border:1px solid #9eada5;background:#fff;color:var(--ink);padding:0 12px;font:inherit;font-weight:700;cursor:pointer}.position-action-button:hover,.position-action-button:focus-visible{background:#e9f0ec;border-color:var(--green)}.position-backup-status{font-size:12px;color:var(--muted);line-height:1.5}.position-backup-status.is-error{color:var(--red);font-weight:700}
 .position-board{border:1px solid #cfd8d3;border-radius:10px;background:#f3f6f4;overflow:hidden;box-shadow:0 18px 42px rgba(18,37,29,.09)}.position-board-head{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 28px;background:#123f30;color:#fff}.position-board-kicker{margin:0 0 6px;color:#d7c17e;font-size:12px;font-weight:900;letter-spacing:.13em}.position-board-head h2{margin:0;font-size:29px}.position-board-head p:last-child{margin:6px 0 0;color:#d9e6df;font-size:14px;line-height:1.55}.position-view-switch{display:grid;grid-template-columns:1fr 1fr;flex:0 0 auto;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:4px;background:rgba(255,255,255,.08)}.position-view-switch span,.position-view-switch a{min-width:104px;padding:9px 12px;border-radius:5px;color:#fff;font-size:14px;font-weight:800;text-align:center;text-decoration:none}.position-view-switch .is-active{background:#fff;color:#123f30}.position-view-switch a:hover,.position-view-switch a:focus-visible{background:rgba(255,255,255,.14);outline:2px solid #d7c17e;outline-offset:1px}.position-board-body{padding:20px 28px 18px}.position-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.position-summary-card{padding:14px 16px;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:7px;background:#fff}.position-summary-card.is-trim{border-top-color:#b94b42}.position-summary-card.is-check{border-top-color:#a77517}.position-summary-card.is-hold{border-top-color:#2a6687}.position-summary-card.is-add{border-top-color:#257b56}.position-summary-card b{display:block;font-size:25px;line-height:1}.position-summary-card strong{display:inline-block;margin-top:7px;font-size:14px}.position-summary-card small{margin-left:5px;color:var(--muted);font-size:12px}.position-priority-note{display:flex;gap:12px;align-items:center;margin:12px 0 16px;padding:11px 14px;border:1px solid #dcc994;border-radius:7px;background:#fff8e7;color:#704b0d;font-size:13px;line-height:1.55}.position-priority-note b{flex:0 0 auto;padding:5px 8px;border-radius:3px;background:#86590b;color:#fff;font-size:12px}.position-list-head{display:grid;grid-template-columns:190px 180px minmax(0,1fr) 250px;gap:18px;padding:0 18px 8px;color:#53645c;font-size:12px;font-weight:800}.position-card-list{display:grid;gap:12px}.position-card{display:grid;grid-template-columns:190px 180px minmax(0,1fr) 250px;gap:18px;align-items:stretch;padding:16px 18px;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:8px;background:#fff}.position-card.tone-trim,.position-card.tone-exit{border-left-color:#b94b42}.position-card.tone-check{border-left-color:#a77517}.position-card.tone-hold{border-left-color:#2a6687}.position-card.tone-add{border-left-color:#257b56}.position-card section{min-width:0}.position-card section+section{padding-left:18px;border-left:1px solid var(--line)}.position-stock-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.position-stock-title .stock-link{font-size:17px;font-weight:800}.position-stock-title .score-link{font-size:13px}.position-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.position-metrics small,.position-action-pane small,.position-trigger-box small,.position-card-note{display:block;color:var(--muted);font-size:11px}.position-metrics b{display:block;margin-top:3px;font-size:17px}.position-cost{display:flex;align-items:center;gap:7px;margin-top:11px;color:var(--muted);font-size:12px}.position-cost input{width:92px;height:30px;border:1px solid #aebbb4;border-radius:4px;padding:0 7px;background:#fff;font:inherit;color:var(--ink)}.position-card-note{margin:10px 0 0;line-height:1.5}.tracking-toggle{display:flex;align-items:center;gap:5px;margin-top:8px;color:var(--muted);font-size:12px;cursor:pointer}.tracking-toggle input{width:17px;height:17px;accent-color:var(--green)}.position-action-pane{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.position-action-badge{display:inline-block;padding:7px 12px;border:1px solid currentColor;border-radius:999px;background:#f5f8f6;font-size:15px;font-weight:900}.position-action-badge.action-trim,.position-action-badge.action-exit{color:#aa3d34;background:#fff3f1}.position-action-badge.action-check{color:#8c5d0a;background:#fff8e7}.position-action-badge.action-hold{color:#205d82;background:#f1f7fa}.position-action-badge.action-add{color:#176b49;background:#eff8f3}.position-action-pane small{margin-top:12px}.position-action-pane strong{margin-top:5px;font-size:15px;line-height:1.45}.position-trigger-pane>strong{display:block;font-size:16px;line-height:1.5}.position-trigger-box{display:grid;grid-template-columns:minmax(120px,.55fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:9px;padding:10px 12px;border-radius:6px;background:#f3f6f4}.position-trigger-box b{display:block;font-size:25px;line-height:1.1}.position-trigger-box span{color:var(--muted);font-size:12px;line-height:1.5}.position-trigger-pane p{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.55}.position-reasons-pane>strong{font-size:12px;color:#52635b}.position-reason-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.position-reason-chips span{padding:5px 7px;border:1px solid #d6dfda;border-radius:4px;background:#f8faf9;color:#4f5f57;font-size:11px;line-height:1.35}.position-reasons-pane details{margin-top:14px}.position-reasons-pane summary{color:#155979;font-size:12px;font-weight:800;cursor:pointer}.position-reasons-pane details p{margin:8px 0 0;color:#4f5f57;font-size:12px;line-height:1.6}.position-empty{padding:24px;border:1px dashed #9fb0a7;border-radius:7px;background:#fff;color:var(--muted);font-size:14px;line-height:1.7}.position-board-footer{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.position-board-footer .position-actions{margin:0}.position-board-disclaimer{max-width:620px;margin:0;color:var(--muted);font-size:11px;line-height:1.6;text-align:right}
 .score-link{color:var(--blue);font-weight:800;text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}.score-link:hover,.score-link:focus-visible{color:var(--green);border-bottom-style:solid}.pick-head strong .score-link{font-size:25px;color:var(--green)}
-.score-dialog{width:min(1120px,calc(100vw - 28px));max-width:none;max-height:92vh;padding:0;border:1px solid #94a59c;background:#fff;color:var(--ink);box-shadow:0 20px 70px rgba(18,37,29,.28)}.score-dialog::backdrop{background:rgba(12,25,20,.58)}.score-dialog-shell{display:grid;grid-template-rows:auto minmax(0,1fr);max-height:92vh}.score-dialog-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;padding:18px 20px;border-bottom:1px solid var(--line);background:#edf2ef}.score-dialog-head h2{font-size:22px;margin:0}.score-dialog-head p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.5}.score-close{width:38px;height:38px;border:1px solid #9daaa3;background:#fff;color:var(--ink);font:400 28px/1 sans-serif;cursor:pointer}.score-close:hover,.score-close:focus-visible{background:#dfe9e3;border-color:var(--green)}.score-dialog-body{overflow:auto;padding:18px 20px 24px}.score-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin-bottom:16px}.score-summary div{padding:12px 14px;border-right:1px solid var(--line)}.score-summary div:last-child{border-right:0}.score-summary span{display:block;color:var(--muted);font-size:12px}.score-summary b{display:block;margin-top:4px;font-size:19px}.score-detail-wrap{overflow:auto;border:1px solid var(--line)}.score-breakdown{min-width:940px;white-space:normal}.score-breakdown th,.score-breakdown td{text-align:left;vertical-align:top;line-height:1.55;padding:12px 13px}.score-breakdown th{position:static}.score-breakdown td:first-child{font-weight:800;min-width:150px}.score-breakdown td:nth-child(2){white-space:nowrap;font-size:17px;color:var(--green);font-weight:800}.evidence-list{margin:0;padding-left:18px}.evidence-list li{margin:2px 0}.source-links{display:grid;gap:5px;min-width:210px}.source-links a{font-size:12px;line-height:1.35}.score-judgment{margin:16px 0 0;padding:14px 16px;border-left:4px solid var(--amber);background:#fff8e6;line-height:1.65}.score-formula{color:var(--muted);font-size:12px;line-height:1.65;margin:12px 0 0}.score-dates{display:flex;gap:8px 16px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:12px}
+.score-dialog{width:min(1120px,calc(100vw - 28px));max-width:none;max-height:92vh;padding:0;border:1px solid #94a59c;background:#fff;color:var(--ink);box-shadow:0 20px 70px rgba(18,37,29,.28)}.score-dialog::backdrop{background:rgba(12,25,20,.58)}.score-dialog-shell{display:grid;grid-template-rows:auto minmax(0,1fr);max-height:92vh}.score-dialog-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;padding:18px 20px;border-bottom:1px solid var(--line);background:#edf2ef}.score-dialog-head h2{font-size:22px;margin:0}.score-dialog-head p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.5}.score-close{width:38px;height:38px;border:1px solid #9daaa3;background:#fff;color:var(--ink);font:400 28px/1 sans-serif;cursor:pointer}.score-close:hover,.score-close:focus-visible{background:#dfe9e3;border-color:var(--green)}.score-dialog-body{overflow:auto;padding:18px 20px 24px}.score-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin-bottom:16px}.score-summary div{padding:12px 14px;border-right:1px solid var(--line)}.score-summary div:last-child{border-right:0}.score-summary span{display:block;color:var(--muted);font-size:12px}.score-summary b{display:block;margin-top:4px;font-size:19px}.score-detail-wrap{overflow:auto;border:1px solid var(--line)}.score-breakdown{white-space:normal;overflow-wrap:anywhere}.score-breakdown th,.score-breakdown td{text-align:left;vertical-align:top;line-height:1.55;padding:9px 7px}.score-breakdown th{position:static}.score-breakdown td:first-child{font-weight:800;min-width:150px}.score-breakdown:not(.score-events) td:nth-child(2){white-space:nowrap;font-size:17px;color:var(--green);font-weight:800}.evidence-list{margin:0;padding-left:18px}.evidence-list li{margin:2px 0}.source-links{display:grid;gap:5px;min-width:210px}.source-links a{font-size:12px;line-height:1.35}.score-judgment{margin:16px 0 0;padding:14px 16px;border-left:4px solid var(--amber);background:#fff8e6;line-height:1.65}.score-formula{color:var(--muted);font-size:12px;line-height:1.65;margin:12px 0 0}.score-dates{display:flex;gap:8px 16px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:12px}
 @media(max-width:1100px){#positionSection .table-wrap{overflow:visible;border:0;background:transparent}.position-table{display:block;min-width:0;white-space:normal}.position-table thead{display:none}.position-table tbody,.position-table tr,.position-table td{display:block;width:100%}.position-table tr{margin-bottom:14px;padding:10px 0;border:1px solid var(--line);background:#fff}.position-table td{display:grid;grid-template-columns:125px minmax(0,1fr);gap:10px;padding:7px 12px;border-bottom:0;text-align:left}.position-table td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700}.position-table td[data-label="目前依據"]{min-width:0!important}.position-table input[type=number]{width:100%;max-width:160px}.operation-reminder{min-width:0}.position-empty{display:block!important;padding:18px 12px!important}.position-empty::before{content:none}}
 @media(max-width:700px){.score-dialog-body{padding:14px 12px 20px}.score-dialog-head{padding:15px 12px}.score-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.score-summary div:nth-child(2){border-right:0}.score-summary div:nth-child(-n+2){border-bottom:1px solid var(--line)}.decision-legend{grid-template-columns:1fr}.decision-legend div+div{border-left:0;border-top:1px solid var(--line)}.position-table td{grid-template-columns:100px minmax(0,1fr);padding:7px 10px}}
 @media(max-width:1100px){.position-list-head{display:none}.position-card{grid-template-columns:190px minmax(0,1fr)}.position-card section:nth-child(3){border-left:0;padding-left:0}.position-card .position-trigger-pane,.position-card .position-reasons-pane{padding-top:14px;border-top:1px solid var(--line)}.position-board-footer{align-items:flex-start;flex-direction:column}.position-board-disclaimer{text-align:left}}
 @media(max-width:760px){.position-board-head{display:block;padding:21px 18px}.position-board-head h2{font-size:25px}.position-view-switch{margin-top:16px;width:100%}.position-view-switch span,.position-view-switch a{min-width:0}.position-board-body{padding:16px 12px}.position-summary{grid-template-columns:1fr 1fr;gap:8px}.position-summary-card{padding:12px}.position-priority-note{align-items:flex-start}.position-card{grid-template-columns:1fr;gap:14px;padding:15px 14px}.position-card section+section{padding:14px 0 0;border-left:0;border-top:1px solid var(--line)}.position-action-pane{align-items:flex-start}.position-trigger-box{grid-template-columns:1fr}.position-board-footer{gap:10px}.position-board-footer .position-actions{width:100%}.position-action-button{flex:1 1 140px}.position-board-disclaimer{font-size:10px}}
 </style>
 <style>
-@media(max-width:700px){.score-detail-wrap{overflow:visible;border:0}.score-breakdown{display:block;min-width:0}.score-breakdown thead{display:none}.score-breakdown tbody,.score-breakdown tr,.score-breakdown td{display:block;width:100%}.score-breakdown tr{padding:12px 0;border-bottom:1px solid var(--line)}.score-breakdown tr:first-child{border-top:1px solid var(--line)}.score-breakdown td{padding:4px 6px;border-bottom:0}.score-breakdown td:first-child{font-size:15px;min-width:0}.score-breakdown td:nth-child(2){font-size:18px;margin-bottom:5px}.source-links{min-width:0;margin-top:6px}.source-links a{overflow-wrap:anywhere}}
+.score-events td:nth-child(2){white-space:normal}
+@media(max-width:900px){.score-detail-wrap{overflow:visible;border:0}.score-breakdown{display:block;min-width:0}.score-breakdown thead{display:none}.score-breakdown tbody,.score-breakdown tr,.score-breakdown td{display:block;width:100%}.score-breakdown tr{padding:12px 0;border-bottom:1px solid var(--line)}.score-breakdown tr:first-child{border-top:1px solid var(--line)}.score-breakdown td{padding:4px 6px;border-bottom:0}.score-breakdown td:first-child{font-size:15px;min-width:0}.score-breakdown td:nth-child(2){font-size:18px;margin-bottom:5px}.source-links{min-width:0;margin-top:6px}.source-links a{overflow-wrap:anywhere}}
 .position-quote-stamp{display:block;margin-top:3px;color:var(--muted);font-size:10px;line-height:1.3}
 .position-live-observation{display:block;width:100%;margin:8px 0 0;padding:8px 9px;border-left:3px solid #aa7625;border-radius:4px;background:#fff8e8;color:#694d17;font-size:11px;line-height:1.45;overflow-wrap:anywhere}.position-live-observation[data-live-state="clear"]{border-left-color:#397866;background:#f3f8f4;color:#244b3c}.position-live-observation[data-live-state="below"]{border-left-color:#b85c3a;background:#fff1ec;color:#783b2b}.position-live-observation[data-live-state="inactive"]{border-left-color:#8b9c92;background:#f4f6f5;color:#52625a}
 </style>
@@ -129,7 +146,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
  .context-quick-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 10px}.context-quick-panel{border:1px solid #cbd9d0;border-radius:10px;background:#fff;padding:12px 13px;display:flex;flex-direction:column;gap:5px}.context-quick-support{border-top:4px solid #397866}.context-quick-mixed{border-top:4px solid #b77927}.context-quick-caution{border-top:4px solid #b77927;background:#fffaf0}.context-quick-blocked{border-top:4px solid #8b5b5b;background:#fff4f2}.context-quick-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.context-quick-head b{font-size:14px}.context-quick-head span{font-size:10px;color:#59665f}.context-quick-panel>strong{font-size:19px;color:#173d2e;line-height:1.3}.context-quick-panel p{margin:0;font-size:12px;line-height:1.5;color:#304c40}.context-quick-judgment{border-left:3px solid #aa7625;background:#fff8e8;padding:7px 8px;display:flex;flex-direction:column;gap:2px}.context-quick-judgment b{font-size:11px;color:#704d12}.context-quick-judgment span{font-size:12px;line-height:1.5;font-weight:600;color:#3f321c}.context-quick-panel>small{font-size:10px;line-height:1.45;color:#59665f}.context-chart-note{font-size:12px;color:#59665f;background:#f7faf8;border-left:3px solid #9cafa5;padding:8px 10px;margin:8px 0 12px}.context-chart-note b{color:#315b49}
  .context-map{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important}
  .international-context{scroll-margin-top:16px}.context-heading{display:flex;justify-content:space-between;gap:16px;align-items:center}.context-heading h2{margin:0}.context-heading p{margin:5px 0 15px}.context-heading a{white-space:nowrap;font-size:14px}.context-purpose{display:flex;gap:8px 18px;align-items:baseline;flex-wrap:wrap;border:1px solid #c6d8cf;border-radius:9px;background:#f2f8f4;padding:12px 15px;margin:12px 0}.context-purpose strong{color:#174f3a}.context-purpose span{font-size:13px;line-height:1.6}.context-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 14px}.context-map>div{display:flex;flex-direction:column;gap:4px;border-left:3px solid #397866;background:#f8faf8;padding:10px 12px}.context-map b{font-size:14px}.context-map span{font-size:13px;color:#244b3c}.context-map small{font-size:12px;line-height:1.5;color:#59665f}.context-verdict{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;border-left:4px solid #aa7625;background:#faf3df;padding:13px 16px;margin:12px 0 18px}.context-verdict strong{font-size:23px}.context-verdict small{margin-left:auto;font-size:12px}
-.context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.context-card{min-width:0;border:1px solid #d7dfda;border-radius:10px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:6px}.context-card-head{display:flex;justify-content:space-between;gap:8px;font-size:14px}.context-card-head span{font-size:12px;color:#556b61}.context-card>strong{font-size:27px;font-variant-numeric:tabular-nums;line-height:1.2}.context-card p{font-size:13px;margin:0;min-height:20px}.context-card small{font-size:11px;color:#59665f;line-height:1.6}.context-stale{border-color:#bb8432;background:#fffaf0}.context-unavailable{border-style:dashed;background:#f4f5f4}.context-spark{width:100%;height:34px;color:#397866;margin:4px 0}.context-refresh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0;font-size:12px}.context-refresh button,.quick-controls select,.quick-controls input,#quickMore,.quick-card button{border:1px solid #bacac1;background:white;padding:9px 12px;border-radius:7px;color:#153e2e;min-height:40px}.context-details{border-top:1px solid var(--line);padding:12px 0}.context-details summary{font-weight:650}.context-details p,.context-details li{font-size:13px;line-height:1.7}.context-details table{min-width:660px;width:100%}.context-details td,.context-details th{padding:10px;text-align:left;white-space:normal}.context-events{display:grid;gap:14px}.context-event{display:flex;flex-direction:column;gap:5px;line-height:1.6}.context-event a{overflow-wrap:anywhere;font-size:14px}.context-event small{color:#59665f}.quick-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 8px}.quick-controls input{flex:1;min-width:170px}.quick-controls span{font-size:13px}.quick-data-note,.quick-footnote{color:#5d6c64;font-size:12px}.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}.quick-card{min-width:0;border:1px solid #cad7cf;border-radius:10px;padding:16px;background:white}.quick-card-head{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;font-size:15px}.quick-card-head span{font-size:12px;background:#eef3ef;border-radius:4px;padding:3px 5px}.quick-action{display:block;font-size:20px;line-height:1.5;margin:12px 0;color:#153e2e}.quick-prices{display:grid;grid-template-columns:.7fr 1.3fr;gap:8px;border-top:1px solid #e4eae6;border-bottom:1px solid #e4eae6;padding:10px 0}.quick-prices small{display:block;font-size:11px;color:#59665f}.quick-prices b{font-size:16px;font-variant-numeric:tabular-nums}.quick-reason{font-size:13px;line-height:1.6}.quick-card details{font-size:12px}.quick-card details p{line-height:1.7}#quickGuide{scroll-margin-top:14px}.freeze-details{margin-top:10px}.freeze-details summary{font-size:12px}.header-status{font-size:13px;margin-top:12px}.quick-gate{padding:10px 14px;background:#eff5f1;border:1px solid #c4d6ca;font-size:13px;margin:14px 0}.quick-gate.is-warning{background:#fff4dc;border-color:#d5b372}
+.context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.context-card{min-width:0;border:1px solid #d7dfda;border-radius:10px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:6px}.context-card-head{display:flex;justify-content:space-between;gap:8px;font-size:14px}.context-card-head span{font-size:12px;color:#556b61}.context-card>strong{font-size:27px;font-variant-numeric:tabular-nums;line-height:1.2}.context-card p{font-size:13px;margin:0;min-height:20px}.context-card small{font-size:11px;color:#59665f;line-height:1.6}.context-stale{border-color:#bb8432;background:#fffaf0}.context-unavailable{border-style:dashed;background:#f4f5f4}.context-spark{width:100%;height:34px;color:#397866;margin:4px 0}.context-refresh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0;font-size:12px}.context-refresh button,.quick-controls select,.quick-controls input,#quickMore,.quick-card button{border:1px solid #bacac1;background:white;padding:9px 12px;border-radius:7px;color:#153e2e;min-height:40px}.context-details{border-top:1px solid var(--line);padding:12px 0}.context-details summary{font-weight:650}.context-details p,.context-details li{font-size:13px;line-height:1.7}.context-details .table-wrap{container-type:inline-size}
+.context-details table{width:100%}
+.context-details td,.context-details th{padding:8px 6px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+@container (max-width:600px){
+ .context-details table,.context-details tbody{display:block}
+ .context-details thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .context-details tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 10px;gap:6px 12px}
+ .context-details td{display:block;padding:0;border:0}
+ .context-details td::before{content:attr(data-label);display:block;color:#466858;font-size:12px;font-weight:700}
+ .context-details td[colspan]{grid-column:1/-1}
+}
+.context-events{display:grid;gap:14px}.context-event{display:flex;flex-direction:column;gap:5px;line-height:1.6}.context-event a{overflow-wrap:anywhere;font-size:14px}.context-event small{color:#59665f}.quick-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 8px}.quick-controls input{flex:1;min-width:170px}.quick-controls span{font-size:13px}.quick-data-note,.quick-footnote{color:#5d6c64;font-size:12px}.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}.quick-card{min-width:0;border:1px solid #cad7cf;border-radius:10px;padding:16px;background:white}.quick-card-head{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;font-size:15px}.quick-card-head span{font-size:12px;background:#eef3ef;border-radius:4px;padding:3px 5px}.quick-action{display:block;font-size:20px;line-height:1.5;margin:12px 0;color:#153e2e}.quick-prices{display:grid;grid-template-columns:.7fr 1.3fr;gap:8px;border-top:1px solid #e4eae6;border-bottom:1px solid #e4eae6;padding:10px 0}.quick-prices small{display:block;font-size:11px;color:#59665f}.quick-prices b{font-size:16px;font-variant-numeric:tabular-nums}.quick-reason{font-size:13px;line-height:1.6}.quick-card details{font-size:12px}.quick-card details p{line-height:1.7}#quickGuide{scroll-margin-top:14px}.freeze-details{margin-top:10px}.freeze-details summary{font-size:12px}.header-status{font-size:13px;margin-top:12px}.quick-gate{padding:10px 14px;background:#eff5f1;border:1px solid #c4d6ca;font-size:13px;margin:14px 0}.quick-gate.is-warning{background:#fff4dc;border-color:#d5b372}
  .context-signal-balance{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:10px;font-size:12px;line-height:1.5;color:#304c40}.context-signal-balance span{background:#fff;border:1px solid #d7e1da;border-radius:6px;padding:6px 8px}.context-signal-balance b{color:#174f3a}.quick-action-key{font-size:13px;line-height:1.6;background:#f8faf8;border-left:3px solid #397866;padding:8px 10px;margin:8px 0}.quick-action-key b{color:#174f3a}.quick-action{line-height:1.45}
 @media(max-width:900px){.context-grid,.quick-grid,.context-quick-panels{grid-template-columns:repeat(2,minmax(0,1fr))}.context-heading{align-items:flex-start}.context-verdict small{margin-left:0;width:100%}}@media(max-width:540px){.context-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.context-card{padding:11px}.context-card>strong{font-size:22px}.context-card-head{font-size:12px}.context-card p{font-size:12px}.context-card small{font-size:10px}.context-grid-extra,.quick-grid,.context-quick-panels{grid-template-columns:1fr}.context-easy-actions{grid-template-columns:1fr}.quick-controls input{width:100%;flex-basis:100%}.quick-controls select{min-width:0;flex:1}.context-heading a{font-size:12px}.context-heading p{font-size:13px}.quick-card{padding:15px}.context-verdict strong{font-size:20px}.context-verdict span{font-size:14px}.context-easy-title strong{font-size:21px}}
   /* ===== 設計升級層：卡片、表格、按鈕與版面質感 ===== */
@@ -372,7 +400,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .nbr-read strong{font-size:16px;color:#143f31}
 .nbr-chart{width:100%;max-width:148px;justify-self:end;background:#f0f7f4;padding:6px;border-radius:8px;box-sizing:border-box}
 .nbr-chart .es-pattern,.nbr-chart .es-values{font-size:13px}
-.nbr-row-chart .nbr-chart{width:140px;margin-top:6px}
+.nbr-row-chart .nbr-chart{margin-top:6px;padding:3px}
 .nbr-event{border-top:1px solid #dbe6df;padding:9px 0;line-height:1.5;font-size:13px;overflow-wrap:anywhere}
 .nbr-watch-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:auto}
 .nbr-watch-foot summary{padding:8px 0;font-weight:700}
@@ -385,7 +413,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .nbr-section .nbr-class-B{color:#176744}
 .nbr-section .nbr-score small{font-size:12px}
 .nbr-section .nbr-chart .es-preview{color:#134c38}
-.nbr-section .nbr-row-chart summary{min-width:105px}
+.nbr-section .nbr-row-chart summary{line-height:1.55}
 @media(max-width:420px){
  .nbr-watch-body{grid-template-columns:minmax(0,1fr) 45%}
  .nbr-read{font-size:13px}
@@ -419,10 +447,40 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .nbr-class-OBSERVE{background:#eef2f7;color:#40566b;border-color:#cfdbe6}
 .nbr-stage{font-size:11.5px;color:#5b6b62;margin-top:3px}
 .nbr-rank{font-size:11px;color:#7b8a80;margin-top:3px}
-.nbr-table-wrap{overflow:auto;border:1px solid #e3eae5;border-radius:10px}
-.nbr-table{width:100%;border-collapse:collapse;min-width:940px}
-.nbr-table th{background:#0b6b3a;color:#fff;font-size:12.5px;padding:9px 10px;text-align:left;white-space:nowrap}
-.nbr-table td{border-top:1px solid #eef3ef;padding:9px 10px;font-size:12.5px;vertical-align:top}
+.nbr-table-wrap{container-type:inline-size;border:1px solid #e3eae5;border-radius:10px;background:#fff}
+.nbr-table{table-layout:fixed;width:100%;border-collapse:collapse;white-space:normal}
+.nbr-table th,.nbr-table td{padding:8px 5px;font-size:12.5px;line-height:1.5;text-align:left;overflow-wrap:anywhere}
+.nbr-table th{background:#0b6b3a;color:#fff}
+.nbr-table td{border-top:1px solid #e0eae4;vertical-align:top;text-wrap:balance}
+.nbr-table time{display:block;color:#485f55}
+.nbr-table tbody tr:nth-child(even){background:#f3f8f5}
+.nbr-table th:first-child{width:78px;border-top-left-radius:9px}
+.nbr-table th:nth-child(2){width:13%}
+.nbr-table th:nth-child(3){width:16%}
+.nbr-table th:nth-child(4){width:18%}
+.nbr-table th:nth-child(7){width:10.5%}
+.nbr-table th:last-child{width:11%;border-top-right-radius:9px}
+.nbr-table .nbr-class{white-space:normal;max-width:100%;padding:2px 6px}
+.nbr-table .nbr-score{min-width:0;width:100%;padding:4px}
+.nbr-table .nbr-over{font-size:12.5px}
+.nbr-table .nbr-stage,.nbr-table .nbr-rank{margin-top:5px}
+.nbr-table .nbr-row-chart summary{font-size:12.5px}
+.nbr-table .nbr-chart .es-values{font-size:11px;gap:4px;text-wrap:nowrap}
+.nbr-table .nbr-chart .es-pattern{font-size:12px}
+@container (max-width:760px){
+ .nbr-table,.nbr-table tbody{display:block}
+ .nbr-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .nbr-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px;border-bottom:2px solid #cbded4}
+ .nbr-table td{display:block;min-width:0;border:0;padding:0}
+ .nbr-table td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:#436859;margin-bottom:2px}
+ .nbr-table td:first-child,.nbr-table td:nth-child(2){grid-row:1;align-self:start}
+ .nbr-table td:first-child{grid-column:2;text-align:right}
+ .nbr-table td:nth-child(2){grid-column:1}
+ .nbr-table td:nth-child(2)::before{display:none}
+ .nbr-table td:nth-child(2){text-wrap:wrap}
+ .nbr-table .nbr-score{width:auto;min-width:70px}
+ .nbr-table .stock-link{font-size:15px}
+}
 .nbr-table tbody tr:hover td{background:#f6fbf8}
 .nbr-over{font-size:11.5px;font-weight:700}
 .nbr-over-low{color:#0b6b3a}
@@ -446,7 +504,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .nbr-pending{color:#8a5a00;background:#fff7e8;border:1px solid #f0d48a;border-radius:999px;padding:0 6px;font-size:10.5px;margin-left:4px}
 .nbr-empty{background:#f6fbf8;border:1px dashed #bcddca;border-radius:10px;padding:14px;color:#3c4a42;font-size:13px}
 .nbr-note{margin-top:10px;font-size:12px;color:#7b8a80;line-height:1.6}
-@media(max-width:560px){.nbr-table{min-width:820px}.nbr-flow-step{flex:1 1 100%}.nbr-flow-arrow{display:none}}
+@media(max-width:560px){.nbr-flow-step{flex:1 1 100%}.nbr-flow-arrow{display:none}}
 
 html{scroll-behavior:smooth}
 #internationalContext,#etfIncomePlanner,#newsPricingRadar,#quickGuide,#sourceAudit,#positionSection,#top30Section,#fullRankingSection,#horizonFramework{scroll-margin-top:18px}
@@ -4159,8 +4217,8 @@ function renderAll(){
 <td><span class="nbr-score is-strong">83.1<small>高分觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6472.TW/technical-analysis" target="_blank" rel="noreferrer">6472 保瑞</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="6472"></div></details></td>
 <td><span class="nbr-class nbr-class-EXCLUDE">排除｜股價離均線太遠</span><div class="nbr-stage">③ 量能增加</div></td>
-<td>2026-12-24｜消息出現、市場尚未明確反應</td>
-<td>2.37倍｜爆量（逾2倍）</td>
+<td><time>2026-12-24</time>消息出現、市場尚未明確反應</td>
+<td>2.37 倍<br>爆量（逾2倍）</td>
 <td>逼近20日前高（-2%內）</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-high">高度乖離（不宜追高）</span></td>
@@ -4168,8 +4226,8 @@ function renderAll(){
 <td><span class="nbr-score is-good">79.2<small>持續觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2316.TW/technical-analysis" target="_blank" rel="noreferrer">2316 楠梓電</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="2316"></div></details></td>
 <td><span class="nbr-class nbr-class-EXCLUDE">排除｜股價離均線太遠</span><div class="nbr-stage">⑤ 籌碼進場</div></td>
-<td>2026-12-24｜股價已大幅反應、量能未同步確認</td>
-<td>0.94倍｜量能持平</td>
+<td><time>2026-12-24</time>股價已大幅反應、量能未同步確認</td>
+<td>0.94 倍<br>量能持平</td>
 <td>突破20日前高</td>
 <td>法人偏多但未同步</td>
 <td><span class="nbr-over nbr-over-high">高度乖離（不宜追高）</span></td>
@@ -4177,8 +4235,8 @@ function renderAll(){
 <td><span class="nbr-score is-good">78.9<small>持續觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3702.TW/technical-analysis" target="_blank" rel="noreferrer">3702 大聯大</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="3702"></div></details></td>
 <td><span class="nbr-class nbr-class-C">C級｜股價反應待確認</span><div class="nbr-stage">④ 股價突破</div></td>
-<td>2026-12-24｜消息後價漲、量增</td>
-<td>1.36倍｜溫和放量</td>
+<td><time>2026-12-24</time>消息後價漲、量增</td>
+<td>1.36 倍<br>溫和放量</td>
 <td>突破20日前高</td>
 <td>法人方向不一致</td>
 <td><span class="nbr-over nbr-over-mid">中度乖離</span></td>
@@ -4186,8 +4244,8 @@ function renderAll(){
 <td><span class="nbr-score is-good">72.7<small>持續觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/5288.TW/technical-analysis" target="_blank" rel="noreferrer">5288 豐祥-KY</a><div class="nbr-rank">個股評級 D 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="5288"></div></details></td>
 <td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-12-24｜消息出現、市場尚未明確反應</td>
-<td>0.95倍｜量能持平</td>
+<td><time>2026-12-24</time>消息出現、市場尚未明確反應</td>
+<td>0.95 倍<br>量能持平</td>
 <td>逼近20日前高（-2%內）</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-mid">中度乖離</span></td>
@@ -4195,8 +4253,8 @@ function renderAll(){
 <td><span class="nbr-score is-good">70.7<small>持續觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2609.TW/technical-analysis" target="_blank" rel="noreferrer">2609 陽明</a><div class="nbr-rank">個股評級 A 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="2609"></div></details></td>
 <td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-12-24｜消息出現、市場尚未明確反應</td>
-<td>0.63倍｜量能萎縮</td>
+<td><time>2026-12-24</time>消息出現、市場尚未明確反應</td>
+<td>0.63 倍<br>量能萎縮</td>
 <td>逼近20日前高（-2%內）</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
@@ -4204,8 +4262,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">68.8<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4441.TW/technical-analysis" target="_blank" rel="noreferrer">4441 振大環球</a><div class="nbr-rank">個股評級 D 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="4441"></div></details></td>
 <td><span class="nbr-class nbr-class-C">C級｜股價反應待確認</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-12-02｜市場已開始反應</td>
-<td>1.45倍｜溫和放量</td>
+<td><time>2026-12-02</time>市場已開始反應</td>
+<td>1.45 倍<br>溫和放量</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
@@ -4213,8 +4271,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">67.1<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/9933.TW/technical-analysis" target="_blank" rel="noreferrer">9933 中鼎</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="9933"></div></details></td>
 <td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-12-24｜消息出現、市場尚未明確反應</td>
-<td>0.45倍｜量能萎縮</td>
+<td><time>2026-12-24</time>消息出現、市場尚未明確反應</td>
+<td>0.45 倍<br>量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-mid">中度乖離</span></td>
@@ -4222,8 +4280,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">67<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4536.TW/technical-analysis" target="_blank" rel="noreferrer">4536 拓凱</a><div class="nbr-rank">個股評級 D 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="4536"></div></details></td>
 <td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-12-24｜消息出現、市場尚未明確反應</td>
-<td>0.47倍｜量能萎縮</td>
+<td><time>2026-12-24</time>消息出現、市場尚未明確反應</td>
+<td>0.47 倍<br>量能萎縮</td>
 <td>逼近20日前高（-2%內）</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
@@ -4231,8 +4289,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">66.4<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/4749.TWO/technical-analysis" target="_blank" rel="noreferrer">4749 新應材</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="4749"></div></details></td>
 <td><span class="nbr-class nbr-class-C">C級｜股價反應待確認</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-11-30｜股價已大幅反應、量能未同步確認</td>
-<td>0.96倍｜量能持平</td>
+<td><time>2026-11-30</time>股價已大幅反應、量能未同步確認</td>
+<td>0.96 倍<br>量能持平</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
@@ -4240,8 +4298,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">66.4<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3703.TW/technical-analysis" target="_blank" rel="noreferrer">3703 欣陸</a><div class="nbr-rank">個股評級 D 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="3703"></div></details></td>
 <td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">⑥ 回測不破</div></td>
-<td>2026-12-24｜消息出現、市場尚未明確反應</td>
-<td>0.33倍｜量能萎縮</td>
+<td><time>2026-12-24</time>消息出現、市場尚未明確反應</td>
+<td>0.33 倍<br>量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
@@ -4249,8 +4307,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">66.4<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2645.TW/technical-analysis" target="_blank" rel="noreferrer">2645 長榮航太</a><div class="nbr-rank">個股評級 C 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="2645"></div></details></td>
 <td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-12-24｜消息出現、市場尚未明確反應</td>
-<td>0.61倍｜量能萎縮</td>
+<td><time>2026-12-24</time>消息出現、市場尚未明確反應</td>
+<td>0.61 倍<br>量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
@@ -4259,7 +4317,7 @@ function renderAll(){
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6446.TW/technical-analysis" target="_blank" rel="noreferrer">6446 藥華藥</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="6446"></div></details></td>
 <td><span class="nbr-class nbr-class-OBSERVE">只看量價｜近期缺少已確認消息</span><div class="nbr-stage">③ 量能增加</div></td>
 <td>無近期可驗證消息</td>
-<td>1.64倍｜明顯放量</td>
+<td>1.64 倍<br>明顯放量</td>
 <td>逼近20日前高（-2%內）</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-mid">中度乖離</span></td>
@@ -4267,8 +4325,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">65.6<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2634.TW/technical-analysis" target="_blank" rel="noreferrer">2634 漢翔</a><div class="nbr-rank">個股評級 C 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="2634"></div></details></td>
 <td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-12-24｜消息出現、市場尚未明確反應</td>
-<td>0.63倍｜量能萎縮</td>
+<td><time>2026-12-24</time>消息出現、市場尚未明確反應</td>
+<td>0.63 倍<br>量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
@@ -4276,8 +4334,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">65.3<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6902.TW/technical-analysis" target="_blank" rel="noreferrer">6902 GOGOLOOK</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="6902"></div></details></td>
 <td><span class="nbr-class nbr-class-C">C級｜股價反應待確認</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-11-27｜股價已大幅反應、量能未同步確認</td>
-<td>1.02倍｜量能持平</td>
+<td><time>2026-11-27</time>股價已大幅反應、量能未同步確認</td>
+<td>1.02 倍<br>量能持平</td>
 <td>仍在20日前高下方</td>
 <td>法人方向不一致</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
@@ -4285,8 +4343,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">63.3<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3260.TWO/technical-analysis" target="_blank" rel="noreferrer">3260 威剛</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="3260"></div></details></td>
 <td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-12-22｜消息出現、市場尚未明確反應</td>
-<td>0.72倍｜量能萎縮</td>
+<td><time>2026-12-22</time>消息出現、市場尚未明確反應</td>
+<td>0.72 倍<br>量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人方向不一致</td>
 <td><span class="nbr-over nbr-over-mid">中度乖離</span></td>
@@ -4294,8 +4352,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">63.1<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6944.TW/technical-analysis" target="_blank" rel="noreferrer">6944 兆聯實業</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="6944"></div></details></td>
 <td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-12-24｜市場已開始反應</td>
-<td>0.43倍｜量能萎縮</td>
+<td><time>2026-12-24</time>市場已開始反應</td>
+<td>0.43 倍<br>量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人方向不一致</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
@@ -4304,7 +4362,7 @@ function renderAll(){
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/9802.TW/technical-analysis" target="_blank" rel="noreferrer">9802 鈺齊-KY</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="9802"></div></details></td>
 <td><span class="nbr-class nbr-class-EXCLUDE">排除｜股價離均線太遠</span><div class="nbr-stage">⑤ 籌碼進場</div></td>
 <td>無近期可驗證消息</td>
-<td>3.88倍｜爆量（逾2倍）</td>
+<td>3.88 倍<br>爆量（逾2倍）</td>
 <td>創60日新高</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-high">高度乖離（不宜追高）</span></td>
@@ -4312,8 +4370,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">62.4<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2301.TW/technical-analysis" target="_blank" rel="noreferrer">2301 光寶科</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="2301"></div></details></td>
 <td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-12-24｜市場已開始反應</td>
-<td>1.19倍｜量能持平</td>
+<td><time>2026-12-24</time>市場已開始反應</td>
+<td>1.19 倍<br>量能持平</td>
 <td>仍在20日前高下方</td>
 <td>法人偏多但未同步</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
@@ -4321,8 +4379,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">62.1<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2412.TW/technical-analysis" target="_blank" rel="noreferrer">2412 中華電</a><div class="nbr-rank">個股評級 B 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="2412"></div></details></td>
 <td><span class="nbr-class nbr-class-B">B 級｜有消息，等股價突破</span><div class="nbr-stage">⑥ 回測不破</div></td>
-<td>2026-12-24｜消息出現、市場尚未明確反應</td>
-<td>0.50倍｜量能萎縮</td>
+<td><time>2026-12-24</time>消息出現、市場尚未明確反應</td>
+<td>0.50 倍<br>量能萎縮</td>
 <td>仍在20日前高下方</td>
 <td>法人同步買進</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
@@ -4330,8 +4388,8 @@ function renderAll(){
 <td><span class="nbr-score is-mid">62<small>初步觀察</small></span></td>
 <td><a class="stock-link" href="https://tw.stock.yahoo.com/quote/6279.TWO/technical-analysis" target="_blank" rel="noreferrer">6279 胡連</a><div class="nbr-rank">個股評級 D 級</div><details class="nbr-row-chart"><summary>看日 K 與 KD</summary><div class="nbr-chart" data-es-preview="6279"></div></details></td>
 <td><span class="nbr-class nbr-class-C">C級｜股價反應待確認</span><div class="nbr-stage">② 市場開始注意</div></td>
-<td>2026-11-27｜股價已大幅反應、量能未同步確認</td>
-<td>1.14倍｜量能持平</td>
+<td><time>2026-11-27</time>股價已大幅反應、量能未同步確認</td>
+<td>1.14 倍<br>量能持平</td>
 <td>逼近20日前高（-2%內）</td>
 <td>法人偏多但未同步</td>
 <td><span class="nbr-over nbr-over-low">尚未過度乖離</span></td>
@@ -4491,7 +4549,7 @@ function renderAll(){
 
 <section class="section"><h2>篩選覆蓋</h2><div class="summary-grid"><div><b>590／590</b><span>本次納入普通股／ETF持股可辨識母體</span></div><div><b>455</b><span>具官方外資持股趨勢</span></div><div><b>2</b><span>A級：通過初步布局門檻</span></div><div><b>259</b><span>D級：硬性條件排除</span></div></div></section>
 
-  <section class="section" id="top30Section"><h2>買點掃描與前30名</h2><p class="section-lead">先看「符合買點」，再看「接近買點」還缺什麼。點縮圖可放大。</p><div id="earlyBoard" data-contract="ENTRY_OPPORTUNITIES_V2"></div><h3>前30名與主要風險</h3><p class="section-lead">依中期分數排名。點分數看原因，點欄名切換排序。排名高也要確認買點。</p><div class="table-scroll-tools"><button class="scroll-button" id="top30ScrollLeft" type="button" title="向左捲動" aria-label="前30名表格向左捲動">&#8592;</button><div class="top-scroll" id="top30TopScroll" aria-label="前30名表格水平捲軸"><div class="top-scroll-sizer" id="top30TopScrollSizer"></div></div><button class="scroll-button" id="top30ScrollRight" type="button" title="向右捲動" aria-label="前30名表格向右捲動">&#8594;</button></div><div class="table-wrap top30-table-wrap" id="top30TableWrap"><table class="top30-table" id="top30Table"><thead><tr><th><button class="table-sort-button" type="button" data-table-sort="rank" aria-label="#排序"># <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>股票</th><th>型態 · 12-24 收盤</th><th>追蹤</th><th>建立新部位</th><th>已經持有</th><th><button class="table-sort-button" type="button" data-table-sort="short" aria-label="短期時機排序">短期時機 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="medium" aria-label="中期研究／排名排序">中期研究／排名 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="long" aria-label="長期初篩排序">長期初篩 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>資料健康</th><th>營收YoY</th><th>PE</th><th>ETF 5日</th><th>主動ETF 5日</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信買賣超5日</th><th>RSI</th><th>K／D</th><th>最先注意風險</th></tr></thead><tbody>
+  <section class="section" id="top30Section"><h2>買點掃描與前30名</h2><p class="section-lead">先看「符合買點」，再看「接近買點」還缺什麼。點縮圖可放大。</p><div id="earlyBoard" data-contract="ENTRY_OPPORTUNITIES_V2"></div><h3>前30名與主要風險</h3><p class="section-lead">依中期分數排名。點分數看原因，點欄名切換排序。排名高也要確認買點。</p><div class="table-scroll-tools"><button class="scroll-button" id="top30ScrollLeft" type="button" title="向左捲動" aria-label="前30名表格向左捲動">&#8592;</button><div class="top-scroll" id="top30TopScroll" aria-label="前30名表格水平捲軸"><div class="top-scroll-sizer" id="top30TopScrollSizer"></div></div><button class="scroll-button" id="top30ScrollRight" type="button" title="向右捲動" aria-label="前30名表格向右捲動">&#8594;</button><button class="risk-jump" type="button" aria-controls="top30TableWrap">看風險</button></div><div class="table-wrap top30-table-wrap" id="top30TableWrap"><table class="top30-table" id="top30Table"><thead><tr><th><button class="table-sort-button" type="button" data-table-sort="rank" aria-label="#排序"># <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>股票</th><th>型態 · 12-24 收盤</th><th>追蹤</th><th>建立新部位</th><th>已經持有</th><th><button class="table-sort-button" type="button" data-table-sort="short" aria-label="短期時機排序">短期時機 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="medium" aria-label="中期研究／排名排序">中期研究／排名 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="long" aria-label="長期初篩排序">長期初篩 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>資料健康</th><th>營收YoY</th><th>PE</th><th>ETF 5日</th><th>主動ETF 5日</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信買賣超5日</th><th>RSI</th><th>K／D</th><th>最先注意風險</th></tr></thead><tbody>
     <tr><td>1</td><td><div class="es-stock-cell"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2609.TW/technical-analysis" target="_blank" rel="noreferrer" title="開啟 陽明 Yahoo技術分析"><b>2609</b> 陽明</a><button type="button" data-pattern="2609" aria-label="查看 2609 日 K 型態">日 K</button></div><span data-es-preview="2609"></span></div></td><td data-es-top="2609"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="2609" aria-label="追蹤 2609 陽明"></td><td data-pg-entry="2609">可開始承接</td><td class="state-add">符合加碼條件</td><td><a class="score-link" href="#score-2609" data-score-code="2609" data-score-tab="short" title="開啟短期評分明細">77</a></td><td><a class="score-link" href="#score-2609" data-score-code="2609" title="查看 陽明 的三時間尺度評分、判斷資料與來源">79</a></td><td><a class="score-link" href="#score-2609" data-score-code="2609" data-score-tab="long" title="開啟長期評分明細">79</a></td><td>100% 可用</td><td>+66.5%</td><td>7.5</td><td>+11,900</td><td>0</td><td>+4,606</td><td>+13,474</td><td>+4,501</td><td>+11,912</td><td>57.9</td><td>84.7／77.6</td><td>—</td></tr>
     <tr><td>2</td><td><div class="es-stock-cell"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2006.TW/technical-analysis" target="_blank" rel="noreferrer" title="開啟 東和鋼鐵 Yahoo技術分析"><b>2006</b> 東和鋼鐵</a><button type="button" data-pattern="2006" aria-label="查看 2006 日 K 型態">日 K</button></div><span data-es-preview="2006"></span></div></td><td data-es-top="2006"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="2006" aria-label="追蹤 2006 東和鋼鐵"></td><td data-pg-entry="2006">可開始承接</td><td class="state-add">符合加碼條件</td><td><a class="score-link" href="#score-2006" data-score-code="2006" data-score-tab="short" title="開啟短期評分明細">72</a></td><td><a class="score-link" href="#score-2006" data-score-code="2006" title="查看 東和鋼鐵 的三時間尺度評分、判斷資料與來源">69</a></td><td><a class="score-link" href="#score-2006" data-score-code="2006" data-score-tab="long" title="開啟長期評分明細">59</a></td><td>100% 可用</td><td>+34.3%</td><td>10.6</td><td>+139</td><td>0</td><td>+2,628</td><td>+1,449</td><td>+2,621</td><td>+1,096</td><td>58.8</td><td>59.1／56.5</td><td>ETF加碼金額或跨基金共識尚未同時成立</td></tr>
     <tr><td>3</td><td><div class="es-stock-cell"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/2605.TW/technical-analysis" target="_blank" rel="noreferrer" title="開啟 新興 Yahoo技術分析"><b>2605</b> 新興</a><button type="button" data-pattern="2605" aria-label="查看 2605 日 K 型態">日 K</button></div><span data-es-preview="2605"></span></div></td><td data-es-top="2605"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="2605" aria-label="追蹤 2605 新興"></td><td data-pg-entry="2605">等待確認</td><td class="state-protect">保護持有</td><td><a class="score-link" href="#score-2605" data-score-code="2605" data-score-tab="short" title="開啟短期評分明細">68</a></td><td><a class="score-link" href="#score-2605" data-score-code="2605" title="查看 新興 的三時間尺度評分、判斷資料與來源">83</a></td><td><a class="score-link" href="#score-2605" data-score-code="2605" data-score-tab="long" title="開啟長期評分明細">88</a></td><td>100% 完整</td><td>+78.0%</td><td>5.6</td><td>0</td><td>0</td><td>-501</td><td>-1,215</td><td>-501</td><td>0</td><td>56.2</td><td>84.0／69.6</td><td>外資持股5/10日下降，且外資5日賣超</td></tr>
@@ -4523,7 +4581,7 @@ function renderAll(){
     <tr><td>29</td><td><div class="es-stock-cell"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/5536.TWO/technical-analysis" target="_blank" rel="noreferrer" title="開啟 聖暉* Yahoo技術分析"><b>5536</b> 聖暉*</a><button type="button" data-pattern="5536" aria-label="查看 5536 日 K 型態">日 K</button></div><span data-es-preview="5536"></span></div></td><td data-es-top="5536"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="5536" aria-label="追蹤 5536 聖暉*"></td><td data-pg-entry="5536">等待確認</td><td class="state-hold">正常持有</td><td><a class="score-link" href="#score-5536" data-score-code="5536" data-score-tab="short" title="開啟短期評分明細">69</a></td><td><a class="score-link" href="#score-5536" data-score-code="5536" title="查看 聖暉* 的三時間尺度評分、判斷資料與來源">70</a></td><td><a class="score-link" href="#score-5536" data-score-code="5536" data-score-tab="long" title="開啟長期評分明細">59</a></td><td>100% 可用／部分可比</td><td>+134.1%</td><td>15.9</td><td>+435</td><td>+209</td><td>—</td><td>—</td><td>+27</td><td>+46</td><td>52.9</td><td>77.2／69.5</td><td>外資持股尚未完成5／10日可比核對或期間有非市場異動；此項不給分，不解讀為轉弱</td></tr>
     <tr><td>30</td><td><div class="es-stock-cell"><div><a class="stock-link" href="https://tw.stock.yahoo.com/quote/3030.TW/technical-analysis" target="_blank" rel="noreferrer" title="開啟 德律 Yahoo技術分析"><b>3030</b> 德律</a><button type="button" data-pattern="3030" aria-label="查看 3030 日 K 型態">日 K</button></div><span data-es-preview="3030"></span></div></td><td data-es-top="3030"></td><td><input class="table-position-check" type="checkbox" data-position-toggle="3030" aria-label="追蹤 3030 德律"></td><td data-pg-entry="3030">等待確認</td><td class="state-hold">正常持有</td><td><a class="score-link" href="#score-3030" data-score-code="3030" data-score-tab="short" title="開啟短期評分明細">65</a></td><td><a class="score-link" href="#score-3030" data-score-code="3030" title="查看 德律 的三時間尺度評分、判斷資料與來源">70</a></td><td><a class="score-link" href="#score-3030" data-score-code="3030" data-score-tab="long" title="開啟長期評分明細">74</a></td><td>100% 完整</td><td>+31.8%</td><td>15.5</td><td>+58</td><td>0</td><td>+220</td><td>+395</td><td>+89</td><td>+60</td><td>49.0</td><td>72.3／64.3</td><td>ETF加碼金額或跨基金共識尚未同時成立</td></tr></tbody></table></div></section>
 
- <section class="section" id="fullRankingSection"><h2>股票排名（590 檔）</h2><p class="section-lead">輸入代號或名稱，也可選「只看符合買點」。左右滑看更多欄，點縮圖看日 K，點分數看原因。</p><div class="filters"><input aria-label="搜尋股票代號或名稱" id="search" type="search" placeholder="搜尋代號或名稱"><select id="earlyFilter" aria-label="篩選日 K 型態"><option value="">全部型態</option><option value="list">07 買點與候選</option><option value="ready">只看符合買點</option><option value="pattern">純型態轉強</option><option value="up">支撐上行／反彈</option><option value="above">突破／壓力上方</option><option value="pull">回落／測支撐</option><option value="weak">跌破／支撐下方</option><option value="risk">漲幅已大／回穿</option></select><select id="bucket"><option value="">全部新部位動作</option><option value="A">可開始承接</option><option value="B">等待確認</option><option value="C">暫不承接</option><option value="D">不建立部位</option></select><select id="sector"><option value="">全部產業</option><option>其他</option><option>半導體</option><option>原物料</option><option>工業</option><option>建材營造</option><option>數位雲端</option><option>文化創意業</option><option>民生消費</option><option>紡織纖維</option><option>綠能環保</option><option>金融</option><option>電子科技</option></select><label class="position-toggle"><input id="positionOnly" type="checkbox"> <span>只看我的布局追蹤</span></label></div><div class="table-scroll-tools"><button class="scroll-button" id="scrollLeft" type="button" title="向左捲動" aria-label="向左捲動">&#8592;</button><div class="top-scroll" id="fullTopScroll" aria-label="表格水平捲軸"><div class="top-scroll-sizer" id="fullTopScrollSizer"></div></div><button class="scroll-button" id="scrollRight" type="button" title="向右捲動" aria-label="向右捲動">&#8594;</button></div><div class="table-wrap full-table-wrap" id="fullTableWrap"><table class="full-table" id="fullTable"><thead><tr><th><button class="table-sort-button" type="button" data-table-sort="rank" aria-label="#排序"># <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>股票</th><th>型態 · 12-24 收盤</th><th>追蹤</th><th>產業</th><th>建立新部位</th><th>已經持有</th><th><button class="table-sort-button" type="button" data-table-sort="short" aria-label="短期時機排序">短期時機 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="medium" aria-label="中期研究／排名排序">中期研究／排名 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="long" aria-label="長期初篩排序">長期初篩 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>資料健康</th><th>即時/收盤</th><th>營收YoY</th><th>累計YoY</th><th>PE</th><th>ETF 5日</th><th>ETF 10日</th><th>主動5日</th><th>外資持股比</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信5日</th><th>投信10日</th><th>RSI</th><th>K／D</th><th>距20EMA</th><th>主要風險</th></tr></thead><tbody id="fullRows"></tbody></table></div><p class="small">點「#」、短期、中期或長期可換順序，原名次依中期分數計算。看外資時，還要對照近期買賣與 ETF 持股變化。</p></section>
+ <section class="section" id="fullRankingSection"><h2>股票排名（590 檔）</h2><p class="section-lead">輸入代號或名稱，也可選「只看符合買點」。左右滑看更多欄，點縮圖看日 K，點分數看原因。</p><div class="filters"><input aria-label="搜尋股票代號或名稱" id="search" type="search" placeholder="搜尋代號或名稱"><select id="earlyFilter" aria-label="篩選日 K 型態"><option value="">全部型態</option><option value="list">07 買點與候選</option><option value="ready">只看符合買點</option><option value="pattern">純型態轉強</option><option value="up">支撐上行／反彈</option><option value="above">突破／壓力上方</option><option value="pull">回落／測支撐</option><option value="weak">跌破／支撐下方</option><option value="risk">漲幅已大／回穿</option></select><select id="bucket"><option value="">全部新部位動作</option><option value="A">可開始承接</option><option value="B">等待確認</option><option value="C">暫不承接</option><option value="D">不建立部位</option></select><select id="sector"><option value="">全部產業</option><option>其他</option><option>半導體</option><option>原物料</option><option>工業</option><option>建材營造</option><option>數位雲端</option><option>文化創意業</option><option>民生消費</option><option>紡織纖維</option><option>綠能環保</option><option>金融</option><option>電子科技</option></select><label class="position-toggle"><input id="positionOnly" type="checkbox"> <span>只看我的布局追蹤</span></label></div><div class="table-scroll-tools"><button class="scroll-button" id="scrollLeft" type="button" title="向左捲動" aria-label="向左捲動">&#8592;</button><div class="top-scroll" id="fullTopScroll" aria-label="表格水平捲軸"><div class="top-scroll-sizer" id="fullTopScrollSizer"></div></div><button class="scroll-button" id="scrollRight" type="button" title="向右捲動" aria-label="向右捲動">&#8594;</button><button class="risk-jump" type="button" aria-controls="fullTableWrap">看風險</button></div><div class="table-wrap full-table-wrap" id="fullTableWrap"><table class="full-table" id="fullTable"><thead><tr><th><button class="table-sort-button" type="button" data-table-sort="rank" aria-label="#排序"># <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>股票</th><th>型態 · 12-24 收盤</th><th>追蹤</th><th>產業</th><th>建立新部位</th><th>已經持有</th><th><button class="table-sort-button" type="button" data-table-sort="short" aria-label="短期時機排序">短期時機 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="medium" aria-label="中期研究／排名排序">中期研究／排名 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th><button class="table-sort-button" type="button" data-table-sort="long" aria-label="長期初篩排序">長期初篩 <span class="sort-indicator" aria-hidden="true">↕</span></button></th><th>資料健康</th><th>即時/收盤</th><th>營收YoY</th><th>累計YoY</th><th>PE</th><th>ETF 5日</th><th>ETF 10日</th><th>主動5日</th><th>外資持股比</th><th>外資持股5日</th><th>外資持股10日</th><th>外資買賣超5日</th><th>投信5日</th><th>投信10日</th><th>RSI</th><th>K／D</th><th>距20EMA</th><th>主要風險</th></tr></thead><tbody id="fullRows"></tbody></table></div><p class="small">點「#」、短期、中期或長期可換順序，原名次依中期分數計算。看外資時，還要對照近期買賣與 ETF 持股變化。</p></section>
 
 <section class="section" id="horizonFramework"><h2>短、中、長期分數怎麼看？</h2><p class="section-lead">短期看現在的時機，中期決定研究排名，長期初步看公司品質與價格。資料完整度另外檢查，不計分。</p><div class="framework-wrap"><table class="framework-table"><thead><tr><th>用途</th><th>實際權重</th><th>回答的問題</th><th>限制與使用方式</th></tr></thead><tbody>
 <tr><td><b>短期時機（100分）</b></td><td><ul><li>技術與時機 30%</li><li>ETF／法人短期流向 25%</li><li>事件催化 15%</li><li>風險與流動性 15%</li><li>基本面護欄 15%</li></ul></td><td>現在是不是相對合理的觀察、等待或分批時機？</td><td>不預測單日漲跌；盤中訊號一律等收盤確認。事件項不再重複放入營收成長。</td></tr>
@@ -5303,7 +5361,7 @@ function renderPositionSummary(items){
      componentRow('估值',longComponents.valuation,25,['本益比 '+n(v.pe,1)+' 倍；股價淨值比 '+n(v.pb,1)+' 倍；殖利率 '+n(v.yield,1)+'%','本益比只在估值構面計分，低估值不直接等於便宜'],'valuation',r.code),
      componentRow('資本配置品質',longComponents.capitalAllocation,15,['尚未計分：目前缺完整自由現金流、ROIC及資本配置紀律資料','此15分不顯示為0分；長期方法覆蓋固定85%，不可稱為完整長期價值評估'],'fundamentals',r.code)
    ].join('');
-  let eventsHtml=r.eventsLayer&&r.eventsLayer.length?'<div style="margin-top:16px;border:1px solid var(--line);overflow:auto"><table class="score-breakdown" style="min-width:680px"><thead><tr><th>事件類型</th><th>標題</th><th>日期性質</th><th>日期</th></tr></thead><tbody>'+r.eventsLayer.slice(0,6).map(ev=>'<tr><td style="white-space:nowrap">'+e(ev.eventType)+(ev.confirmed?'':' <span style="color:var(--amber);font-size:11px">待確認</span>')+'</td><td><a href="'+e(ev.sourceUrl)+'" target="_blank" rel="noreferrer" style="color:var(--blue)">'+e(ev.title).slice(0,80)+'</a>'+(ev.aiSummary?'<br><span style="font-size:12px;color:var(--muted)">AI: '+e(ev.aiSummary)+'</span>':'')+'</td><td style="white-space:nowrap;font-size:12px">'+e(ev.dateKind==='event_start'?'事件起日':ev.dateKind==='event_date'?'事件日期':'發布日')+'</td><td style="white-space:nowrap;font-size:12px">'+e((ev.publishTime||'').slice(0,10))+'</td></tr>').join('')+'</tbody></table></div>':'';
+  let eventsHtml=r.eventsLayer&&r.eventsLayer.length?'<div style="margin-top:16px;border:1px solid var(--line);overflow:auto"><table class="score-breakdown score-events"><thead><tr><th>事件類型</th><th>標題</th><th>日期性質</th><th>日期</th></tr></thead><tbody>'+r.eventsLayer.slice(0,6).map(ev=>'<tr><td style="white-space:nowrap">'+e(ev.eventType)+(ev.confirmed?'':' <span style="color:var(--amber);font-size:11px">待確認</span>')+'</td><td><a href="'+e(ev.sourceUrl)+'" target="_blank" rel="noreferrer" style="color:var(--blue)">'+e(ev.title).slice(0,80)+'</a>'+(ev.aiSummary?'<br><span style="font-size:12px;color:var(--muted)">AI: '+e(ev.aiSummary)+'</span>':'')+'</td><td style="white-space:nowrap;font-size:12px">'+e(ev.dateKind==='event_start'?'事件起日':ev.dateKind==='event_date'?'事件日期':'發布日')+'</td><td style="white-space:nowrap;font-size:12px">'+e((ev.publishTime||'').slice(0,10))+'</td></tr>').join('')+'</tbody></table></div>':'';
   const overlayHtml='<div class="score-judgment"><b>不重複計分的官方覆蓋：</b><br>融資餘額 '+n(credit.financingBalance,0)+' 張（5日 '+s(credit.financingD5,0,'張')+'）；借券賣出餘額 '+n(credit.borrowedShortBalance,0)+' 張（5日 '+s(credit.borrowedShortD5,0,'張')+'）。<br>集保持股分級13–15占比 '+n(tdcc.largeHolderRatio,2)+'%；分級1–5占比 '+n(tdcc.retailRatio,2)+'%。<br>產業20日相對樣本 '+s(r.sectorContext&&r.sectorContext.relativeToSample,1,'%')+'（'+e(r.sectorContext&&r.sectorContext.status||'—')+'）。</div>';
   eventsHtml=overlayHtml+eventsHtml;
   const risks=(r.rejectionReasons||[]).length?(r.rejectionReasons||[]).join('；'):'目前未觸發硬性或時機風險，但仍應分批並設定風險上限。';
@@ -5318,7 +5376,34 @@ function renderPositionSummary(items){
   document.getElementById('scorePreview').innerHTML=early.rankingPreview(r.code);
   syncPositionChecks();if(!scoreDialog.open)scoreDialog.showModal();if(updateHash&&history.replaceState)history.replaceState(null,'','#score-'+encodeURIComponent(r.code));
 }
-function setupTableScroller(wrap,scroll,sizer,table,leftButton,rightButton){let syncing=false;const syncWidth=()=>{sizer.style.width=table.scrollWidth+'px';scroll.scrollLeft=wrap.scrollLeft};scroll.addEventListener('scroll',()=>{if(syncing)return;syncing=true;wrap.scrollLeft=scroll.scrollLeft;requestAnimationFrame(()=>{syncing=false})});wrap.addEventListener('scroll',()=>{if(syncing)return;syncing=true;scroll.scrollLeft=wrap.scrollLeft;requestAnimationFrame(()=>{syncing=false})});leftButton.addEventListener('click',()=>wrap.scrollBy({left:-Math.max(320,wrap.clientWidth*.75),behavior:'smooth'}));rightButton.addEventListener('click',()=>wrap.scrollBy({left:Math.max(320,wrap.clientWidth*.75),behavior:'smooth'}));window.addEventListener('resize',syncWidth);requestAnimationFrame(syncWidth);return syncWidth}
+function setupTableScroller(wrap,scroll,sizer,table,leftButton,rightButton){
+  const riskJump=rightButton.parentElement.querySelector('.risk-jump');
+  const atEnd=()=>wrap.scrollLeft>=wrap.scrollWidth-wrap.clientWidth-1;
+  function updateJump(){
+    riskJump.disabled=wrap.scrollWidth<=wrap.clientWidth;
+    const text=atEnd()&&!riskJump.disabled?'回左側':'看風險';
+    if(riskJump.textContent!==text)riskJump.textContent=text;
+  }
+  function syncWidth(){
+    sizer.style.width=(table.scrollWidth+scroll.clientWidth-wrap.clientWidth)+'px';
+    scroll.scrollLeft=wrap.scrollLeft;
+    updateJump();
+  }
+  scroll.addEventListener('scroll',()=>{
+    if(Math.abs(wrap.scrollLeft-scroll.scrollLeft)>0.5)wrap.scrollLeft=scroll.scrollLeft;
+  });
+  wrap.addEventListener('scroll',()=>{
+    if(Math.abs(scroll.scrollLeft-wrap.scrollLeft)>0.5)scroll.scrollLeft=wrap.scrollLeft;
+    updateJump();
+  });
+  const step=()=>Math.max(100,wrap.clientWidth*.6);
+  leftButton.addEventListener('click',()=>wrap.scrollBy({left:-step(),behavior:'smooth'}));
+  rightButton.addEventListener('click',()=>wrap.scrollBy({left:step(),behavior:'smooth'}));
+  riskJump.addEventListener('click',()=>{wrap.scrollLeft=atEnd()?0:wrap.scrollWidth});
+  window.addEventListener('resize',syncWidth);
+  requestAnimationFrame(syncWidth);
+  return syncWidth;
+}
 let syncTop30ScrollWidth=()=>{};let syncFullScrollWidth=()=>{};let scrollersInitialized=false;
  function draw(){const q=search.value.trim().toLowerCase();let filtered=rows.filter(r=>early.match(r.code)&&(!q||(r.code+' '+r.name).toLowerCase().includes(q))&&(!bucket.value||r.bucket===bucket.value)&&(!sector.value||r.sector===sector.value)&&(!positionOnly.checked||positions[r.code]));const state=tableSortState.full;if(state){filtered=[...filtered].sort((a,b)=>{const av=state.key==='rank'?a.rank:a.horizonScores&&a.horizonScores[state.key]?a.horizonScores[state.key].score:null;const bv=state.key==='rank'?b.rank:b.horizonScores&&b.horizonScores[state.key]?b.horizonScores[state.key].score:null;const diff=(Number.isFinite(av)?av:-Infinity)-(Number.isFinite(bv)?bv:-Infinity);return (state.direction==='asc'?diff:-diff)||a.rank-b.rank})}const rendered=filtered.map(r=>{const h=r.horizonScores||{};const health=r.dataHealth||{};return '<tr><td>'+r.rank+'</td><td><div class="es-stock-cell"><div><a class="stock-link" href="'+stockUrl(r.code)+'" target="_blank" rel="noreferrer" title="開啟 '+e(r.name)+' Yahoo技術分析"><b>'+e(r.code)+'</b> '+e(r.name)+'</a>'+patternButton(e(r.code))+'</div>'+early.rankingPreview(r.code)+'</div></td><td>'+early.chip(r.code)+'</td><td><input class="table-position-check" type="checkbox" data-position-toggle="'+e(r.code)+'" aria-label="追蹤 '+e(r.code)+' '+e(r.name)+'"></td><td>'+e(r.industry)+'</td><td class="tag-'+r.bucket+'">'+reportEntryText(r)+'</td><td class="state-'+e(r.holdingState)+'">'+e(r.holdingAction)+'</td><td>'+scoreAnchor(r,'short',h.short&&h.short.score)+'</td><td>'+scoreAnchor(r)+'</td><td>'+scoreAnchor(r,'long',h.long&&h.long.score)+'</td><td>'+n(health.score,0)+'% '+e(health.status||'')+(health.comparisonStatus==='部分可比'?'／部分可比':'')+'</td><td>'+n(r.livePrice??r.close,2)+'</td><td>'+s(r.fundamentals.revenueYoy,1,'%')+'</td><td>'+s(r.fundamentals.revenueYtdYoy,1,'%')+'</td><td>'+n(r.valuation.pe)+'</td><td>'+s(r.etf.d5)+'</td><td>'+s(r.etf.d10)+'</td><td>'+s(r.etf.activeD5)+'</td><td>'+n(r.foreign.holdingRatio,2)+'%</td><td>'+s(r.foreign.holdingD5)+'</td><td>'+s(r.foreign.holdingD10)+'</td><td>'+s(r.foreign.netBuy5)+'</td><td>'+s(r.investmentTrust.netBuy5)+'</td><td>'+s(r.investmentTrust.netBuy10)+'</td><td>'+n(r.technical.rsi14)+'</td><td>'+n(r.technical.kdK,1)+'／'+n(r.technical.kdD,1)+'</td><td>'+s(r.technical.distanceEma20,1,'%')+'</td><td>'+e((r.rejectionReasons||[]).join('；')||'—')+'</td></tr>'}).join('');body.innerHTML=rendered||'<tr><td class="empty-state" colspan="28"><b>目前沒有股票符合這組篩選條件。</b><br>只有「可開始承接」代表新部位通過全部門檻；既有部位請查看「我的布局追蹤」，不要因排名變化直接賣出。</td></tr>';syncPositionChecks();updateSortButtons('full');requestAnimationFrame(syncFullScrollWidth)}
  document.addEventListener('click',event=>{const move=event.target.closest('[data-position-move]');if(move){event.preventDefault();movePosition(move.dataset.positionCode,move.dataset.positionMove==='up'?-1:1);return}});
@@ -5653,6 +5738,13 @@ function earlyView(snapshot,rows,meta,guide,esc) {
 }
 let early;
 function startApp(){
+  // Narrow rows use the same labels as the desktop column headers.
+  document.querySelectorAll('.nbr-table, .context-details table').forEach(table=>{
+    const headings=Array.from(table.tHead.rows[0].cells,cell=>cell.textContent);
+    table.querySelectorAll('tbody td:not([colspan])').forEach(cell=>{
+      cell.dataset.label=headings[cell.cellIndex];
+    });
+  });
   early=earlyView(JSON.parse(document.getElementById('early-snapshot').textContent),rows,reportMeta,guide,e);
   early.drawBoard();
   document.getElementById('earlyFilter').onchange=draw;
