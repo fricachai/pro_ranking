@@ -52,7 +52,8 @@ function fundCharts(report,byCode,now=Date.now()) {
   const date=report.meta.marketDate, funds={};
   for(const {code} of report.etfIncome?.etfs||[]) {
     const bars=closedBars(byCode.get(code)||[],code,date,now);
-    if(bars.at(-1)?.date!==date || bars.length<26 || !patterns.analyze(bars)) continue;
+    // Two KD points require ten valid candles. A named pattern is optional.
+    if(bars.at(-1)?.date!==date || bars.length<10) continue;
     funds[code]=bars.map(b=>[b.date,b.o,b.h,b.l,b.c,b.v]);
   }
   return funds;

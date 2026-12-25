@@ -144,3 +144,19 @@ const aligned=alignedKd(funds,barsMap).F;
 assert.equal(aligned[1].k,kd[2].k);
 assert.equal(aligned.at(-1).d,kd.at(-2).d);
 console.log('SAME_DATE_KD_PASS');
+
+// A short ETF series needs two KD observations. Use only the official, dated bar.
+const {fundPreviews}=require('../full-professional-stock-screen');
+const fundReport={meta:{marketDate},etfIncome:{etfs:[{code:'F'}]}};
+const officialBar={Code:'F',Date:'1151103',OpeningPrice:52,HighestPrice:54,LowestPrice:50,ClosingPrice:53,TradeVolume:300};
+async function checkFundPreview(){
+  const evaluate=(n,bar)=>fundPreviews(fundReport,new Map([['F',priceRows.slice(33-n,33)]]),[bar],[]);
+  const chart=await evaluate(9,officialBar);
+  assert.equal(chart.F.length,10);
+  assert.deepEqual(chart.F.at(-1),[marketDate,52,54,50,53,300]);
+  assert.deepEqual(await evaluate(8,officialBar),{});
+  assert.deepEqual(await evaluate(9,{...officialBar,Date:'1151102'}),{});
+  assert.deepEqual(await evaluate(9,{...officialBar,ClosingPrice:70}),{});
+  console.log('FUND_PREVIEW_DATE_PASS');
+}
+checkFundPreview().catch(err=>{console.error(err);process.exitCode=1});

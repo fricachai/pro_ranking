@@ -154,7 +154,7 @@ function installPatterns(stocks, funds, reportDate){
   function display(){
     const last=bars.at(-1), prev=bars.at(-2), change=prev?(last.c/prev.c-1)*100:null;
     const stale=!guide.fresh(last.date);
-    $('date').textContent=`${fromScan?'Yahoo 掃描快照':'FinMind'} · 日 K 截至 ${last.date}　原報告 ETF 資料日 ${reportDate}`;
+    $('date').textContent=`${fromScan?(funds.some(([code])=>code===selection)?'ETF 日 K 快照（Yahoo 歷史、同日優先採交易所收盤）':'Yahoo 掃描快照'):'FinMind'} · 日 K 截至 ${last.date}　原報告 ETF 資料日 ${reportDate}`;
     $('price').textContent=fmt(last.c);
 
     $('delta').className=change>0?'pp-rise':change<0?'pp-fall':'';

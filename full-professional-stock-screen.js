@@ -2346,7 +2346,7 @@ ${patternFile('early-signals.css')}
 ${patternFile('price-pattern.html')}
 ${decisionRail}
 ${internationalUi.renderInternationalContext(report.internationalContext)}
-${etfIncomePlanner.renderEtfIncomePlanner(report.etfIncome)}
+${etfIncomePlanner.renderEtfIncomePlanner(report.etfIncome,snapshot.funds)}
 ${newsPricingRadar.renderPricingRadar(report.pricingRadar)}
 <div class="quick-gate ${report.meta.activeEtfDataComplete ? '' : 'is-warning'}">主動ETF當日資料 ${report.meta.activeUpdated}/${report.meta.activeEtfs}｜${report.meta.activeEtfDataComplete ? '依個股條件判斷新部位' : '部分來源尚未完成核對：新部位只採個股完整門檻'}｜<a href="#sourceAudit">查看來源與補強狀態</a></div>
 ${internationalUi.quickGuideHtml}
@@ -3285,7 +3285,7 @@ async function main() {
   fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2), 'utf8');
   fs.writeFileSync(csvPath, buildCsv(ranking), 'utf8');
   const snapshot = earlySignals.scan(report,ohlcByCode);
-  snapshot.funds = earlySignals.fundCharts(report,fundDaily);
+  snapshot.funds = await fundPreviews(report,fundDaily,twseDailyRows,tpexDailyRows);
   snapshot.alignedKd = alignedKd(snapshot.charts,ohlcByCode);
   const html = buildHtml(report,snapshot);
   fs.writeFileSync(htmlPath, html, 'utf8');
@@ -3297,6 +3297,33 @@ async function main() {
     topThree: topThree.map(row => ({ code: row.code, name: row.name, action: row.action, score: row.score, rejectionReasons: row.rejectionReasons })),
     meta: report.meta
   }, null, 2));
+}
+
+// Use the ETF planner's daily history, including ETFs with no dividend history.
+// The last Yahoo candle can have a missing close. For this chart only, use the
+// complete official candle for the report date, never a preceding close or a live tick.
+async function fundPreviews(report, histories, twseRows, tpexRows) {
+  const funds = report.etfIncome?.etfs || [];
+  const missing = funds.filter(f=>!histories.has(f.code));
+  await mapLimit(missing, 5, f=>etfIncomePlanner.fetchDailyIndicators(f.code,f.market,
+    (code,bars)=>histories.set(code,bars)));
+  const official = createLookup([...twseRows,...tpexRows],['Code','SecuritiesCompanyCode']);
+  const date = report.meta.marketDate;
+  for (const {code} of funds) {
+    const row = official.get(code);
+    if (!row || rocDateToIso(row.Date)!==date || !histories.has(code)) continue;
+    const bar = {
+      timestamp:Date.parse(date+'T09:00:00+08:00')/1000,
+      open:number(row.OpeningPrice??row.Open), high:number(row.HighestPrice??row.High),
+      low:number(row.LowestPrice??row.Low), close:number(row.ClosingPrice??row.Close),
+      volume:number(row.TradeVolume??row.TradingShares)
+    };
+    if (![bar.open,bar.high,bar.low,bar.close,bar.volume].every(v=>v>0) ||
+        bar.high<Math.max(bar.open,bar.close) || bar.low>Math.min(bar.open,bar.close)) continue;
+    const history = histories.get(code).filter(b=>b.timestamp<bar.timestamp-9*3600);
+    histories.set(code,[...history,bar]);
+  }
+  return earlySignals.fundCharts(report,histories);
 }
 
 async function renderExistingReport() {
@@ -3320,6 +3347,17 @@ async function renderExistingReport() {
       throw new Error('日 K 有效覆蓋率未達 95%，保留既有頁面');
   }
   if (!snapshot) throw new Error('缺少同版型態快照，請加 --refresh-patterns 重新核對收盤');
+  if (process.argv.includes('--refresh-fund-previews')) {
+    const [twse,tpex] = await Promise.all([
+      fetchRequiredJson(SOURCES.twseDaily,'TWSE daily close quotes'),
+      fetchRequiredJson(SOURCES.tpexDaily,'TPEX daily close quotes')
+    ]);
+    const funds = await fundPreviews(report,new Map(),twse,tpex);
+    if (!Object.keys(funds).length || Object.keys(snapshot.funds||{}).some(code=>!funds[code]))
+      throw new Error('ETF 縮圖缺少既有標的，保留原頁面');
+    snapshot.funds = funds;
+    console.log('ETF 日 K 縮圖',Object.keys(funds).length,'/',report.etfIncome.etfs.length);
+  }
   const html = buildHtml(report,snapshot);
   fs.writeFileSync(path.join(OUT_DIR, `full-professional-screen-${dateSlug}.html`), html, 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'latest.html'), html, 'utf8');
@@ -3374,6 +3412,7 @@ if (require.main === module) {
 module.exports = {
   barsThroughClose,
   stochasticPoints,
+  fundPreviews,
   alignedKd,
   buildHtml,
   fetchMacroOverlay,

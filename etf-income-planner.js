@@ -574,7 +574,7 @@ function normalizeBestPicks(best) {
   return { picks: [], method: '' };
 }
 
-function renderEtfIncomePlanner(data) {
+function renderEtfIncomePlanner(data, charts = {}) {
   if (!data || data.status === 'unavailable') {
     return `<section class="section etfi-section" id="etfIncomePlanner"><h2>ETF 月月配退休規劃</h2>
       <p>本次未能取得可驗證的 ETF 配息與績效資料（${e(data && data.failures && data.failures[0] ? data.failures[0].error : '來源未回傳')}）。此區塊不影響其餘報告；下次更新時會重新嘗試。</p></section>`;
@@ -588,7 +588,7 @@ function renderEtfIncomePlanner(data) {
   const countByFreq = {};
   for (const x of etfs) countByFreq[x.frequencyLabel] = (countByFreq[x.frequencyLabel] || 0) + 1;
   const freqSummary = ['月配', '季配', '半年配', '年配'].filter(k => countByFreq[k]).map(k => `${k} ${countByFreq[k]} 檔`).join('、');
-  const rowsHtml = etfs.map(x => etfRowHtml(x)).join('');
+  const rowsHtml = etfs.map(x => etfRowHtml(x,charts[x.code]?.at(-1))).join('');
   const envHtml = envCard(env);
   return `<section class="section etfi-section" id="etfIncomePlanner" data-contract="ETF_INCOME_PLANNER_V1">
     <h2>ETF 月月配退休規劃 <span class="etfi-badge">${e(statusBadge)}</span></h2>
@@ -677,7 +677,7 @@ function rangeChartHtml(t) {
   </div>`;
 }
 
-function etfRowHtml(x) {
+function etfRowHtml(x, candle) {
   const r = x.returns || {};
   const t = x.timing;
   const freqMark = x.frequencyVerified ? `<span class="etfi-freq is-verified" title="以實際除息紀錄確認">${e(x.frequencyLabel)}✓</span>` : `<span class="etfi-freq" title="頻率證據不足或無配息紀錄">${e(x.frequencyLabel)}</span>`;
@@ -687,11 +687,15 @@ function etfRowHtml(x) {
     if (!v) return `<span class="etfi-ret is-none" title="上市歷史不足或本次無資料">${label} —</span>`;
     return `<span class="etfi-ret ${v.annualizedPct < 0 ? 'is-neg' : ''}">${label} <b>${s(v.annualizedPct, 1)}</b><small>${e(v.interval)}</small></span>`;
   };
+  // Keep the saved decision intact, but distinguish its basis from the chart close.
+  const mismatch = candle && Number.isFinite(t?.lastClose) &&
+    (t.lastDate!==candle[0] || Math.abs(t.lastClose-candle[4])>.005);
   const timingHtml = t ? `<div class="etfi-timing etfi-timing-${e(t.status)} etfi-decision-${e(t.decision || 'unknown')}">
+${mismatch?`<strong class="etfi-close-note">縮圖採 ${e(candle[0])} 收盤價 ${n(candle[4],2)} 元。以下技術摘要仍以 ${n(t.lastClose,2)} 元計算，待更新。</strong>`:''}
       <b class="etfi-decision-badge">${e(t.label)}</b>
-      <span>${e(t.reason)}</span>
-      ${rangeChartHtml(t)}
-      <small>技術資料日 ${e(t.lastDate || '')}${Number.isFinite(t.zoneLow) ? '｜承接區 ' + n(t.zoneLow, 2) + '–' + n(t.zoneHigh, 2) : ''}</small>
+      <span>${e(mismatch?String(t.reason).replaceAll('目前價','摘要參考價'):t.reason)}</span>
+      ${mismatch?rangeChartHtml(t).replace('目前價','摘要參考價'):rangeChartHtml(t)}
+      <small>${mismatch?'原摘要標示日期':'技術資料日'} ${e(t.lastDate || '')}${Number.isFinite(t.zoneLow) ? '｜承接區 ' + n(t.zoneLow, 2) + '–' + n(t.zoneHigh, 2) : ''}</small>
     </div>` : '';
   const months = (x.dividendMonths12 || []).map(m => m + '月').join('、') || '—';
   return `<div class="etfi-row" data-code="${e(x.code)}" data-frequency="${e(x.frequencyLabel)}" data-verified="${x.frequencyVerified}" draggable="true" title="拖曳到上方「本組配置」即可加入">
@@ -1140,6 +1144,7 @@ const styles = `
 .etfi-timing{margin-top:10px;background:#f6f9f7;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.6}
 .etfi-timing > span{display:block;margin-top:2px;color:#333}
 .etfi-timing small{color:#888}
+.etfi-close-note{display:block;margin-bottom:6px;color:#85450e}
 .etfi-decision-badge{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:4px}
 .etfi-decision-invest .etfi-decision-badge{background:#0b6b3a;color:#fff}
 .etfi-decision-wait .etfi-decision-badge{background:#fff7e8;color:#8a5a00;border:1px solid #e5c36a}

@@ -112,10 +112,11 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     if(previews.has(code)) return previews.get(code);
     const bars=chartBars(snapshot,code);
     const hit=bars && detector.analyze(bars);
-    if(!hit) return '<small>縮圖待更新</small>';
-    const start=hit.pole??hit.start;
+    if(!bars || bars.length<10) return '<small>縮圖待更新</small>';
+    // Short ETF histories can show real KD before a pattern is available.
+    const start=hit?.pole??hit?.start??Math.max(8,bars.length-20);
     const series=bars.slice(start);
-    const levels=[hit.up,hit.down].flatMap(line=>[line(hit.start),line(hit.end)]);
+    const levels=hit?[hit.up,hit.down].flatMap(line=>[line(hit.start),line(hit.end)]):[];
     const low=Math.min(...levels,...series.map(b=>b.l));
     const high=Math.max(...levels,...series.map(b=>b.h));
     const step=120/(series.length-1);
@@ -130,14 +131,14 @@ function earlyView(snapshot,rows,meta,guide,esc) {
         wicks+=`M${cx} ${y(b.h)}V${y(b.l)}`;
         bodies+=`M${cx} ${y(b.o)}V${y(b.c)}`;
       });
-      return `<g stroke="${color}"><path d="${wicks}"/><path stroke-width="${Math.max(1,step*.66)}" d="${bodies}"/></g>`;
+      return `<g stroke="${color}"><path d="${wicks}"/><path stroke-width="${Math.min(8,Math.max(1,step*.66))}" d="${bodies}"/></g>`;
     }).join('');
     function boundary(line,color){
       const endY=y(line(hit.end));
       const tail=hit.end<bars.length-1 ? `<path d="M${x(hit.end)} ${endY}H124" stroke="${color}" stroke-dasharray="1 2"/>` : '';
       return `<line x1="${x(hit.start)}" y1="${y(line(hit.start))}" x2="${x(hit.end)}" y2="${endY}" stroke="${color}" stroke-width="2" stroke-dasharray="5 2"/>${tail}`;
     }
-    const price=`<svg class="es-spark" viewBox="0 0 128 66" aria-hidden="true">${candles}${boundary(hit.up,'#bb362f')}${boundary(hit.down,'#245fb3')}</svg>`;
+    const price=`<svg class="es-spark" viewBox="0 0 128 66" aria-hidden="true">${candles}${hit?boundary(hit.up,'#bb362f')+boundary(hit.down,'#245fb3'):''}</svg>`;
     const period=9;
     const points=snapshot.alignedKd?.[code]??stochasticPoints(bars.map(b=>({high:b.h,low:b.l,close:b.c})),period);
     const last=points.at(-1);
@@ -163,11 +164,12 @@ function earlyView(snapshot,rows,meta,guide,esc) {
     return svg;
   }
   function rankingPreview(code,showName=false) {
-    const fund=snapshot.funds?.[code] && detector.analyze(chartBars(snapshot,code));
-    const s=signals[code] || fund;
+    const fund=snapshot.funds?.[code];
+    const s=fund?detector.analyze(chartBars(snapshot,code)):signals[code];
     if(!fund && (!s || !snapshot.charts?.[code])) return '<small class="es-no-chart">缺日 K</small>';
-    const label=esc(code+' '+patternLabel(s)+' · '+(fund?date+' ETF 收盤':detail(s)));
-    return `<button type="button" class="es-preview" data-es-code="${esc(code)}" title="${label}" aria-label="${label}，開啟日 K">${showName?`<span class="es-pattern">${esc(s.id?patternLabel(s):'00｜近 20 日區間')}</span>`:''}${thumbnail(code)}</button>`;
+    const name=!s?'型態資料不足':s.id?patternLabel(s):'00｜近 20 日區間';
+    const label=esc(code+' '+patternLabel(s)+' · '+(fund?date+' ETF 收盤（Yahoo 歷史、同日優先採交易所收盤）':detail(s)));
+    return `<button type="button" class="es-preview" data-es-code="${esc(code)}" title="${label}" aria-label="${label}，開啟日 K">${showName?`<span class="es-pattern">${esc(name)}</span>`:''}${thumbnail(code)}</button>`;
   }
   function detail(s) {
     return `${date} 收盤 ${fmt(s.price)}｜${s.name}｜${s.asOf} 支撐 ${fmt(s.support)}、壓力 ${fmt(s.resistance)}｜${volumeCue(s)} ${volumeText(s.ratio)} 倍（前 20 日均量）`;
